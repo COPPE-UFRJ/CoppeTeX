@@ -1,0 +1,68 @@
+% Optional interoperability regression for coop-writing issue #71.
+% Use coop-writing v1.9 or later, with its directory on TEXINPUTS.
+\documentclass[msc,pdfa,setavermelha]{ufrj}
+\usepackage{ufrj-coppe}
+\makeatletter
+\let\cwtest@toc\tableofcontents
+\let\cwtest@lof\listoffigures
+\let\cwtest@lot\listoftables
+\let\cwtest@chapter\l@chapter
+\let\cwtest@section\l@section
+\let\cwtest@subsection\l@subsection
+\let\cwtest@subsubsection\l@subsubsection
+\let\cwtest@paragraph\l@paragraph
+\makeatother
+\ifdefined\CWTestMode\else\def\CWTestMode{editing}\fi
+\edef\CWTestLoad{\noexpand\usepackage[\CWTestMode]{coop-writing}}
+\CWTestLoad
+\makeatletter
+\newcommand{\cwtest@check}{%
+  \@ifpackageloaded{tocloft}{\PackageError{cw-regression}{Unexpected tocloft}{}}{}%
+  \ifx\cwtest@toc\tableofcontents\else\PackageError{cw-regression}{TOC changed}{}\fi
+  \ifx\cwtest@lof\listoffigures\else\PackageError{cw-regression}{LoF changed}{}\fi
+  \ifx\cwtest@lot\listoftables\else\PackageError{cw-regression}{LoT changed}{}\fi
+  \ifx\cwtest@chapter\l@chapter\else\PackageError{cw-regression}{Chapter entry changed}{}\fi
+  \ifx\cwtest@section\l@section\else\PackageError{cw-regression}{Section entry changed}{}\fi
+  \ifx\cwtest@subsection\l@subsection\else\PackageError{cw-regression}{Subsection entry changed}{}\fi
+  \ifx\cwtest@subsubsection\l@subsubsection\else\PackageError{cw-regression}{Subsubsection entry changed}{}\fi
+  \ifx\cwtest@paragraph\l@paragraph\else\PackageError{cw-regression}{Paragraph entry changed}{}\fi}
+\cwtest@check
+% The class legitimately wraps tableofcontents at begin-document, so
+% test original definitions before that hook rather than reject its changes.
+\makeatother
+\title{Teste de interoperabilidade}
+\author{Nome}{de Teste}
+\advisor{Primeiro}{Orientador}{D.Sc.}{UFRJ}
+\examiner{Primeiro Examinador}{D.Sc.}{UFRJ}
+\examiner{Segundo Examinador}{Ph.D.}{UFRJ}
+\department{PESC}
+\date{11}{2026}
+\keyword{Interoperabilidade}
+\foreignkeyword{Interoperability}
+\begin{document}
+\maketitle
+\frontmatter
+\begin{abstract}Resumo de teste.\end{abstract}
+\begin{foreignabstract}Test abstract.\end{foreignabstract}
+\listoffigures
+\listoftables
+\tableofcontents
+\mainmatter
+\chapter{Primeiro capítulo}
+\section{Seção}
+\subsection{Subseção}
+\subsubsection{Subsubseção}
+\paragraph{Parágrafo}
+Texto\cwauthor{Comentário de teste.}
+\cwsubject{Assunto de teste}
+\pleasecite
+\begin{figure}[hbt!]\centering\rule{2cm}{1cm}\caption{Figura de teste}\source{Elaboração própria.}\end{figure}
+\begin{table}[hbt!]\centering\caption{Tabela de teste}\begin{tabular}{c}A\\B\end{tabular}\source{Elaboração própria.}\end{table}
+\chapter{Segundo capítulo}
+Texto\cwauthor{Segundo comentário.}
+\cwsubject{Segundo assunto}
+\pleasecite
+\listofsubjects
+\listofcomments
+\listofcitationneeds
+\end{document}

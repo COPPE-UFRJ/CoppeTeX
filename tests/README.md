@@ -93,3 +93,7 @@ that asks for the `pdfa` class option belongs on that list — add it to the
 None of this is distributed. The suite proves the class works; it is not part
 of it, and it does not come out of either `.dtx`. The whole proof runs from
 [`tools/prova.ps1`](../tools/prova.ps1).
+
+## Optional interoperability
+
+See [coop-writing interoperability tests](interop/README.md), tracking upstream issue #71. These do not change class behavior or introduce a dependency into the normal test suite.
