@@ -1,0 +1,24 @@
+% Fonte da figura de exemplo do modelo de trabalho (capitulos/proposta.tex).
+% Gera ciclo-teoria-artefato.pdf: pdflatex ciclo-teoria-artefato.tex
+% A figura vai pronta, em PDF, para imagens/ de cada distribuicao; esta fonte
+% fica so em src/, para quem quiser muda-la.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  caixa/.style={draw, rounded corners=3pt, thick, fill=#1,
+    minimum width=3.4cm, minimum height=1.3cm, align=center, font=\sffamily},
+  seta/.style={-{Latex[length=3mm]}, very thick, draw=black!70},
+  rot/.style={font=\sffamily\small, fill=white, inner sep=2pt}]
+  \node[caixa=blue!12]   (teoria)   at (90:2.6)  {Teoria\\[-1pt]\small estrutura das instâncias};
+  \node[caixa=orange!15] (artefato) at (-30:2.6) {Artefato\\[-1pt]\small decompor, resolver, recompor};
+  \node[caixa=green!12]  (aval)     at (210:2.6) {Avaliação\\[-1pt]\small desvio e tempo};
+  \draw[seta] (teoria) to[bend left=25] node[rot]{orienta o projeto} (artefato);
+  \draw[seta] (artefato) to[bend left=25] node[rot]{é medido} (aval);
+  \draw[seta] (aval) to[bend left=25] node[rot]{confirma ou refuta} (teoria);
+  \node[font=\sffamily\bfseries\large, text=black!60] at (0,0) {Problema difícil};
+\end{tikzpicture}
+\end{document}
