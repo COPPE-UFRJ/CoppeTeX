@@ -76,6 +76,16 @@ License version 3 (see the COPYING.txt file).
 
 \endpreamble
 
+\declarepreamble\iniciopreamble
+
+O modelo de trabalho do CoppeTeX para a COPPE/UFRJ: o documento principal
+de uma dissertacao ou tese, que inclui os capitulos de capitulos/. Este
+arquivo e seu: troque os dados e escreva o seu trabalho. A copia original
+sai de ufrj-coppe.dtx pelo docstrip. GNU General Public License versao 3
+(veja o COPYING.txt).
+
+\endpreamble
+
 \declarepreamble\guiapreamble
 
 This is the "Guia Passo a Passo para Usar o CoppeTeX": a step-by-step guide to
@@ -117,6 +127,12 @@ License version 3 (see the COPYING.txt file).
   \usepreamble\examplepreamble
   \file{coppe-max-exemplo.tex}{\from{ufrj-coppe.dtx}{maxexemplo}}%
   \file{coppe-min-exemplo.tex}{\from{ufrj-coppe.dtx}{minexemplo}}%
+% O modelo de trabalho, por onde o aluno comeca (2026-12-08): o mesmo arquivo,
+% para mestrado e para doutorado. Os capitulos que ele inclui saem do ufrj.ins.
+  \usepreamble\iniciopreamble
+  \file{iniciomsc.tex}{\from{ufrj-coppe.dtx}{inicio,msc}}%
+  \file{iniciodsc.tex}{\from{ufrj-coppe.dtx}{inicio,dsc}}%
+  \usepreamble\examplepreamble
   \file{coppe-quickref.tex}{\from{ufrj-coppe.dtx}{quickrefcoppe}}%
 % O Guia Passo a Passo: ensina a montar o trabalho e o que preencher no .tex.
   \usepreamble\guiapreamble
