@@ -4,6 +4,18 @@ Project changes worth noting, newest first. Follows
 [Keep a Changelog](https://keepachangelog.com/) loosely; dates are
 ISO-8601.
 
+## [5.0.2] — 2026-12-08 — Capítulos com `\include` e a ficha catalográfica no PDF/A
+
+- **O arquivo `inicio` traz os capítulos, o apêndice e o anexo com `\include`**,
+  e não com `\input`: cada um começa numa folha nova, como a norma pede, e
+  `\includeonly` passa a funcionar. Guias, FAQ e READMEs acompanham.
+- **A ficha catalográfica do SiBI quebra o PDF/A** (#172): o PDF do gerador não
+  embute as fontes (Helvetica), e o veraPDF reprova o trabalho pela 6.2.11.4.1
+  da ISO 19005-2. Manual da classe, guias, READMEs, exemplos e FAQ passam a
+  mandar **converter a ficha antes de incluí-la** (Ghostscript, ou PDF/A no
+  Acrobat). A conversão automática pela classe ficou no branch
+  `ficha-ghostscript`, porque exige o Ghostscript.
+
 ## [5.0.1] — 2026-12-08 — Folha adicional em três lugares, aviso do Registro e o arquivo `inicio`
 
 - **A folha adicional tem três lugares**, por opção de classe: `folhaadicional`
