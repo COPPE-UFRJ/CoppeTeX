@@ -8,7 +8,7 @@
 %
 % Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
 %                         Geraldo Xexéo and Eduardo Mangeli.
-% CoppeTeX 5.0.
+% CoppeTeX 5.0.1.
 %
 % This program is free software; you can redistribute it and/or modify
 % it under the terms of the GNU General Public License version 3 as
@@ -57,11 +57,11 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % de porcentagem e documentacao, linha sem ele e codigo, e os guardas de modulo
 % dizem para qual arquivo gerado cada trecho vai. O ufrj-coppe.ins diz o resto.
 % \fi
-% \changes{v5.1}{2026/12/08}{New iniciomsc.tex and iniciodsc.tex: the starting point of a COPPE dissertation or thesis, with the chapters, appendix, annex, figure and database of the shared model in capitulos/, imagens/ and referencias.bib.}
-% \changes{v5.1}{2026/12/08}{A closing sheet with the notice of the COPPE Registro: the work must include the folha adicional for the Coleta CAPES, available on the Registro webpage and filled by the Coordenacao of the Programa. On by default; the style options semaviso and nowarning, or the same names as class options, leave it out, and aviso turns it back on.}
+% \changes{v5.0.1}{2026/12/08}{New iniciomsc.tex and iniciodsc.tex: the starting point of a COPPE dissertation or thesis, with the chapters, appendix, annex, figure and database of the shared model in capitulos/, imagens/ and referencias.bib.}
+% \changes{v5.0.1}{2026/12/08}{A closing sheet with the notice of the COPPE Registro: the work must include the folha adicional for the Coleta CAPES, available on the Registro webpage and filled by the Coordenacao of the Programa. On by default; the style options semaviso and nowarning, or the same names as class options, leave it out, and aviso turns it back on.}
 % \changes{v5.0}{2026/09/15}{First version of the COPPE unit style, split out of the class: the institute, the thirteen Programas, the right-hand logo, the COPPE phrases of the abstract header and the COPPE norm in the colophon, plus the names the class had until v4.1, the coppe compatibility class and the example documents, which all use this style.}
 %
-% \ProvidesFile{ufrj-coppe.dtx}[2026/09/15 v5.0 CoppeTeX]
+% \ProvidesFile{ufrj-coppe.dtx}[2026/12/08 v5.0.1 CoppeTeX]
 % \GetFileInfo{ufrj-coppe.dtx}
 %
 % \title{O estilo \texttt{ufrj-coppe}\\
@@ -253,7 +253,10 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %% (contra a 2.1b), listasnosumario (contra
 %% a norma: veja o comentário antes das listas),
 %% orientadorexamina, coorientador, resumosemreferencia, rascunhoficha,
-%% simbolosalfabeticos, semmorewrites. O manual da classe descreve cada uma.
+%% simbolosalfabeticos, semmorewrites, folhaadicionalnofim e semfolhaadicional
+%% (onde fica a folha adicional; em inglês endcapesform e nocapesform) e
+%% semaviso (sem a folha final com o aviso do Registro da COPPE, que sai por
+%% padrão). O manual da classe descreve cada uma.
 %%
 %% Opções de classe que valem conhecer aqui:
 %%  - sempdfa: DESLIGA o PDF/A-2b, que a classe produz por padrão porque é o
@@ -2045,8 +2048,8 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 %% !TeX spellcheck = pt_BR
 %% Guia Passo a Passo para Usar o CoppeTeX -- COPPE.
 %% Este arquivo e, ele mesmo, um trabalho da COPPE composto com a classe ufrj.
-%% Para comecar o SEU trabalho NAO copie este guia: copie o coppe-min-exemplo.tex,
-%% que e o ponto de partida. Gerado de ufrj-coppe.dtx por docstrip.
+%% Para comecar o SEU trabalho NAO copie este guia: comece pelo iniciomsc.tex
+%% (mestrado) ou pelo iniciodsc.tex (doutorado), que sao o ponto de partida. Gerado de ufrj-coppe.dtx por docstrip.
 \documentclass[dsc]{ufrj}
 \usepackage{ufrj-coppe}
 
@@ -2062,7 +2065,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   \examiner{Geraldo Xexéo}{D.Sc.}{UFRJ}
   \examiner{Eduardo Mangeli}{D.Sc.}{UFRJ}
   \department{PESC}
-  \date{11}{2026}
+  \date{12}{2026}
 
   \keyword{CoppeTeX}
   \keyword{LaTeX}
@@ -2110,12 +2113,19 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   \texttt{dist-coppe.zip} --- ou copie a pasta \texttt{dist-coppe/} --- para onde
   vai escrever.
 
-  Em qualquer caso, \textbf{não comece deste guia}: o ponto de partida é o
-  \texttt{coppe-min-exemplo.tex}, que já traz o esqueleto de uma dissertação ou
-  tese com o mínimo que a norma exige. Renomeie-o para o nome do seu trabalho
-  (por exemplo \texttt{tese.tex}) e escreva por cima. O
-  \texttt{coppe-max-exemplo.tex} mostra, comentado linha a linha, tudo o que a
-  classe oferece.
+  Em qualquer caso, \textbf{não comece deste guia: comece pelo arquivo
+  \texttt{inicio}} --- o \texttt{iniciomsc.tex}, para uma dissertação de
+  mestrado, ou o \texttt{iniciodsc.tex}, para uma tese de doutorado. Cada um é
+  um trabalho completo, já arrumado em pastas: o arquivo principal, cinco
+  capítulos em \texttt{capitulos/}, um apêndice, um anexo, uma figura em
+  \texttt{imagens/} e a base \texttt{referencias.bib}. Compile-o como está,
+  para ver que tudo funciona; depois troque os dados pelos seus e escreva por
+  cima dos capítulos. Pode renomeá-lo (\texttt{tese.tex}, por exemplo).
+
+  Os outros dois exemplos ficam como referência: o
+  \texttt{coppe-min-exemplo.tex} mostra num arquivo só o mínimo que a norma
+  exige, e o \texttt{coppe-max-exemplo.tex}, comentado linha a linha, tudo o que
+  a classe oferece.
 
   \begin{quote}
   \textbf{A regra de ouro da arrumação:} ao lado do seu \texttt{.tex} ficam a
@@ -2129,7 +2139,9 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   Um trabalho curto cabe num \texttt{.tex} só. Uma tese, não: dezenas de páginas
   num arquivo tornam a navegação e a compilação lentas, e um erro num capítulo
   esconde o resto. A saída é \textbf{um arquivo por capítulo}, reunidos por um
-  arquivo principal. A \autoref{qua:pastas} é a arrumação recomendada.
+  arquivo principal. É assim que o \texttt{iniciomsc.tex} e o
+  \texttt{iniciodsc.tex} já vêm arrumados, e a \autoref{qua:pastas} resume a
+  arrumação.
 
   \begin{framefloat}[ht]
   \centering
@@ -2139,17 +2151,14 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   \hline
   \textbf{Pasta ou arquivo} & \textbf{O que guarda} \\
   \hline
-  \texttt{tese.tex} & o arquivo principal (preâmbulo e montagem) \\
+  \texttt{iniciomsc.tex} ou \texttt{iniciodsc.tex} & o arquivo principal
+    (dados, ordem das folhas e montagem) \\
   \hline
-  \texttt{pre-textual/} & dedicatória, agradecimentos, epígrafe, resumos \\
+  \texttt{capitulos/} & um arquivo por capítulo, e o apêndice e o anexo \\
   \hline
-  \texttt{capitulos/} & um arquivo por capítulo do texto \\
+  \texttt{imagens/} & as figuras \\
   \hline
-  \texttt{pos-textual/} & apêndices e anexos \\
-  \hline
-  \texttt{figuras/} & as imagens \\
-  \hline
-  \texttt{referencias/} & a base \texttt{.bib} \\
+  \texttt{referencias.bib} & a base de referências \\
   \hline
   \texttt{coppetex/} & o que é da classe (copie junto, não abra) \\
   \hline
@@ -2160,44 +2169,44 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   Em disco, fica assim:
 
 \begin{verbatim}
-minha-tese/
-  tese.tex
+minha-dissertacao/
+  iniciomsc.tex        <- o principal (ou iniciodsc.tex)
+  referencias.bib
   coppetex/            <- veio da distribuicao; nao mexa
   ufrj.cls  ufrj-coppe.sty  ufrj.ist  latexmkrc
-  pre-textual/
-    agradecimentos.tex
-    epigrafe.tex
   capitulos/
-    01-introducao.tex
-    02-revisao.tex
-    03-metodo.tex
-    04-resultados.tex
-    05-conclusao.tex
-  pos-textual/
-    apendice-a.tex
-    anexo-a.tex
-  figuras/
-    diagrama.pdf
-  referencias/
-    minha-tese.bib
+    introducao.tex
+    fundamentacao.tex
+    proposta.tex
+    avaliacao.tex
+    conclusao.tex
+    apendice.tex
+    anexo.tex
+  imagens/
+    ciclo-teoria-artefato.pdf
 \end{verbatim}
 
   Os nomes das pastas e dos arquivos são seus; o que importa é a ideia: o
-  principal monta, e cada parte mora no seu arquivo. O capítulo numerado no nome
-  (\texttt{01-}, \texttt{02-}) mantém a lista do capítulo em ordem no editor.
+  principal monta, e cada parte mora no seu arquivo. Para acrescentar um
+  capítulo, crie o arquivo em \texttt{capitulos/} e acrescente um
+  \verb|\input| no principal; numerar o nome (\texttt{01-}, \texttt{02-})
+  mantém a lista em ordem no editor. Uma figura nova vai para
+  \texttt{imagens/} e entra com
+  \verb|\includegraphics[width=...]{imagens/nome}|.
 
   \chapter{O arquivo principal, parte por parte}
   \label{cap:principal}
 
-  O \texttt{tese.tex} tem duas metades: o \textbf{preâmbulo}, antes do
+  O arquivo principal --- o \texttt{iniciomsc.tex} ou o \texttt{iniciodsc.tex}
+  --- tem duas metades: o \textbf{preâmbulo}, antes do
   \verb|\begin{document}|, onde se declara a classe e se carrega o que o trabalho
   usa; e o \textbf{corpo}, onde se preenchem os dados e se chamam os capítulos. O
   esqueleto é este, e os capítulos seguintes explicam cada bloco:
 
 \begin{verbatim}
-\documentclass[dsc]{ufrj}   % dsc = tese; msc = dissertacao
+\documentclass[msc]{ufrj}   % msc = dissertacao; dsc = tese
 \usepackage{ufrj-coppe}
-\addbibresource{referencias/minha-tese.bib}
+\addbibresource{referencias.bib}
 
 \begin{document}
   % --- dados do trabalho (o que preencher: proximo capitulo) ---
@@ -2212,39 +2221,41 @@ minha-tese/
   \maketitle       % capa, folha de rosto e folha adicional
   \frontmatter     % folha de aprovacao e, dai em diante, numeracao i, ii...
 
-  \include{pre-textual/agradecimentos}
+  \chapter*{Agradecimentos}  ...
   \begin{abstract}  ...  \end{abstract}
   \begin{foreignabstract}  ...  \end{foreignabstract}
+  \listoffigures  \listofquadros  \listoftables
   \tableofcontents
 
-  \mainmatter      % comeca a numeracao 1, 2, 3 e o texto
-  \include{capitulos/01-introducao}
-  \include{capitulos/02-revisao}
-  \include{capitulos/03-metodo}
-  \include{capitulos/04-resultados}
-  \include{capitulos/05-conclusao}
+  \mainmatter      % o texto
+  \input{capitulos/introducao}
+  \input{capitulos/fundamentacao}
+  \input{capitulos/proposta}
+  \input{capitulos/avaliacao}
+  \input{capitulos/conclusao}
 
   \backmatter      % referencias e, depois, apendices e anexos
   \printbibliography
   \appendix
-  \include{pos-textual/apendice-a}
+  \input{capitulos/apendice}
   \annex
-  \include{pos-textual/anexo-a}
-\end{document}
+  \input{capitulos/anexo}
+\end{document}   % a classe poe aqui as folhas finais
 \end{verbatim}
 
-  Cada \verb|\include{capitulos/01-introducao}| traz o conteúdo de
-  \texttt{capitulos/01-introducao.tex} (sem a extensão, e com barra para frente
+  Cada \verb|\input{capitulos/introducao}| traz o conteúdo de
+  \texttt{capitulos/introducao.tex} (sem a extensão, e com barra para frente
   mesmo no Windows). Dentro de cada arquivo de capítulo vai só o conteúdo ---
   \verb|\chapter{...}| e o texto ---, sem preâmbulo e sem
   \verb|\begin{document}|.
 
-  Enquanto escreve um capítulo, compile só ele com \verb|\includeonly| no
-  preâmbulo, que o LaTeX acelera muito e mantém a numeração das páginas e das
+  Numa tese longa, troque \verb|\input| por \verb|\include| nos capítulos:
+  aí dá para compilar só o capítulo em que você está com \verb|\includeonly|
+  no preâmbulo, o que acelera muito e mantém a numeração das páginas e das
   referências:
 
 \begin{verbatim}
-\includeonly{capitulos/03-metodo}
+\includeonly{capitulos/proposta}
 \end{verbatim}
 
   \chapter{O que preencher no \texttt{.tex}}
@@ -2286,6 +2297,31 @@ minha-tese/
     e entra com \verb|\catalogcard{ficha.pdf}|.
   \end{description}
 
+  \section{Onde fica a folha adicional, e o aviso do Registro}
+
+  A folha adicional --- a da ficha catalográfica --- sai, por padrão, logo
+  depois da folha de rosto, como manda a 3.1.2.1.2. Uma opção no
+  \verb|\documentclass| a muda de lugar:
+
+  \begin{description}
+  \item[\texttt{folhaadicional}] logo depois da folha de rosto (o padrão;
+    em inglês, \texttt{capesform});
+  \item[\texttt{folhaadicionalnofim}] no fim do documento, depois de tudo
+    (\texttt{endcapesform});
+  \item[\texttt{semfolhaadicional}] em lugar nenhum (\texttt{nocapesform}).
+  \end{description}
+
+  Na COPPE o trabalho termina, ainda, com uma folha que reproduz o \textbf{aviso
+  do Registro}: a folha adicional com as informações para a Coleta CAPES está na
+  página do Registro da COPPE e é preenchida pela Coordenação do Programa. Essa
+  folha sai sozinha; para tirá-la, use a opção \texttt{semaviso} (ou
+  \texttt{nowarning}), na classe ou no estilo:
+
+\begin{verbatim}
+\documentclass[msc,semaviso]{ufrj}
+\usepackage{ufrj-coppe}
+\end{verbatim}
+
   \chapter{Pré-textual, textual e pós-textual}
 
   O trabalho tem três partes, na ordem da 3.1.2 do Manual, e a classe confere a
@@ -2301,13 +2337,15 @@ minha-tese/
   etc.) e o \verb|\tableofcontents| fecham a parte, nessa ordem.
 
   \textbf{Textual} --- a introdução, o desenvolvimento e a conclusão, cada
-  capítulo no seu arquivo, trazidos por \verb|\include| depois do
-  \verb|\mainmatter|.
+  capítulo no seu arquivo, trazidos por \verb|\input| (ou \verb|\include|)
+  depois do \verb|\mainmatter|.
 
   \textbf{Pós-textual} --- depois do \verb|\backmatter|: as referências
   (\verb|\printbibliography|), e então os apêndices (depois de \verb|\appendix|) e
   os anexos (depois de \verb|\annex|). Apêndice é material do autor; anexo é
-  material de terceiros. O índice remissivo, se houver, é o último.
+  material de terceiros. O índice remissivo, se houver, é o último. Depois
+  dele, no \verb|\end{document}|, a classe põe sozinha a folha adicional, se
+  você a mandou para o fim, e a folha com o aviso do Registro.
 
   \chapter{Compilar e depositar}
 
@@ -2324,8 +2362,13 @@ latexmk -pdf tese
   \texttt{latexmk} pede o Perl.
 
   O arquivo sai em \textbf{PDF/A-2b}, como o depósito exige (Manual 2.2d). Antes
-  de entregar, inclua a ficha catalográfica real com \verb|\catalogcard{...}| e
-  confira a lista de verificação no fim do \texttt{manual.pdf}.
+  de entregar, inclua a ficha catalográfica real com \verb|\catalogcard{...}|,
+  pegue a folha da Coleta CAPES na página do Registro da COPPE
+  (\url{https://registro.daac.coppe.ufrj.br/deposito-de-defesas/depositos-2/}),
+  que a Coordenação do seu Programa preenche, e confira a lista de verificação
+  no fim do \texttt{manual.pdf}. As dúvidas mais comuns --- como mudar o que
+  parece fixo no documento --- estão nas perguntas frequentes do site do
+  CoppeTeX.
 
 \end{document}
 %</guiacoppe>
@@ -2385,7 +2428,7 @@ latexmk -pdf tese
 %    \begin{macrocode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{ufrj-coppe}[2026/09/15 v5.0 CoppeTeX COPPE/UFRJ unit style]
+\ProvidesPackage{ufrj-coppe}[2026/12/08 v5.0.1 CoppeTeX COPPE/UFRJ unit style]
 % O estilo so faz sentido com a classe: o que ele declara, e a classe que le.
 % Sem ela os comandos de declaracao nem existem, e o erro seria um "Undefined
 % control sequence" na primeira declaracao, sem dizer o que falta.
@@ -2543,7 +2586,7 @@ latexmk -pdf tese
 %    \begin{macrocode}
 %<*compat>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesClass{coppe}[2026/09/15 v5.0 CoppeTeX compatibility class: ufrj with ufrj-coppe]
+\ProvidesClass{coppe}[2026/12/08 v5.0.1 CoppeTeX compatibility class: ufrj with ufrj-coppe]
 \ClassWarningNoLine{coppe}{A classe coppe agora e a classe ufrj com o estilo\MessageBreak
   ufrj-coppe. Este documento compila como esta, mas troque\MessageBreak
   \string\documentclass[...]{coppe} por\MessageBreak
@@ -3117,7 +3160,7 @@ da classe;
 \usepackage{xcolor}
 \usepackage[colorlinks=true,allbordercolors=white]{hyperref}
 
-\newcommand\ufrjversion{v5.0}
+\newcommand\ufrjversion{v5.0.1}
 
 \newcolumntype{C}{>{\ttfamily\raggedright\arraybackslash}p{0.17\textwidth}}
 \newcolumntype{D}{>{\raggedright\arraybackslash}p{0.44\textwidth}}
@@ -3201,6 +3244,19 @@ the head of the abstract sheet, which \verb|\setupabstracts| turns on. Where
 the two disagree, the Manual wins.
 
 \medskip
+\textbf{The Registro notice.} At \verb|\end{document}| the style adds a last
+sheet, without folio, with the notice of the COPPE Registro: the work must
+include the folha adicional for the Coleta CAPES, available on the Registro
+webpage and filled by the Coordenação of the Programa. It is \emph{on by
+default}; \verb|\usepackage[semaviso]{ufrj-coppe}| --- or \texttt{nowarning},
+or either name as a class option --- leaves it out, and \texttt{aviso} turns it
+back on. Where the folha adicional itself goes is a class option:
+\texttt{folhaadicional} (after the title page, the default),
+\texttt{folhaadicionalnofim} (at the end) or \texttt{semfolhaadicional}
+(none); in English \texttt{capesform}, \texttt{endcapesform},
+\texttt{nocapesform}.
+
+\medskip
 \textbf{A thesis begun before v4.1} compiles as it is: \texttt{coppe.cls} is a
 compatibility class that loads \texttt{ufrj} with the same options, loads this
 style and warns once. The old public names --- \verb|\coppestring| and its
@@ -3210,7 +3266,10 @@ go on working, and a \verb|\renewcommand| by the old name still changes the
 colophon. It relaxes no rule of the class.
 
 \medskip
-Worked examples: \texttt{coppe-min-exemplo.tex}, only what is mandatory, and
+Start from \texttt{iniciomsc.tex} (M.Sc.) or \texttt{iniciodsc.tex} (D.Sc.):
+a complete work with its chapters in \texttt{capitulos/}, figures in
+\texttt{imagens/} and \texttt{referencias.bib}. Worked examples:
+\texttt{coppe-min-exemplo.tex}, only what is mandatory, and
 \texttt{coppe-max-exemplo.tex}, everything the class composes.\quad
 Problems: \url{https://github.com/COPPE-UFRJ/CoppeTeX/issues}
 \end{minipage}
