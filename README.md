@@ -3,7 +3,7 @@
 Classe LaTeX para teses, dissertações e Projetos de Graduação da UFRJ, conforme
 o *Manual para Elaboração e Normalização de Trabalhos Acadêmicos* da UFRJ/SiBI
 (9.ª ed. rev., 2026), com os estilos da COPPE e da Escola Politécnica e estilos
-biblatex ABNT.
+biblatex ABNT. Esta é a CoppeTeX 5.0.1 — *This is CoppeTeX 5.0.1.*
 
 > 🌐 **Site do projeto: <https://coppetex.coppe.ufrj.br>** — a porta de entrada:
 > baixe a sua distribuição, leia os manuais em PDF no navegador e comece por lá.
@@ -47,10 +47,14 @@ não exige instalar nada.
    que estiver na raiz do `.zip` vira a raiz do projeto.
 3. Em **Menu → Compiler**, confirme **pdfLaTeX**; em **Menu → TeX Live version**,
    use a mais recente.
-4. Abra o `coppe-min-exemplo.tex` (o ponto de partida) e, em
-   **Menu → Main document**, confirme que é ele o documento principal — o
-   projeto traz também o `coppe-max-exemplo.tex`, com tudo o que a classe
-   oferece. Troque o conteúdo pelo seu e compile.
+4. **Comece pelo arquivo `inicio`**: abra o `iniciomsc.tex` (dissertação de
+   mestrado) ou o `iniciodsc.tex` (tese de doutorado) — na Poli, o
+   `iniciottc.tex` — e, em **Menu → Main document**, escolha-o como documento
+   principal. Ele é um trabalho completo, já arrumado: capítulos em
+   `capitulos/`, figuras em `imagens/` e referências em `referencias.bib`.
+   Compile-o como está, troque os dados pelos seus e escreva por cima dos
+   capítulos. O `coppe-min-exemplo.tex` e o `coppe-max-exemplo.tex` ficam como
+   referência.
 
 As duas primeiras linhas de todo trabalho da COPPE são:
 
@@ -58,6 +62,10 @@ As duas primeiras linhas de todo trabalho da COPPE são:
 \documentclass[dsc]{ufrj}   % dsc = tese; msc = dissertação
 \usepackage{ufrj-coppe}
 ```
+
+Dúvidas comuns — como mudar o que parece fixo no documento, tirar o aviso do
+Registro, mudar a folha adicional de lugar — estão nas **[perguntas
+frequentes](https://coppe-ufrj.github.io/CoppeTeX/faq.html)** do site.
 
 **Não apague o `latexmkrc`** nem a pasta `coppetex/`: o `latexmkrc` é quem faz
 as listas de siglas, de símbolos, o glossário e o índice passarem pelo
@@ -86,14 +94,18 @@ Passo a passo:
    para a pasta onde vai escrever o trabalho. Mantenha **os arquivos da raiz e a
    pasta `coppetex/` juntos** — a classe procura os estilos e os logotipos ali
    ao lado do documento; não mova nada para dentro de subpastas.
-2. **Abra o `coppe-min-exemplo.tex`** (o ponto de partida, só o que a norma
-   exige) e troque o conteúdo pelo seu. O `coppe-max-exemplo.tex` mostra tudo o
-   que a classe oferece, comentado linha a linha.
+2. **Comece pelo arquivo `inicio`**: o `iniciomsc.tex` (mestrado) ou o
+   `iniciodsc.tex` (doutorado) da COPPE, ou o `iniciottc.tex` da Poli. É um
+   trabalho completo — capítulos em `capitulos/`, figuras em `imagens/`,
+   referências em `referencias.bib` —: compile-o como está, troque os dados
+   pelos seus e escreva por cima dos capítulos. O `coppe-min-exemplo.tex` (só o
+   que a norma exige) e o `coppe-max-exemplo.tex` (tudo o que a classe oferece,
+   comentado linha a linha) ficam como referência.
 3. **Compile.** O jeito recomendado, que resolve bibliografia, listas, glossário
    e índice sozinho:
 
    ```
-   latexmk -pdf coppe-min-exemplo
+   latexmk -pdf iniciomsc
    ```
 
    À mão, a sequência é: `pdflatex` → `biber` → `pdflatex` → `pdflatex`. O
@@ -103,6 +115,14 @@ Passo a passo:
 O PDF sai em **PDF/A-2b** por padrão, que é o formato que o depósito exige
 (Manual 2.2d). Antes de depositar, inclua a ficha catalográfica real, gerada em
 <http://fichacatalografica.sibi.ufrj.br/>, com `\catalogcard{ficha.pdf}`.
+
+**A folha adicional e o aviso do Registro.** A folha adicional (ficha
+catalográfica) sai logo depois da folha de rosto; as opções de classe
+`folhaadicionalnofim` e `semfolhaadicional` (em inglês `endcapesform` e
+`nocapesform`) a levam para o fim ou a tiram. Na COPPE, o trabalho termina com
+uma folha que reproduz o aviso do Registro — a folha da Coleta CAPES está em
+<https://registro.daac.coppe.ufrj.br/deposito-de-defesas/depositos-2/> e é
+preenchida pela Coordenação do Programa —; a opção `semaviso` a tira.
 
 Problemas comuns (erro de `coppetex/` não copiada, `\usepackage{ufrj-coppe}`
 esquecido, biber não rodado) estão na tabela "Se der problema" do
@@ -117,11 +137,12 @@ abaixo. Para quem está começando, **comece pelo guia**.
 
 | Manual | O que é | Para quem |
 |---|---|---|
-| **`coppe-guia.pdf`** / **`poli-guia.pdf`** | **Guia Passo a Passo para Usar o CoppeTeX**: como montar o trabalho (estrutura de pastas e arquivos, um capítulo por arquivo) e o que preencher no `.tex`. **Comece por aqui.** | Quem vai escrever |
+| **`coppe-guia.pdf`** / **`poli-guia.pdf`** | **Guia Passo a Passo para Usar o CoppeTeX**: como o arquivo `inicio` está montado (pastas, um capítulo por arquivo) e o que preencher no `.tex`. **Leia junto com o `inicio`.** | Quem vai escrever |
 | `manual.pdf` | A **norma** da UFRJ/SiBI (9.ª ed., 2026) demonstrada: um documento que obedece a tudo o que enuncia — margens, paginação, legendas, citações, referências. | Quem quer saber como o trabalho tem de sair |
 | `ufrj.pdf` | O **manual da classe**: todo comando e toda opção, um a um. | Consulta e referência |
 | `ufrj-coppe.pdf` / `ufrj-poli.pdf` | O **manual do estilo da unidade**: o que é da COPPE (ou da Escola Politécnica) — Programas/cursos, logotipo, frases da norma. | Consulta da unidade |
 | `ufrj-quickref.pdf` + `coppe-quickref.pdf` / `poli-quickref.pdf` | As **folhas de consulta rápida**, de uma página: a da classe e a de cada unidade. | Consulta rápida |
+| **Perguntas frequentes** ([no site](https://coppe-ufrj.github.io/CoppeTeX/faq.html)) | As dúvidas mais comuns, sobretudo como mudar o que parece fixo no documento. | Quem está escrevendo |
 | `coppe-min-exemplo.pdf` / `coppe-max-exemplo.pdf` (e os da Poli) | Os **exemplos já compilados**: o mínimo que a norma exige e tudo o que a classe oferece. | Ver o resultado pronto |
 
 O guia, o manual da norma e os exemplos são, eles mesmos, trabalhos compostos
@@ -265,4 +286,4 @@ reproduz e, se houver, o `.log` da compilação.
 GNU General Public License, versão 3 (`COPYING.txt`).
 
 <!-- registro de build -->
-_Último build exportado: 06/11/2026 — versão 5.0 (build/, dist-coppe, dist-poli, dist-biblatex, os `.zip` do raiz, o site `docs/` e o pacote CTAN)._
+_Último build exportado: 08/12/2026 — versão 5.0.1 (build/, dist-coppe, dist-poli, dist-biblatex, os `.zip` do raiz, o site `docs/` e o pacote CTAN)._
