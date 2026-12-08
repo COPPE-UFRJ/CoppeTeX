@@ -237,6 +237,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.0}{2026/10/29}{Equations follow the same option as the floats: numbered through the whole work by default, (1), (2), as in the only example, that of 5.7 of NBR 14724; within the chapter, (4.1), under numeracaoporcapitulo. The Manual (2.9) and the NBR ask only for the number in parentheses, on the right.}
 % \changes{v5.0}{2026/10/29}{Floats are numbered continuously through the whole work (Figura 1, 2, 3...), as 2.10 and 2.11 of the Manual and 5.8 of NBR 14724 ask: the number of order of occurrence in the text, and every example there is Figura 1, Quadro 1, Tabela 1. The new option numeracaoporcapitulo brings back the numbering within the chapter (Figura 4.1); numeracaocontinua names the default. It covers figure, table, quadro, the programs of listings, the algorithms of algorithm2e and the floats of newufrjfloat. Equations keep the chapter.}
 % \changes{v5.0}{2026/10/29}{The linha de pesquisa leaves the folha de rosto by default, and the new option linhanafolhaderosto brings it back. The body of the Manual does not list it among the elements of the folha de rosto; only the SiBI model carries it. researchline still records the value, and titlepageconcentrationarea and titlepagefield still fill the place without the option.}
+% \changes{v5.1}{2026/12/08}{The folha adicional gains a place: the new options folhaadicionalnofim (endcapesform) and semfolhaadicional (nocapesform) put it after the last page of the work or leave it out; folhaadicional (capesform), right after the folha de rosto, stays the default. A unit style can declare a closing sheet with the new ufrjdeclareendpage, typeset at end document after the folha adicional, without folio, in the last volume only and never in an exam.}
 % \changes{v5.0}{2026/11/05}{The Informacoes Coleta CAPES block of the folha adicional leaves the document by default, and the new option dadoscoleta brings it back. The sheet is filled by the Programa, so the student's document no longer carries the fields: without the option the folha adicional shows only the ficha catalografica, which is always present. The data commands (concentrationarea, productiontype, linkedproject, projectname, fundingagency) still record their values; the option is what makes the table appear.}
 % \changes{v5.0}{2026/10/28}{The place of the linha de pesquisa on the folha de rosto gains two alternatives: titlepageconcentrationarea (areaconcentracaonafolharosto) puts the area de concentracao, the one on the diploma, in place of the linha de pesquisa, labelled from a new key, concentrationarea, in every language pack, with the value of concentrationarea or the one in its optional argument; and titlepagefield (campofolharosto) puts there a label and a value given by the author. The place holds one thing; of the two requests the last one counts. Without a linha de pesquisa and without a request, or with an empty value, nothing is printed. The label of the area in the natureza block, under areanafolhaderosto, comes from the same key.}
 % \changes{v5.0}{2026/09/17}{The area de concentracao leaves the natureza block of the folha de rosto and of the folha de aprovacao, and the new option areanafolhaderosto brings it back. The SiBI model that 3.1.2.1.2 links to carries it on the folha adicional, as a Coleta CAPES field, and Annexes B and D end the natureza block at the degree; only the prose of 3.1.2.1.1(e) and 3.1.2.1.3(c) lists it among the elements of the two sheets. The data is untouched: areaconcentracao still feeds the folha adicional, where it is mandatory.}
@@ -1317,6 +1318,22 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %     |\productiontype|, |\linkedproject|, |\projectname| e |\fundingagency|; um
 %     campo sem valor sai vazio na tabela. Os dois exames e o seminário não
 %     levam folha adicional, com ou sem a opção.
+%   \item[\texttt{folhaadicional}, \texttt{folhaadicionalnofim},
+%     \texttt{semfolhaadicional}] \textbf{Onde fica a folha adicional} --- a
+%     da ficha catalográfica e, com |dadoscoleta|, dos campos da Coleta CAPES.
+%     Vale a última das três que for escrita.
+%     \begin{itemize}
+%       \item |folhaadicional| (\textbf{o padrão}): logo depois da folha de
+%         rosto, na segunda folha, como manda a 3.1.2.1.2.
+%       \item |folhaadicionalnofim|: depois da última página do trabalho, no
+%         |\end{document}| --- para o Programa trocá-la sem mexer no resto.
+%       \item |semfolhaadicional|: não sai em lugar nenhum, para quem junta a
+%         folha por fora, na hora do depósito.
+%     \end{itemize}
+%     Os nomes em inglês são |capesform|, |endcapesform| e |nocapesform|. A
+%     folha não tem fólio nem conta na paginação em nenhum dos dois lugares, e
+%     os exames e o seminário continuam sem ela. A COPPE acrescenta, no fim, a
+%     folha com o aviso do Registro (veja o manual do |ufrj-coppe|).
 %   \item[\texttt{numeracaoporcapitulo}] \textbf{Desligada por padrão}:
 %     figuras, tabelas, quadros, programas, algoritmos e os flutuantes de
 %     |\newufrjfloat| são numerados \textbf{em sequência no trabalho todo}
@@ -1613,6 +1630,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % |\ufrjdeclarelogos| & |\ufrjdeclaralogotipos| \\
 % |\ufrjdeclarenorm| & |\ufrjdeclaranorma| \\
 % |\ufrjdeclareplace| & |\ufrjdeclaralocal| \\
+% |\ufrjdeclareendpage| & |\ufrjdeclarapaginafinal| \\
 % |\ufrjdefunitstring| & |\ufrjdefinetextodaunidade| \\
 % |\ufrjdefstring| & |\ufrjdefinetexto| \\
 % |\ufrjstring| & |\ufrjtexto| \\
@@ -1818,6 +1836,12 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % folha em que o próximo volume começa.
 %
 % \subsection{Folha de rosto e folha da Coleta CAPES}\label{sec:folha-adicional}
+%
+% A \textbf{folha adicional} --- a da ficha catalográfica e, com a opção
+% |dadoscoleta|, dos campos da Coleta CAPES --- sai logo depois da folha de
+% rosto. As opções |folhaadicionalnofim| e |semfolhaadicional| (em inglês,
+% |endcapesform| e |nocapesform|) a levam para depois da última página ou a
+% tiram; a seção~\ref{sec:opcoes} as descreve.
 %
 % \DescribeMacro{\areaconcentracao}
 % \DescribeMacro{\concentrationarea}
@@ -3762,6 +3786,9 @@ rascunhoficha & [dsc,rascunhoficha] & \pre & Draft catalogue card while writing.
 resumosemreferencia & [dsc,resumosemreferencia] & \pre & Drop the work's own reference from the top of the three abstracts. It is printed by default (3.1.2.1.4, Annexes E and F). \\
 numeracaoporcapitulo & [dsc,numeracaoporcapitulo] & \pre & Number figures, tables, quadros, programs, algorithms and equations within the chapter (Figure 4.1, equation (4.1)). By default they run through the whole work (Figure 1, 2, 3; (1), (2)), as the UFRJ manual (2.10, 2.11) and NBR 14724 (5.7, 5.8) show. \\
 linhanafolhaderosto & [dsc,linhanafolhaderosto] & \pre & Print the research line (linhapesquisa) on the title page, above the advisors, as in the SiBI model. Off by default. \\
+folhaadicional & [dsc,folhaadicional] & \pre & The folha adicional (catalogue card, and the CAPES fields under \texttt{dadoscoleta}) right after the title page (3.1.2.1.2). The default. English name: \texttt{capesform}. \\
+folhaadicionalnofim & [dsc,folhaadicionalnofim] & \pre & The folha adicional after the last page of the work instead, so the Programa can swap it. English name: \texttt{endcapesform}. \\
+semfolhaadicional & [dsc,semfolhaadicional] & \pre & No folha adicional anywhere, for those who attach it at deposit. English name: \texttt{nocapesform}. \\
 dadoscoleta & [dsc,dadoscoleta] & \pre & Print the Informacoes Coleta CAPES block on the folha adicional (tipo de producao, projeto vinculado, nome do projeto, area de concentracao, agencias). Off by default: the sheet is filled by the Programa, so the folha adicional shows only the ficha catalografica. \\
 listasnosumario & [dsc,listasnosumario] & \pre & Put the pre-textual lists in the table of contents. Against NBR 6027 and the UFRJ manual (3.1.2.1.6): use only if your Programa requires it. \\
 simbolosalfabeticos & [dsc,simbolosalfabeticos] & \pre & List of symbols in alphabetical order instead of order of appearance. \\
@@ -3826,7 +3853,7 @@ semmorewrites & [dsc,semmorewrites] & \pre & Do not load \texttt{morewrites}. Sa
 \midrule
 
 \multicolumn{4}{@{}l@{}}{\normalfont\bfseries\small STRUCTURE}\\[2pt]
-\textbackslash maketitle & \textbackslash maketitle & \doc & Typesets cover, title page and CAPES sheet. After all the data. \\
+\textbackslash maketitle & \textbackslash maketitle & \doc & Typesets cover, title page and CAPES sheet (unless \texttt{folhaadicionalnofim} or \texttt{semfolhaadicional}). After all the data. \\
 \textbackslash frontmatter & \textbackslash frontmatter & \doc & Opens the pre-textual part and typesets the approval sheet. \\
 \textbackslash mainmatter & \textbackslash mainmatter & \doc & Opens the textual part. This is what starts printing the folio. \\
 \textbackslash backmatter & \textbackslash backmatter & \doc & Opens the post-textual part. \\
@@ -5250,6 +5277,23 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % a tabela sair.
 \newif\if@ufrjdadoscoleta \@ufrjdadoscoletafalse
 \DeclareOption{dadoscoleta}{\@ufrjdadoscoletatrue}
+% Onde fica a folha adicional (a da ficha catalografica e da Coleta CAPES).
+% A 3.1.2.1.2 a poe logo depois da folha de rosto, e e o padrao; mas a folha e
+% preenchida pelo Programa, e ha unidade que a quer no fim do documento, para o
+% Programa trocar sem mexer na paginacao, e ha quem a junte por fora, no
+% deposito. Tres opcoes, das quais vale a ultima escrita (ordem do autor
+% 2026-12-08): folhaadicional (no inicio, o padrao), folhaadicionalnofim e
+% semfolhaadicional, com os nomes em ingles capesform, endcapesform e
+% nocapesform. Os dois exames e o seminario continuam sem folha adicional, em
+% qualquer caso.
+\newif\if@ufrjfolhainicio \@ufrjfolhainiciotrue
+\newif\if@ufrjfolhafim \@ufrjfolhafimfalse
+\DeclareOption{folhaadicional}{\@ufrjfolhainiciotrue\@ufrjfolhafimfalse}
+\DeclareOption{folhaadicionalnofim}{\@ufrjfolhainiciofalse\@ufrjfolhafimtrue}
+\DeclareOption{semfolhaadicional}{\@ufrjfolhainiciofalse\@ufrjfolhafimfalse}
+\DeclareOption{capesform}{\@ufrjfolhainiciotrue\@ufrjfolhafimfalse}
+\DeclareOption{endcapesform}{\@ufrjfolhainiciofalse\@ufrjfolhafimtrue}
+\DeclareOption{nocapesform}{\@ufrjfolhainiciofalse\@ufrjfolhafimfalse}
 % Ilustracoes e tabelas: "numero de ordem de ocorrencia no texto" (2.10, 2.11;
 % NBR 14724 5.8), e os exemplos sao Figura 1, Quadro 1, Tabela 1. A numeracao
 % corre no trabalho todo; numeracaoporcapitulo devolve a do capitulo (4.1).
@@ -6001,6 +6045,15 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % seguir. O artigo vem à parte porque a frase é ``em conformidade com
 % \meta{artigo} \meta{título}'', e \emph{o} Manual e \emph{a} Norma pedem
 % artigos diferentes.
+%
+% \DescribeMacro{\ufrjdeclareendpage}
+% \DescribeMacro{\ufrjdeclarapaginafinal}
+% |\ufrjdeclareendpage|\marg{conteúdo} declara uma \textbf{folha final} da
+% unidade, que a classe compõe sozinha no |\end{document}|, depois de tudo ---
+% inclusive da folha adicional, quando ela vai para o fim ---, sem fólio e
+% centrada na altura da folha. Só o último volume a recebe, e os exames e o
+% seminário nunca. A COPPE declara aqui o aviso do Registro sobre a folha da
+% Coleta CAPES; |\ufrjdeclareendpage{}| desliga a folha de novo.
 %
 % \DescribeMacro{\ufrjdefunitstring}
 % \DescribeMacro{\ufrjdefinetextodaunidade}
@@ -7177,13 +7230,16 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % ("destination with the same identifier") and a bookmark that may land on the
 % wrong sheet. The folha adicional gets an anchor name of its own for the one
 % page it occupies; nothing is printed on it, so \thepage shows nowhere else.
-  \if@ufrjexame\else
+% Com folhaadicionalnofim ou semfolhaadicional (2026-12-08) a folha nao entra
+% aqui: no fim ela sai pelo \ufrj@paginasfinais, e sem ela nao sai em lugar
+% nenhum. A folha de aprovacao vem logo depois da de rosto, e e a folha 2.
+  \if@ufrjexame\else\if@ufrjfolhainicio
     \begingroup
       \def\thepage{\arabic{page}-folhaadicional}%
       \makefolhaadicional\clearpage
     \endgroup
     \addtocounter{page}{-1}%
-  \fi
+  \fi\fi
   \global\let\maketitle\relax%
   \global\let\and\relax}
 %    \end{macrocode}
@@ -7564,6 +7620,49 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
         height=.92\textheight,keepaspectratio]{\ufrj@fichafile}}%
   \end{center}
   \par}}
+%    \end{macrocode}
+% \end{macro}
+% \end{macro}
+%
+% \begin{macro}{\ufrjdeclareendpage}
+% \begin{macro}{\ufrj@paginasfinais}
+% As folhas que a classe poe depois da ultima pagina do autor, no
+% |\end{document}|: a folha adicional, com |folhaadicionalnofim|, e depois a
+% folha final que um estilo de unidade declare com |\ufrjdeclareendpage| -- a
+% COPPE declara o aviso do Registro sobre a folha da Coleta CAPES. Nenhuma das
+% duas tem folio nem conta na paginacao que se le no trabalho, e cada uma tem
+% um nome de ancora proprio, como a folha adicional do inicio, para o hyperref
+% nao achar duas paginas com o mesmo numero.
+%
+% Nos exames e no seminario nao sai nada: eles nao vao a biblioteca. Numa obra
+% em varios volumes, so o ultimo recebe as folhas finais.
+%    \begin{macrocode}
+% Vazia com \newcommand*: a forma sem estrela e \long, e o teste de vazio
+% abaixo compara pelo texto, para \ufrjdeclareendpage{} tambem desligar.
+\newcommand*\ufrj@endpage{}
+\newcommand\ufrjdeclareendpage[1]{\long\gdef\ufrj@endpage{#1}}
+\newcommand\ufrj@folhafinal[2]{%
+  \clearpage
+  \begingroup
+    \def\thepage{\arabic{page}-#1}%
+    #2\clearpage
+  \endgroup}
+\newcommand\ufrj@paginasfinais{%
+  \if@ufrjexame\else
+    \ifnum\ufrj@thisvolume<\ufrj@nvolumes\relax\else
+      \if@ufrjfolhafim
+        \ufrj@folhafinal{folhaadicional}{\makefolhaadicional}%
+      \fi
+      \if\relax\detokenize\expandafter{\ufrj@endpage}\relax\else
+        \ufrj@folhafinal{folhafinal}{%
+          \thispagestyle{empty}%
+          \null\vfill
+          {\singlespacing\ufrj@endpage\par}%
+          \vfill\null}%
+      \fi
+    \fi
+  \fi}
+\AtEndDocument{\ufrj@paginasfinais}
 %    \end{macrocode}
 % \end{macro}
 % \end{macro}
@@ -9045,6 +9144,7 @@ postamble
 \let\ufrjdeclaralogotipos\ufrjdeclarelogos
 \let\ufrjdeclaranorma\ufrjdeclarenorm
 \let\ufrjdeclaralocal\ufrjdeclareplace
+\let\ufrjdeclarapaginafinal\ufrjdeclareendpage
 \let\ufrjdefinetextodaunidade\ufrjdefunitstring
 \let\ufrjdefinetexto\ufrjdefstring
 \let\ufrjtexto\ufrjstring
