@@ -57,6 +57,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % de porcentagem e documentacao, linha sem ele e codigo, e os guardas de modulo
 % dizem para qual arquivo gerado cada trecho vai. O ufrj-coppe.ins diz o resto.
 % \fi
+% \changes{v5.1}{2026/12/08}{New iniciomsc.tex and iniciodsc.tex: the starting point of a COPPE dissertation or thesis, with the chapters, appendix, annex, figure and database of the shared model in capitulos/, imagens/ and referencias.bib.}
 % \changes{v5.1}{2026/12/08}{A closing sheet with the notice of the COPPE Registro: the work must include the folha adicional for the Coleta CAPES, available on the Registro webpage and filled by the Coordenacao of the Programa. On by default; the style options semaviso and nowarning, or the same names as class options, leave it out, and aviso turns it back on.}
 % \changes{v5.0}{2026/09/15}{First version of the COPPE unit style, split out of the class: the institute, the thirteen Programas, the right-hand logo, the COPPE phrases of the abstract header and the COPPE norm in the colophon, plus the names the class had until v4.1, the coppe compatibility class and the example documents, which all use this style.}
 %
@@ -1888,6 +1889,145 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 
 \end{document}
 %</minexemplo>
+%    \end{macrocode}
+%
+% \section{O modelo de trabalho: \texttt{iniciomsc.tex} e \texttt{iniciodsc.tex}}
+%
+% \label{COPPE:INICIO}
+% \textbf{É por aqui que o aluno começa.} O |iniciomsc.tex| (dissertação de
+% mestrado) e o |iniciodsc.tex| (tese de doutorado) são um trabalho completo e
+% realista da COPPE --- ``Teoria e Artefato para Resolver Problemas Difíceis'',
+% do PESC ---, arrumado como um trabalho de verdade deve ser: o documento
+% principal só com os dados e a ordem das folhas, um capítulo por arquivo em
+% |capitulos/|, as figuras em |imagens/| e as referências em
+% |referencias.bib|. Os dois incluem os mesmos cinco capítulos, o apêndice e o
+% anexo, que vêm do |ufrj.dtx| (são de toda unidade); só mudam o tipo do
+% trabalho e o autor. O aluno troca os dados, apaga o texto dos capítulos e
+% escreve o seu.
+%
+% O |coppe-min-exemplo.tex| e o |coppe-max-exemplo.tex| continuam na
+% distribuição, como referência: o primeiro mostra só o obrigatório, num
+% arquivo só; o segundo, tudo o que a classe oferece.
+%    \begin{macrocode}
+%<*inicio>
+%% !TeX program = pdflatex
+%% !TeX encoding = UTF-8
+%% !TeX spellcheck = pt_BR
+%% !BIB program = biber
+%%
+%<msc>%% iniciomsc.tex -- o ponto de partida de uma DISSERTAÇÃO DE MESTRADO da
+%<dsc>%% iniciodsc.tex -- o ponto de partida de uma TESE DE DOUTORADO da
+%% COPPE/UFRJ. Troque os dados abaixo pelos seus, apague o texto dos capítulos
+%% em capitulos/ e escreva o seu. As figuras ficam em imagens/, e as
+%% referências, em referencias.bib.
+%%
+%% Compile este arquivo (ele é o documento principal):
+%%   latexmk -pdf <este arquivo>
+%% ou: pdflatex -> biber -> pdflatex -> pdflatex. No Overleaf, escolha este
+%% arquivo em Menu > Main document.
+%%
+%% Opções que você pode querer mudar (todas no \documentclass abaixo):
+%%   dsc / msc ........... tese de doutorado / dissertação de mestrado
+%%   english, spanish .... trabalho escrito em inglês ou espanhol
+%%   twoside ............. margens espelhadas, para imprimir frente e verso
+%%   numbers ............. citações numéricas em vez de autor-data
+%%   folhaadicionalnofim . a folha adicional (ficha catalográfica) no fim
+%%   semfolhaadicional ... sem a folha adicional
+%%   semaviso ............ sem a folha final com o aviso do Registro da COPPE
+%% A lista completa está no manual da classe (manuais/ufrj.pdf) e nas
+%% perguntas frequentes do site do CoppeTeX.
+%<msc>\documentclass[msc]{ufrj}
+%<dsc>\documentclass[dsc]{ufrj}
+\usepackage{ufrj-coppe}
+
+\addbibresource{referencias.bib}
+
+\begin{document}
+  \title{Teoria e Artefato para Resolver Problemas Difíceis}
+  \foreigntitle{Theory and Artifact to Solve Hard Problems}
+%<msc>  \author{José da}{Silva}
+%<dsc>  \author{Chris}{Silva}
+  \advisor{Ana Maria}{Ribeiro}{D.Sc.}{UFRJ}
+  % A folha de aprovação lista a banca na ordem declarada aqui; o orientador,
+  % que a preside, vem primeiro (3.1.2.1.3e).
+  \examiner{Ana Maria Ribeiro}{D.Sc.}{UFRJ}
+  \examiner{Paulo Henrique Costa}{D.Sc.}{UFRJ}
+  \examiner{Luiza Fernandes Lima}{Ph.D.}{UFF}
+%<dsc>  \examiner{Ricardo Alves Pereira}{D.Sc.}{UFRJ}
+%<dsc>  \examiner{Beatriz Moura Santos}{D.Sc.}{USP}
+  % A sigla do Programa: PEB, PEC, PEE, PEM, PEMM, PEN, PENO, PENT, PEP, PEQ,
+  % PESC, PET ou PPE.
+  \department{PESC}
+  \date{12}{2026}
+  \approvaldate{15 de dezembro de 2026}
+
+  % Palavras-chave, ao final de cada resumo (3.1.2.1.4 e 3.1.2.1.5).
+  \keyword{problemas difíceis}
+  \keyword{otimização combinatória}
+  \keyword{ciência do projeto}
+  \foreignkeyword{hard problems}
+  \foreignkeyword{combinatorial optimization}
+  \foreignkeyword{design science}
+
+  % A ficha catalográfica oficial vem do gerador do SiBI
+  % (fichacatalografica.sibi.ufrj.br). Com o arquivo em mãos, ponha-o nesta
+  % pasta e descomente a linha abaixo:
+  % \catalogcard{ficha.pdf}
+
+  % Capa, folha de rosto e folha adicional.
+  \maketitle
+
+  % Folha de aprovação.
+  \frontmatter
+
+  \chapter*{Agradecimentos}
+  Agradeço à minha orientadora, aos colegas do laboratório e à minha
+  família. Agradeço também ao Conselho Nacional de Desenvolvimento
+  Científico e Tecnológico (CNPq), pelo apoio financeiro.
+
+  \begin{abstract}
+  Muitos problemas práticos de engenharia são difíceis no sentido da teoria
+  da computação: não se conhece algoritmo eficiente que os resolva de forma
+  exata. Este trabalho propõe uma teoria sobre a estrutura das instâncias que
+  ocorrem na prática e um artefato que a explora, decompondo a instância,
+  resolvendo as partes e recompondo a solução. A avaliação em instâncias de
+  referência indica que o artefato reduz o esforço de solução com perda
+  pequena de qualidade.
+  \end{abstract}
+
+  \begin{foreignabstract}
+  Many practical engineering problems are hard in the sense of the theory of
+  computation: no efficient algorithm is known to solve them exactly. This
+  work proposes a theory about the structure of the instances that occur in
+  practice and an artifact that exploits it, decomposing the instance,
+  solving the parts and recombining the solution. The evaluation on benchmark
+  instances indicates that the artifact reduces the solution effort with a
+  small loss of quality.
+  \end{foreignabstract}
+
+  % As listas vêm depois dos resumos, e o sumário é sempre o último.
+  \listoffigures
+  \listofquadros
+  \listoftables
+  \tableofcontents
+
+  \mainmatter
+  \input{capitulos/introducao}
+  \input{capitulos/fundamentacao}
+  \input{capitulos/proposta}
+  \input{capitulos/avaliacao}
+  \input{capitulos/conclusao}
+
+  \backmatter
+  \printbibliography
+
+  \appendix
+  \input{capitulos/apendice}
+
+  \annex
+  \input{capitulos/anexo}
+\end{document}
+%</inicio>
 %    \end{macrocode}
 %
 % \subsection{O guia passo a passo}
