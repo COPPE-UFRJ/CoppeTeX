@@ -122,7 +122,9 @@ arquivos da raiz e a pasta `coppetex/` junto com o seu `.tex`.
   gswin64c -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -sOutputFile=ficha-pdfa.pdf ficha.pdf
   ```
 
-  e então `\catalogcard{ficha-pdfa.pdf}`. Veja as
+  e então `\catalogcard{ficha-pdfa.pdf}`. Ou, mais simples, transforme a ficha
+  numa imagem PNG a 300 dpi (`pdftoppm -png -r 300 -singlefile ficha.pdf ficha`) e
+  inclua `\catalogcard{ficha.png}`. Veja as
   [perguntas frequentes](https://coppe-ufrj.github.io/CoppeTeX/faq.html#ficha-pdfa).
 
 ## Pedidos e defeitos
