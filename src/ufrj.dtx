@@ -1936,7 +1936,15 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %   -dEmbedAllFonts=true -sOutputFile=ficha-pdfa.pdf ficha.pdf
 % \end{verbatim}
 % ou salve-a como PDF/A no Acrobat, e inclua a cópia:
-% |\catalogcard{ficha-pdfa.pdf}|.
+% |\catalogcard{ficha-pdfa.pdf}|. O outro caminho, mais simples, é transformar
+% a ficha numa imagem PNG a 300~dpi --- imagem não tem fonte ---, com o
+% |pdftoppm| do Poppler ou com o Ghostscript:
+% \begin{verbatim}
+% pdftoppm -png -r 300 -singlefile ficha.pdf ficha
+% gswin64c -dNOPAUSE -dBATCH -sDEVICE=png16m -r300 -sOutputFile=ficha.png ficha.pdf
+% \end{verbatim}
+% e incluir |\catalogcard{ficha.png}|; o texto da ficha deixa de ser
+% selecionável. Nos dois casos, confira o PDF final no veraPDF.
 %
 % \subsection{As folhas, uma a uma}\label{sec:resumos}
 %
