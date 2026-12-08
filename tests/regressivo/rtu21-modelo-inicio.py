@@ -11,7 +11,9 @@ pelas listas do tools/distribuicoes.py -- e compila com o biber. Cobra:
 2. os cinco capitulos, o apendice e o anexo estao no sumario;
 3. a figura de imagens/ entrou (a Lista de figuras tem a Figura 1);
 4. na COPPE, a ultima folha e o aviso do Registro; na Poli, nao ha aviso;
-5. o titulo e o autor do modelo estao na capa.
+5. o titulo e o autor do modelo estao na capa;
+6. capitulos, apendice e anexo entram com \\include, que abre folha nova, e
+   nao com \\input (5.0.2).
 """
 import io
 import os
@@ -70,6 +72,10 @@ for principal, coppe, autor in (("iniciomsc.tex", True, "JOSÉ DA SILVA"),
                                 ("iniciodsc.tex", True, "CHRIS SILVA"),
                                 ("iniciottc.tex", False, "JOSÉ DA SILVA")):
     stem = principal[:-4]
+    fonte = io.open(os.path.join(SRC, principal), encoding="utf-8").read()
+    if "\\input{capitulos/" in fonte or fonte.count("\\include{capitulos/") != 7:
+        problemas.append("[%s] os 7 arquivos de capitulos/ deviam entrar com "
+                         "\\include" % principal)
     pasta = tempfile.mkdtemp(prefix="coppe-inicio-")
     try:
         monta(principal, pasta)
