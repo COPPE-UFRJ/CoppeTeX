@@ -450,6 +450,17 @@
 
   Ela \textbf{não é contada nem numerada}, como diz a \autoref{sec:paginacao}.
 
+  O lugar dela é o que o Manual manda, logo depois da folha de rosto, e é o
+  padrão da classe. Como a folha é do Programa, há quem prefira deixá-la para o
+  fim do documento, ou juntá-la por fora, na hora do depósito: as opções de
+  classe \verb|folhaadicionalnofim| e \verb|semfolhaadicional| (em inglês,
+  \verb|endcapesform| e \verb|nocapesform|) fazem isso, e
+  \verb|folhaadicional| (\verb|capesform|) dá nome ao padrão. Na
+  \useacronym{coppe}, o trabalho termina ainda com uma folha que reproduz o aviso
+  do Registro: a folha da Coleta CAPES está na página do Registro e é preenchida
+  pela Coordenação do Programa. Ela sai sozinha, e a opção \verb|semaviso| a
+  tira.
+
   A ficha catalográfica não é composta pelo autor nem pela classe: vem do gerador
   do \useacronym{sibi} ou da biblioteca do Programa, e entra no trabalho como um PDF.
 
@@ -1117,6 +1128,8 @@ public class Saudacao {
       campos da Coleta CAPES --- \verb|\concentrationarea|,
       \verb|\productiontype|, \verb|\linkedproject|, \verb|\projectname|,
       \verb|\fundingagency| --- só com a opção de classe \verb|dadoscoleta|;
+      o lugar da folha, com \verb|folhaadicionalnofim| ou
+      \verb|semfolhaadicional|;
     \item estrutura: \verb|\maketitle|, \verb|\frontmatter|, \verb|\mainmatter|,
       \verb|\backmatter|, \verb|\dedication|, \verb|\appendix|, \verb|\annex|;
     \item ilustrações: \verb|\source|, ambiente \verb|framefloat|,
