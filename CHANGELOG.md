@@ -4,6 +4,28 @@ Project changes worth noting, newest first. Follows
 [Keep a Changelog](https://keepachangelog.com/) loosely; dates are
 ISO-8601.
 
+## [5.0.1] — 2026-12-08 — Folha adicional em três lugares, aviso do Registro e o arquivo `inicio`
+
+- **A folha adicional tem três lugares**, por opção de classe: `folhaadicional`
+  (logo depois da folha de rosto, o padrão), `folhaadicionalnofim` (depois da
+  última página) e `semfolhaadicional` (nenhum); em inglês `capesform`,
+  `endcapesform` e `nocapesform`. Os exames e o seminário continuam sem ela.
+- **Folha final da unidade**: novo `\ufrjdeclareendpage` (`\ufrjdeclarapaginafinal`),
+  composta no `\end{document}`, sem fólio, só no último volume e nunca em exame.
+- **COPPE: aviso do Registro** no fim do trabalho — a Folha Adicional da Coleta
+  CAPES está na página do Registro e é preenchida pela Coordenação do Programa.
+  Sai por padrão; `semaviso` ou `nowarning` (no estilo ou na classe) a tira, e
+  `aviso` a devolve.
+- **O arquivo `inicio`, por onde o aluno começa**: `iniciomsc.tex` e
+  `iniciodsc.tex` (COPPE) e `iniciottc.tex` (Poli), com cinco capítulos em
+  `capitulos/`, apêndice, anexo, uma figura em `imagens/` e `referencias.bib`
+  — "Teoria e Artefato para Resolver Problemas Difíceis". Os capítulos saem do
+  `ufrj.dtx`, comuns a toda unidade.
+- **Correção**: `\source` sem `\illustrationwidth` dava *Missing number* em
+  núcleos do LaTeX em que a macro vazia `\long` não é igual a `\@empty`.
+- READMEs, guias passo a passo, manuais, referências rápidas e o site
+  atualizados; o site ganhou a página de **perguntas frequentes** (`faq.html`).
+
 ## [5.0] — 2026-11-06 — Folha adicional opcional, guia passo a passo e site
 
 - **Coleta CAPES opcional**: nova opção de classe `dadoscoleta`. Por padrão a
