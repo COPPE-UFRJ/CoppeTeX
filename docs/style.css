@@ -42,3 +42,27 @@ h3{font-size:22px;letter-spacing:-.5px}
 .explore h2{font-size:40px}
 @media(max-width:760px){h2,.library h2{font-size:30px}.hero-copy{max-width:100%}.hero-art{margin-top:30px}h1{line-height:1.15}.explore h2{font-size:35px}}
 @media(max-width:390px){.header{gap:14px}.header nav{margin-left:0;font-size:11px;gap:16px}h1{font-size:38px;letter-spacing:-1.2px}.brand .brand-logo{width:165px}}
+
+/* 08/12/2026: página de perguntas frequentes (faq.html). */
+nav a[aria-current="page"]{color:var(--wine)}
+.faq-intro{padding-bottom:20px}
+.faq-intro h1{font-size:clamp(34px,3.6vw,50px)}
+.faq-intro .intro{max-width:760px}
+.faq-intro code,.faq code{font-family:Consolas,'Courier New',monospace;font-size:.92em;background:#f1ebe7;padding:1px 5px;border-radius:3px}
+.faq-toc{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px;font-size:13px}
+.faq-toc a{border-bottom:1px solid #cdbfc0;padding-bottom:3px}
+.faq-toc a:hover{color:var(--wine)}
+.faq{padding-block:38px;border-top:1px solid var(--line)}
+.faq h2{margin-bottom:18px}
+.faq-note{font-size:13px;color:var(--muted);max-width:760px;margin:0 0 16px}
+.faq details{border-bottom:1px solid var(--line);background:#fff;padding:0 20px;margin-bottom:8px;border-radius:4px}
+.faq summary{cursor:pointer;padding:16px 0;font-family:'Poppins',Verdana,sans-serif;font-weight:500;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--wine);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:'−'}
+.faq details>div{padding:0 0 16px;font-size:14px;max-width:820px}
+.faq details p{margin:0 0 10px}
+.faq details ul{margin:0 0 10px;padding-left:20px}
+.faq details a{color:var(--wine);border-bottom:1px solid #cdbfc0}
+.faq pre{background:#2f2a2b;color:#f4efec;padding:14px 16px;border-radius:4px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+.faq pre code{background:none;padding:0;color:inherit}
