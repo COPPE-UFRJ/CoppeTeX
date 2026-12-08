@@ -113,8 +113,17 @@ arquivos da raiz e a pasta `coppetex/` junto com o seu `.tex`.
 ## Antes de depositar
 
 - O PDF sai em **PDF/A-2b** por padrão (item 2.2(d) do Manual).
-- Inclua a ficha catalográfica real, de <http://fichacatalografica.sibi.ufrj.br/>:
-  `\catalogcard{ficha.pdf}`.
+- Inclua a ficha catalográfica real, de <http://fichacatalografica.sibi.ufrj.br/>,
+  **depois de convertê-la**: o PDF do gerador não embute as fontes e, incluído
+  como vem, faz o trabalho deixar de ser PDF/A. Com o Ghostscript (`gs` no
+  Linux e no macOS):
+
+  ```
+  gswin64c -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -sOutputFile=ficha-pdfa.pdf ficha.pdf
+  ```
+
+  e então `\catalogcard{ficha-pdfa.pdf}`. Veja as
+  [perguntas frequentes](https://coppe-ufrj.github.io/CoppeTeX/faq.html#ficha-pdfa).
 
 ## Pedidos e defeitos
 
