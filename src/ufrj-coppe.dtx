@@ -8,7 +8,7 @@
 %
 % Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
 %                         Geraldo Xexéo and Eduardo Mangeli.
-% CoppeTeX 5.0.1.
+% CoppeTeX 5.0.2.
 %
 % This program is free software; you can redistribute it and/or modify
 % it under the terms of the GNU General Public License version 3 as
@@ -57,11 +57,12 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % de porcentagem e documentacao, linha sem ele e codigo, e os guardas de modulo
 % dizem para qual arquivo gerado cada trecho vai. O ufrj-coppe.ins diz o resto.
 % \fi
+% \changes{v5.0.2}{2026/12/08}{The starting documents bring each chapter, the appendix and the annex with include instead of input, so each one opens a new sheet as the norm requires and includeonly works; the guide, the quick reference and the examples say so. The catalogue card is converted by hand before it is included (Ghostscript or Acrobat), since the SiBI generator does not embed its fonts and the work stops being PDF/A (\#172).}
 % \changes{v5.0.1}{2026/12/08}{New iniciomsc.tex and iniciodsc.tex: the starting point of a COPPE dissertation or thesis, with the chapters, appendix, annex, figure and database of the shared model in capitulos/, imagens/ and referencias.bib.}
 % \changes{v5.0.1}{2026/12/08}{A closing sheet with the notice of the COPPE Registro: the work must include the folha adicional for the Coleta CAPES, available on the Registro webpage and filled by the Coordenacao of the Programa. On by default; the style options semaviso and nowarning, or the same names as class options, leave it out, and aviso turns it back on.}
 % \changes{v5.0}{2026/09/15}{First version of the COPPE unit style, split out of the class: the institute, the thirteen Programas, the right-hand logo, the COPPE phrases of the abstract header and the COPPE norm in the colophon, plus the names the class had until v4.1, the coppe compatibility class and the example documents, which all use this style.}
 %
-% \ProvidesFile{ufrj-coppe.dtx}[2026/12/08 v5.0.1 CoppeTeX]
+% \ProvidesFile{ufrj-coppe.dtx}[2026/12/08 v5.0.2 CoppeTeX]
 % \GetFileInfo{ufrj-coppe.dtx}
 %
 % \title{O estilo \texttt{ufrj-coppe}\\
@@ -416,8 +417,10 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   %   \projectname{Nome do Projeto de Pesquisa ao qual o trabalho se vincula (caso haja)}
   %   \fundingagency{Conselho Nacional de Desenvolvimento Científico e Tecnológico}{CNPq}
   % A ficha catalográfica aparece sempre; a oficial vem de
-  % fichacatalografica.sibi.ufrj.br -- tendo o arquivo, a moldura vazia some:
-  % \catalogcard{ficha.pdf}
+  % fichacatalografica.sibi.ufrj.br -- tendo o arquivo, a moldura vazia some.
+  % Converta-a antes, para embutir as fontes, ou o PDF deixa de ser PDF/A
+  % (perguntas frequentes do site, "A ficha quebra o PDF/A"):
+  % \catalogcard{ficha-pdfa.pdf}
 
   % ORDEM DOS ELEMENTOS PRÉ-TEXTUAIS (Manual 3.1.2). A classe confere esta
   % ordem: um elemento fora dela é erro de compilação, e a mensagem diz o que
@@ -1841,8 +1844,9 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   % projeto, área de concentração e agências de fomento) é preenchido pelo
   % Programa e só sai com a opção de classe `dadoscoleta'; os comandos estão no
   % manual (ufrj.pdf) e na folha de consulta rápida. A ficha oficial vem do
-  % gerador do SiBI -- com o arquivo em mãos, descomente a linha abaixo:
-  % \catalogcard{ficha.pdf}
+  % gerador do SiBI; converta-a antes, para embutir as fontes, ou o PDF deixa de
+  % ser PDF/A (perguntas frequentes do site). Depois, descomente a linha abaixo:
+  % \catalogcard{ficha-pdfa.pdf}
 
   % A ordem dos elementos pré-textuais é a da 3.1.2 do Manual, e a classe a
   % confere: um elemento fora dela é erro de compilação, e a mensagem diz o
@@ -1973,9 +1977,11 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   \foreignkeyword{design science}
 
   % A ficha catalográfica oficial vem do gerador do SiBI
-  % (fichacatalografica.sibi.ufrj.br). Com o arquivo em mãos, ponha-o nesta
-  % pasta e descomente a linha abaixo:
-  % \catalogcard{ficha.pdf}
+  % (fichacatalografica.sibi.ufrj.br). ATENÇÃO: o PDF do gerador não embute as
+  % fontes, e incluído como vem faz o trabalho inteiro deixar de ser PDF/A.
+  % Converta-o antes (veja "A ficha quebra o PDF/A" nas perguntas frequentes
+  % do site), ponha a cópia convertida nesta pasta e descomente a linha abaixo:
+  % \catalogcard{ficha-pdfa.pdf}
 
   % Capa, folha de rosto e folha adicional.
   \maketitle
@@ -2015,20 +2021,20 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   \tableofcontents
 
   \mainmatter
-  \input{capitulos/introducao}
-  \input{capitulos/fundamentacao}
-  \input{capitulos/proposta}
-  \input{capitulos/avaliacao}
-  \input{capitulos/conclusao}
+  \include{capitulos/introducao}
+  \include{capitulos/fundamentacao}
+  \include{capitulos/proposta}
+  \include{capitulos/avaliacao}
+  \include{capitulos/conclusao}
 
   \backmatter
   \printbibliography
 
   \appendix
-  \input{capitulos/apendice}
+  \include{capitulos/apendice}
 
   \annex
-  \input{capitulos/anexo}
+  \include{capitulos/anexo}
 \end{document}
 %</inicio>
 %    \end{macrocode}
@@ -2189,7 +2195,7 @@ minha-dissertacao/
   Os nomes das pastas e dos arquivos são seus; o que importa é a ideia: o
   principal monta, e cada parte mora no seu arquivo. Para acrescentar um
   capítulo, crie o arquivo em \texttt{capitulos/} e acrescente um
-  \verb|\input| no principal; numerar o nome (\texttt{01-}, \texttt{02-})
+  \verb|\include| no principal; numerar o nome (\texttt{01-}, \texttt{02-})
   mantém a lista em ordem no editor. Uma figura nova vai para
   \texttt{imagens/} e entra com
   \verb|\includegraphics[width=...]{imagens/nome}|.
@@ -2228,31 +2234,32 @@ minha-dissertacao/
   \tableofcontents
 
   \mainmatter      % o texto
-  \input{capitulos/introducao}
-  \input{capitulos/fundamentacao}
-  \input{capitulos/proposta}
-  \input{capitulos/avaliacao}
-  \input{capitulos/conclusao}
+  \include{capitulos/introducao}
+  \include{capitulos/fundamentacao}
+  \include{capitulos/proposta}
+  \include{capitulos/avaliacao}
+  \include{capitulos/conclusao}
 
   \backmatter      % referencias e, depois, apendices e anexos
   \printbibliography
   \appendix
-  \input{capitulos/apendice}
+  \include{capitulos/apendice}
   \annex
-  \input{capitulos/anexo}
+  \include{capitulos/anexo}
 \end{document}   % a classe poe aqui as folhas finais
 \end{verbatim}
 
-  Cada \verb|\input{capitulos/introducao}| traz o conteúdo de
+  Cada \verb|\include{capitulos/introducao}| traz o conteúdo de
   \texttt{capitulos/introducao.tex} (sem a extensão, e com barra para frente
-  mesmo no Windows). Dentro de cada arquivo de capítulo vai só o conteúdo ---
-  \verb|\chapter{...}| e o texto ---, sem preâmbulo e sem
-  \verb|\begin{document}|.
+  mesmo no Windows) e \textbf{começa sempre numa folha nova}, como a norma pede
+  para cada capítulo, apêndice e anexo. Dentro de cada arquivo de capítulo vai
+  só o conteúdo --- \verb|\chapter{...}| e o texto ---, sem preâmbulo e sem
+  \verb|\begin{document}|. Use \verb|\include| só para capítulos, apêndices
+  e anexos; um trecho que não abre folha nova entra com \verb|\input|.
 
-  Numa tese longa, troque \verb|\input| por \verb|\include| nos capítulos:
-  aí dá para compilar só o capítulo em que você está com \verb|\includeonly|
-  no preâmbulo, o que acelera muito e mantém a numeração das páginas e das
-  referências:
+  O \verb|\include| tem outra vantagem: numa tese longa, dá para compilar só o
+  capítulo em que você está com \verb|\includeonly| no preâmbulo, o que
+  acelera muito e mantém a numeração das páginas e das referências:
 
 \begin{verbatim}
 \includeonly{capitulos/proposta}
@@ -2294,8 +2301,31 @@ minha-dissertacao/
     a opção \verb|dadoscoleta| e informe \verb|\concentrationarea|,
     \verb|\productiontype|, \verb|\linkedproject|, \verb|\projectname| e
     \verb|\fundingagency|. A ficha vem de \texttt{fichacatalografica.sibi.ufrj.br}
-    e entra com \verb|\catalogcard{ficha.pdf}|.
+    e entra com \verb|\catalogcard{ficha-pdfa.pdf}| --- \textbf{depois de
+    convertida}, como diz a seção seguinte.
   \end{description}
+
+  \section{A ficha catalográfica e o PDF/A}
+
+  O PDF que o gerador do SiBI entrega \textbf{não embute as fontes} (usa a
+  Helvetica do leitor de PDF). Incluído como vem, ele faz o trabalho inteiro
+  deixar de ser PDF/A-2b: o veraPDF reprova pela regra 6.2.11.4.1 da ISO
+  19005-2. Converta a ficha \textbf{antes} de incluí-la, de um destes jeitos:
+
+  \begin{description}
+  \item[Ghostscript] (gratuito; no Windows o comando é \texttt{gswin64c}, no
+    Linux e no macOS é \texttt{gs}):
+\begin{verbatim}
+gswin64c -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress
+  -dEmbedAllFonts=true -sOutputFile=ficha-pdfa.pdf ficha.pdf
+\end{verbatim}
+  \item[Acrobat ou um conversor] que salve em PDF/A (no Acrobat,
+    \emph{Salvar como} $\to$ PDF/A), ou que embuta as fontes.
+  \end{description}
+
+  Inclua a cópia, \verb|\catalogcard{ficha-pdfa.pdf}|, e confira o PDF final no
+  veraPDF. No Overleaf, converta no seu computador e envie a cópia.
+
 
   \section{Onde fica a folha adicional, e o aviso do Registro}
 
@@ -2337,8 +2367,8 @@ minha-dissertacao/
   etc.) e o \verb|\tableofcontents| fecham a parte, nessa ordem.
 
   \textbf{Textual} --- a introdução, o desenvolvimento e a conclusão, cada
-  capítulo no seu arquivo, trazidos por \verb|\input| (ou \verb|\include|)
-  depois do \verb|\mainmatter|.
+  capítulo no seu arquivo, trazidos por \verb|\include| depois do
+  \verb|\mainmatter|.
 
   \textbf{Pós-textual} --- depois do \verb|\backmatter|: as referências
   (\verb|\printbibliography|), e então os apêndices (depois de \verb|\appendix|) e
@@ -2428,7 +2458,7 @@ latexmk -pdf tese
 %    \begin{macrocode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{ufrj-coppe}[2026/12/08 v5.0.1 CoppeTeX COPPE/UFRJ unit style]
+\ProvidesPackage{ufrj-coppe}[2026/12/08 v5.0.2 CoppeTeX COPPE/UFRJ unit style]
 % O estilo so faz sentido com a classe: o que ele declara, e a classe que le.
 % Sem ela os comandos de declaracao nem existem, e o erro seria um "Undefined
 % control sequence" na primeira declaracao, sem dizer o que falta.
@@ -2588,7 +2618,7 @@ latexmk -pdf tese
 %    \begin{macrocode}
 %<*compat>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesClass{coppe}[2026/12/08 v5.0.1 CoppeTeX compatibility class: ufrj with ufrj-coppe]
+\ProvidesClass{coppe}[2026/12/08 v5.0.2 CoppeTeX compatibility class: ufrj with ufrj-coppe]
 \ClassWarningNoLine{coppe}{A classe coppe agora e a classe ufrj com o estilo\MessageBreak
   ufrj-coppe. Este documento compila como esta, mas troque\MessageBreak
   \string\documentclass[...]{coppe} por\MessageBreak
@@ -3162,7 +3192,7 @@ da classe;
 \usepackage{xcolor}
 \usepackage[colorlinks=true,allbordercolors=white]{hyperref}
 
-\newcommand\ufrjversion{v5.0.1}
+\newcommand\ufrjversion{v5.0.2}
 
 \newcolumntype{C}{>{\ttfamily\raggedright\arraybackslash}p{0.17\textwidth}}
 \newcolumntype{D}{>{\raggedright\arraybackslash}p{0.44\textwidth}}
