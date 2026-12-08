@@ -237,6 +237,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.0}{2026/10/29}{Equations follow the same option as the floats: numbered through the whole work by default, (1), (2), as in the only example, that of 5.7 of NBR 14724; within the chapter, (4.1), under numeracaoporcapitulo. The Manual (2.9) and the NBR ask only for the number in parentheses, on the right.}
 % \changes{v5.0}{2026/10/29}{Floats are numbered continuously through the whole work (Figura 1, 2, 3...), as 2.10 and 2.11 of the Manual and 5.8 of NBR 14724 ask: the number of order of occurrence in the text, and every example there is Figura 1, Quadro 1, Tabela 1. The new option numeracaoporcapitulo brings back the numbering within the chapter (Figura 4.1); numeracaocontinua names the default. It covers figure, table, quadro, the programs of listings, the algorithms of algorithm2e and the floats of newufrjfloat. Equations keep the chapter.}
 % \changes{v5.0}{2026/10/29}{The linha de pesquisa leaves the folha de rosto by default, and the new option linhanafolhaderosto brings it back. The body of the Manual does not list it among the elements of the folha de rosto; only the SiBI model carries it. researchline still records the value, and titlepageconcentrationarea and titlepagefield still fill the place without the option.}
+% \changes{v5.1}{2026/12/08}{The shared model of a work: ufrj.ins generates the five chapters (introducao, fundamentacao, proposta, avaliacao, conclusao), the appendix, the annex and referencias.bib that the units' starting documents (iniciomsc.tex, iniciodsc.tex, iniciottc.tex) include from capitulos/.}
 % \changes{v5.1}{2026/12/08}{The folha adicional gains a place: the new options folhaadicionalnofim (endcapesform) and semfolhaadicional (nocapesform) put it after the last page of the work or leave it out; folhaadicional (capesform), right after the folha de rosto, stays the default. A unit style can declare a closing sheet with the new ufrjdeclareendpage, typeset at end document after the folha adicional, without folio, in the last volume only and never in an exam.}
 % \changes{v5.0}{2026/11/05}{The Informacoes Coleta CAPES block of the folha adicional leaves the document by default, and the new option dadoscoleta brings it back. The sheet is filled by the Programa, so the student's document no longer carries the fields: without the option the folha adicional shows only the ficha catalografica, which is always present. The data commands (concentrationarea, productiontype, linkedproject, projectname, fundingagency) still record their values; the option is what makes the table appear.}
 % \changes{v5.0}{2026/10/28}{The place of the linha de pesquisa on the folha de rosto gains two alternatives: titlepageconcentrationarea (areaconcentracaonafolharosto) puts the area de concentracao, the one on the diploma, in place of the linha de pesquisa, labelled from a new key, concentrationarea, in every language pack, with the value of concentrationarea or the one in its optional argument; and titlepagefield (campofolharosto) puts there a label and a value given by the author. The place holds one thing; of the two requests the last one counts. Without a linha de pesquisa and without a request, or with an empty value, nothing is printed. The label of the area in the natureza block, under areanafolhaderosto, comes from the same key.}
@@ -4655,7 +4656,10 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 % sabe e o autor, que escreve a largura uma vez, dentro do flutuante, e ela vale
 % para a legenda (pelo \captionsetup do caption) e para a fonte (aqui). Fora do
 % flutuante nada muda, porque o grupo do ambiente devolve as duas.
-\newcommand\ufrj@ilwidth{}
+% Vazia com \newcommand*: a forma sem estrela e \long, e o \ifx abaixo nunca a
+% acharia igual a \@empty -- a fonte sem \illustrationwidth ia para um \parbox
+% de largura vazia ("Missing number") nos nucleos do LaTeX em que isso vale.
+\newcommand*\ufrj@ilwidth{}
 \newcommand\illustrationwidth[1]{%
   \captionsetup{width=#1}\def\ufrj@ilwidth{#1}}
 \newcommand{\cpsource}[1]{%
@@ -7656,9 +7660,9 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
       \if\relax\detokenize\expandafter{\ufrj@endpage}\relax\else
         \ufrj@folhafinal{folhafinal}{%
           \thispagestyle{empty}%
-          \null\vfill
+          \vspace*{\fill}%
           {\singlespacing\ufrj@endpage\par}%
-          \vfill\null}%
+          \vspace*{\fill}}%
       \fi
     \fi
   \fi}
@@ -12054,6 +12058,285 @@ push @generated_exts, qw(abx lab syx los sgx lsg gsx lgs);
 remove_cus_dep('idx', 'ind');
 $makeindex = 'makeindex %O -o %D %S';
 %</latexmkrc>
+% \fi
+%
+% \subsection{O modelo de trabalho: capítulos, apêndice, anexo e base}
+%
+% Os arquivos que um aluno copia para começar o próprio trabalho, e que as
+% unidades compartilham: os cinco capítulos de |capitulos/|, o apêndice, o
+% anexo e a base |referencias.bib|. O documento principal --- o
+% |iniciomsc.tex| e o |iniciodsc.tex| da COPPE, o |iniciottc.tex| da Escola
+% Politécnica --- é de cada unidade e sai do |.dtx| dela; os capítulos são os
+% mesmos para todas, e por isso saem daqui. O |ufrj.ins| os gera soltos, ao
+% lado do resto, e o |tools/distribuicoes.py| os põe em |capitulos/| em cada
+% distribuição; a figura do capítulo~3 é a |imagens/ciclo-teoria-artefato.pdf|,
+% que está em |src/modelo/imagens/|. O texto é de exemplo: o aluno o apaga e
+% escreve o seu, e o que fica são a forma e os comandos.
+%
+% \iffalse
+%<*modelocap1>
+\chapter{Introdução}\label{cap:introducao}
+
+Muitos problemas práticos de engenharia são \emph{difíceis} no sentido
+preciso da teoria da computação: não se conhece algoritmo que os resolva de
+forma exata em tempo polinomial, e a maioria dos pesquisadores acredita que
+tal algoritmo não exista \citep{garey1979}. Escalonar tarefas em máquinas,
+rotear veículos ou alocar recursos de uma rede são exemplos conhecidos. Ainda
+assim, esses problemas precisam ser resolvidos todos os dias, e a pergunta
+deixa de ser ``qual é a solução ótima?'' para ser ``como obter, com o esforço
+disponível, uma solução boa o bastante e justificável?''.
+
+Este trabalho trata dessa pergunta combinando duas coisas que costumam ser
+estudadas em separado: uma \emph{teoria}, que diz por que certas
+simplificações do problema preservam o que importa nas soluções, e um
+\emph{artefato}, um programa que põe essa teoria em uso e pode ser avaliado
+\citep{simon1996,hevner2004}.
+
+\section{Problema}
+
+O problema de pesquisa é o seguinte: dado um problema de otimização
+combinatória difícil, como construir um método de solução cujas decisões de
+projeto sejam derivadas de uma teoria explícita, e não apenas ajustadas por
+tentativa e erro?
+
+\section{Objetivos}
+
+O objetivo geral é propor e avaliar um artefato para resolver problemas
+difíceis guiado por uma teoria sobre a estrutura das suas instâncias. Os
+objetivos específicos são:
+\begin{enumerate}
+  \item revisar os fundamentos de complexidade computacional e da pesquisa
+    em ciência do projeto (\autoref{cap:fundamentacao});
+  \item formular a teoria e o artefato que a implementa
+    (\autoref{cap:proposta});
+  \item avaliar o artefato em um conjunto de instâncias de referência
+    (\autoref{cap:avaliacao}).
+\end{enumerate}
+
+\section{Organização do texto}
+
+O \autoref{cap:fundamentacao} apresenta a fundamentação teórica. O
+\autoref{cap:proposta} descreve a teoria e o artefato. O
+\autoref{cap:avaliacao} relata a avaliação, e o \autoref{cap:conclusao}
+conclui e aponta trabalhos futuros. O Apêndice~\ref{apendice:protocolo} traz
+o protocolo da avaliação, e o Anexo~\ref{anexo:enunciado}, o enunciado do
+problema de referência.
+%</modelocap1>
+%<*modelocap2>
+\chapter{Fundamentação teórica}\label{cap:fundamentacao}
+
+Este capítulo reúne os dois corpos de conhecimento em que o trabalho se
+apoia: a teoria da complexidade computacional, que explica por que os
+problemas estudados são difíceis, e a pesquisa em ciência do projeto, que
+orienta a construção e a avaliação de artefatos.
+
+\section{Problemas difíceis}
+
+Um problema de decisão pertence à classe NP quando uma solução proposta pode
+ser verificada em tempo polinomial. Um problema é NP-difícil quando todo
+problema de NP se reduz a ele em tempo polinomial; \citet{karp1972} mostrou
+que vinte e um problemas combinatórios clássicos têm essa propriedade, e
+\citet{garey1979} catalogaram centenas de outros.
+
+Na forma de otimização, procura-se uma solução $x$ de um conjunto finito
+$X$ que minimize um custo $c$:
+\begin{equation}\label{eq:otimizacao}
+  x^\ast = \arg\min_{x \in X} c(x).
+\end{equation}
+Quando não se pode garantir $x^\ast$, mede-se a qualidade de uma solução
+$\hat{x}$ pelo seu \emph{desvio relativo} em relação ao melhor valor
+conhecido $c^\ast$:
+\begin{equation}\label{eq:desvio}
+  \delta(\hat{x}) = \frac{c(\hat{x}) - c^\ast}{c^\ast}.
+\end{equation}
+
+\section{Pesquisa em ciência do projeto}
+
+\citet{simon1996} distingue as ciências naturais, que descrevem como as
+coisas são, das ciências do artificial, que tratam de como as coisas devem
+ser para atingir um objetivo. A pesquisa em ciência do projeto
+\citep{hevner2004,peffers2007} produz conhecimento ao construir e avaliar
+artefatos, e \citet{wieringa2014} a organiza em ciclos de projeto e de
+investigação: o artefato é projetado a partir de uma teoria e avaliado
+contra ela.
+%</modelocap2>
+%<*modelocap3>
+\chapter{Teoria e artefato}\label{cap:proposta}
+
+Este capítulo apresenta a proposta do trabalho em duas partes: a teoria, que
+explica a estrutura das instâncias que ocorrem na prática, e o artefato, o
+programa que explora essa estrutura. A \autoref{fig:ciclo}, inspirada nos
+ciclos de \citet{wieringa2014}, mostra como uma alimenta a outra.
+
+\begin{figure}[ht]
+  \caption{O ciclo entre teoria, artefato e avaliação}\label{fig:ciclo}
+  \centering
+  \includegraphics[width=0.75\textwidth]{imagens/ciclo-teoria-artefato}
+  \source{Elaborada pelo autor.}
+\end{figure}
+
+\section{A teoria}
+
+A teoria afirma que, nas instâncias que ocorrem na prática, as boas soluções
+compartilham uma estrutura: partes do problema que podem ser decididas
+isoladamente sem perda relevante de qualidade. Se isso vale, decompor a
+instância e resolver as partes leva a um desvio pequeno, no sentido da
+\autoref{eq:desvio}, com um esforço muito menor.
+
+\section{O artefato}
+
+O artefato implementa a teoria em três etapas: identifica as partes
+independentes da instância, resolve cada uma com um método exato ou
+heurístico, conforme o tamanho, e recompõe a solução. O \autoref{qua:etapas}
+resume cada etapa.
+
+\begin{quadro}[ht]
+  \caption{As etapas do artefato}\label{qua:etapas}
+  \centering
+  \begin{tabular}{|l|p{0.6\textwidth}|}
+    \hline
+    \textbf{Etapa} & \textbf{O que faz} \\ \hline
+    Decomposição & Separa a instância em partes pouco acopladas. \\ \hline
+    Solução & Resolve cada parte, de forma exata quando ela é pequena. \\ \hline
+    Recomposição & Junta as soluções e corrige os conflitos nas fronteiras. \\ \hline
+  \end{tabular}
+  \source{Elaborado pelo autor.}
+\end{quadro}
+%</modelocap3>
+%<*modelocap4>
+\chapter{Avaliação}\label{cap:avaliacao}
+
+O artefato foi avaliado em instâncias de referência de três tamanhos,
+segundo o protocolo do Apêndice~\ref{apendice:protocolo}. Para cada instância
+foram medidos o tempo de execução e o desvio relativo da
+\autoref{eq:desvio}. A \autoref{tab:resultados} resume os resultados; os
+números são ilustrativos.
+
+\begin{table}[ht]
+  \caption{Desvio relativo e tempo médio por tamanho de instância}
+  \label{tab:resultados}
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Tamanho & Instâncias & Desvio médio (\%) & Tempo médio (s) \\
+    \midrule
+    Pequeno & 20 & 0,0 & 0,4 \\
+    Médio   & 20 & 1,2 & 3,1 \\
+    Grande  & 20 & 2,7 & 18,5 \\
+    \bottomrule
+  \end{tabular}
+  \source{Dados da pesquisa.}
+\end{table}
+
+Os resultados são coerentes com a teoria: nas instâncias pequenas, resolvidas
+de forma exata, não há desvio; nas maiores, o desvio cresce devagar, enquanto
+o tempo continua muito abaixo do de um método exato aplicado à instância
+inteira.
+%</modelocap4>
+%<*modelocap5>
+\chapter{Conclusão}\label{cap:conclusao}
+
+Este trabalho propôs um artefato para resolver problemas difíceis guiado por
+uma teoria sobre a estrutura das suas instâncias, e o avaliou em instâncias
+de referência. Os resultados indicam que a decomposição sugerida pela teoria
+reduz o esforço de solução com perda pequena de qualidade.
+
+Como trabalhos futuros, ficam a avaliação em instâncias reais, de outros
+domínios, e o estudo das condições em que a teoria deixa de valer --- que é,
+também, a forma de testá-la.
+%</modelocap5>
+%<*modeloapendice>
+\chapter{Protocolo da avaliação}\label{apendice:protocolo}
+
+Um \emph{apêndice} é um texto elaborado pelo próprio autor para complementar
+o trabalho (3.1.4.3 do Manual). Este traz o protocolo da avaliação do
+\autoref{cap:avaliacao}.
+
+\begin{enumerate}
+  \item Gerar vinte instâncias de cada tamanho, com sementes fixas.
+  \item Executar o artefato uma vez por instância, na mesma máquina.
+  \item Registrar o custo da solução e o tempo de execução.
+  \item Calcular o desvio relativo pela \autoref{eq:desvio}.
+\end{enumerate}
+%</modeloapendice>
+%<*modeloanexo>
+\chapter{Enunciado do problema de referência}\label{anexo:enunciado}
+
+Um \emph{anexo} é um documento que o autor \textbf{não} elaborou e que serve
+de fundamentação ou comprovação (3.1.4.4 do Manual): uma norma, um
+formulário, o enunciado de um problema publicado por outra pessoa. Aqui
+estaria o enunciado do problema de referência, como publicado pela sua
+fonte, que se cita normalmente \citep{garey1979}.
+%</modeloanexo>
+% \fi
+%
+% A base do modelo, com as obras citadas nos capítulos. Como as outras bases da
+% classe, não leva o preâmbulo em sinal de porcentagem: o aviso vai num
+% |@Comment|.
+%
+% \iffalse
+%<*modelobib>
+@Comment{ referencias.bib -- a base de referencias do modelo de trabalho do
+  CoppeTeX (iniciomsc.tex, iniciodsc.tex, iniciottc.tex). Troque as entradas
+  pelas suas. Gerado de ufrj.dtx pelo docstrip; GNU GPL v3. }
+
+@book{garey1979,
+  author    = {Garey, Michael R. and Johnson, David S.},
+  title     = {Computers and intractability},
+  subtitle  = {a guide to the theory of {NP}-completeness},
+  location  = {San Francisco},
+  publisher = {W. H. Freeman},
+  year      = {1979},
+}
+
+@incollection{karp1972,
+  author    = {Karp, Richard M.},
+  title     = {Reducibility among combinatorial problems},
+  editor    = {Miller, Raymond E. and Thatcher, James W.},
+  booktitle = {Complexity of computer computations},
+  location  = {New York},
+  publisher = {Plenum Press},
+  year      = {1972},
+  pages     = {85--103},
+}
+
+@book{simon1996,
+  author    = {Simon, Herbert A.},
+  title     = {The sciences of the artificial},
+  edition   = {3},
+  location  = {Cambridge, MA},
+  publisher = {MIT Press},
+  year      = {1996},
+}
+
+@article{hevner2004,
+  author  = {Hevner, Alan R. and March, Salvatore T. and Park, Jinsoo and Ram, Sudha},
+  title   = {Design science in information systems research},
+  journal = {MIS Quarterly},
+  volume  = {28},
+  number  = {1},
+  pages   = {75--105},
+  year    = {2004},
+}
+
+@article{peffers2007,
+  author  = {Peffers, Ken and Tuunanen, Tuure and Rothenberger, Marcus A. and Chatterjee, Samir},
+  title   = {A design science research methodology for information systems research},
+  journal = {Journal of Management Information Systems},
+  volume  = {24},
+  number  = {3},
+  pages   = {45--77},
+  year    = {2007},
+}
+
+@book{wieringa2014,
+  author    = {Wieringa, Roel J.},
+  title     = {Design science methodology for information systems and software engineering},
+  location  = {Berlin},
+  publisher = {Springer},
+  year      = {2014},
+}
+%</modelobib>
 % \fi
 %
 % \changes{v3.5}{2024/02/23}{New command annex}
