@@ -132,7 +132,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % A classe tem as três posições da folha adicional --- logo depois da folha de
 % rosto (o padrão), no fim, ou em lugar nenhum: são as opções |folhaadicional|,
 % |folhaadicionalnofim| e |semfolhaadicional| (|capesform|, |endcapesform| e
-% |nocapesform|), descritas no manual da classe.
+% |nocapesform|), descritas no manual da classe. Escreva só uma delas.
 %
 % \section{O que o estilo declara}
 %
@@ -2494,7 +2494,9 @@ latexmk -pdf tese
 \DeclareOption{aviso}{\@ufrjcoppeavisotrue}
 \DeclareOption{semaviso}{\@ufrjcoppeavisofalse}
 \DeclareOption{nowarning}{\@ufrjcoppeavisofalse}
-\ProcessOptions\relax
+% Com estrela: as opcoes na ordem em que o autor as escreveu -- as da classe
+% primeiro, depois as do \usepackage --, para que valha a ultima.
+\ProcessOptions*\relax
 \if@ufrjcoppeaviso
   \ufrjdeclareendpage{%
     \begin{otherlanguage}{brazilian}%
