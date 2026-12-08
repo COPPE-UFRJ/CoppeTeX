@@ -1,8 +1,8 @@
 # CoppeTeX no Overleaf — tese ou dissertação da COPPE
 
 **Este `.zip` é um projeto do Overleaf pronto.** Ele tem a classe, o estilo da
-COPPE, os estilos de bibliografia, os logotipos, uma base de referências e um
-trabalho mínimo para você começar a escrever por cima.
+COPPE, os estilos de bibliografia, os logotipos e um trabalho completo para
+você começar a escrever por cima — o arquivo `inicio`.
 
 > Esta pasta é gerada. A fonte está em `src/`, no repositório
 > <https://github.com/COPPE-UFRJ/CoppeTeX>, e a próxima geração apaga o que
@@ -13,9 +13,14 @@ trabalho mínimo para você começar a escrever por cima.
 ## Em 30 segundos
 
 1. No Overleaf: **New Project → Upload Project** e solte este `.zip`.
-2. Abra o `coppe-min-exemplo.tex` e confira, em *Menu → Main document*, que
-   é ele o documento principal (o projeto traz também o exemplo completo).
-3. Troque o conteúdo pelo seu e compile.
+2. **Comece pelo arquivo `inicio`**: em *Menu → Main document*, escolha o
+   `iniciomsc.tex` (dissertação de mestrado) ou o `iniciodsc.tex` (tese de
+   doutorado).
+3. Compile-o como está; depois troque os dados pelos seus e escreva por cima
+   dos capítulos, em `capitulos/`. As figuras ficam em `imagens/`, e as
+   referências, em `referencias.bib`.
+
+Dúvidas comuns estão nas **[perguntas frequentes](https://coppe-ufrj.github.io/CoppeTeX/faq.html)** do site.
 
 As duas primeiras linhas de todo trabalho da COPPE são:
 
@@ -42,18 +47,25 @@ listas de siglas, de símbolos, o glossário e o índice passarem pelo
 arquivos de todo idioma e os logotipos —, e a classe sabe procurar ali. Não
 mexa nessa pasta; o seu trabalho e as suas figuras ficam fora dela.
 
-## Os dois exemplos
+## Os documentos do projeto
 
-O projeto traz dois documentos:
-
-- `coppe-min-exemplo.tex` — **o ponto de partida**, só o que a norma exige;
+- `iniciomsc.tex` e `iniciodsc.tex` — **o ponto de partida**: um trabalho
+  completo, com os capítulos em `capitulos/`;
+- `coppe-min-exemplo.tex` — só o que a norma exige, num arquivo só;
 - `coppe-max-exemplo.tex` — tudo o que a classe oferece — listas, glossário,
   índice, PDF/A, folha adicional da CAPES —, comentado linha a linha, para
   consultar.
 
 O Overleaf compila **um** deles, o *documento principal*. Confira em
-*Menu → Main document* que é o `coppe-min-exemplo.tex` (ou o seu trabalho, se
-você renomeá-lo); para ver o exemplo completo, troque ali e compile.
+*Menu → Main document* que é o seu `inicio` (ou o seu trabalho, se você
+renomeá-lo); para ver um exemplo, troque ali e compile.
+
+## A folha adicional e o aviso do Registro
+
+A folha adicional (ficha catalográfica) sai logo depois da folha de rosto; as
+opções de classe `folhaadicionalnofim` e `semfolhaadicional` a levam para o fim
+ou a tiram. O trabalho termina com uma folha que reproduz o aviso do Registro
+da COPPE sobre a folha da Coleta CAPES; a opção `semaviso` a tira.
 
 ## Outros idiomas
 
