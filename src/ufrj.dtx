@@ -5320,6 +5320,13 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \DeclareOption{simbolosalfabeticos}{\@ufrjsimbalfatrue}
 \newif\if@ufrjrascunho \@ufrjrascunhofalse
 \DeclareOption{rascunhoficha}{\@ufrjrascunhotrue}
+% A ficha do gerador do SiBI usa a Helvetica SEM embuti-la, e o PDF/A-2b exige
+% toda fonte embutida (ISO 19005-2, 6.2.11.4.1): incluida como esta, ela
+% reprova o trabalho inteiro no veraPDF (#172). Com o PDF/A ligado, a classe
+% passa a ficha pelo Ghostscript, que embute as fontes, e inclui a copia.
+% fichaoriginal desliga isso e inclui o arquivo como veio.
+\newif\if@ufrjfichaconv \@ufrjfichaconvtrue
+\DeclareOption{fichaoriginal}{\@ufrjfichaconvfalse}
 \newif\if@ufrjtwoside \@ufrjtwosidefalse
 \DeclareOption{twoside}{\@ufrjtwosidetrue}
 \DeclareOption{oneside}{\@ufrjtwosidefalse}
@@ -7550,6 +7557,57 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \newcommand\ufrj@fichapage{1}
 \newcommand\catalogcard[2][1]{%
   \gdef\ufrj@fichapage{#1}\gdef\ufrj@fichafile{#2}}
+% A ficha com as fontes embutidas (#172). O gerador do SiBI escreve a ficha com
+% a Helvetica de base, sem o programa da fonte dentro do arquivo; o pdfTeX copia
+% a pagina como ela e, e o veraPDF reprova o trabalho pela 6.2.11.4.1 da ISO
+% 19005-2 -- e nao ha primitiva do pdfTeX que embuta a fonte de um PDF incluido.
+% Quem embute e o Ghostscript: ele refaz o PDF com a Helvetica trocada pela
+% equivalente livre (Nimbus Sans) embutida, e a classe inclui essa copia,
+% \jobname-ficha.pdf.
+%
+% Rodar o Ghostscript pede o shell escape COMPLETO: o Overleaf ja compila assim;
+% no MiKTeX e no TeX Live, compile uma vez com --shell-escape (ou rode o comando
+% do aviso a mao). Sem ele, a classe usa a copia de uma compilacao anterior, se
+% ela for mais nova que a ficha, e senao inclui a ficha como veio e avisa. O
+% Ghostscript tem nomes diferentes: gs no Linux, no macOS e no Overleaf;
+% gswin64c no Windows; mgs no MiKTeX. A classe tenta os tres, em sequencia.
+\RequirePackage{pdftexcmds}
+\newcommand\ufrj@fichausada{}
+\newcommand\ufrj@gsargs{-q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite
+  -dCompatibilityLevel=1.7 -dPDFSETTINGS=/prepress -dEmbedAllFonts=true
+  -dSubsetFonts=true}
+\newcommand\ufrj@prepararficha{%
+  \IfFileExists{\ufrj@fichafile}%
+    {\xdef\ufrj@fichaarq{\ufrj@fichafile}}%
+    {\xdef\ufrj@fichaarq{\ufrj@fichafile.pdf}}%
+  \global\let\ufrj@fichausada\ufrj@fichaarq
+  \if@ufrjpdfa\if@ufrjfichaconv
+    \xdef\ufrj@fichaconv{\jobname-ficha.pdf}%
+    \ifnum\ifdefined\pdf@shellescape\pdf@shellescape\else\z@\fi=\@ne
+      \ShellEscape{gs \ufrj@gsargs\space -sOutputFile="\ufrj@fichaconv"
+        "\ufrj@fichaarq" || gswin64c \ufrj@gsargs\space
+        -sOutputFile="\ufrj@fichaconv" "\ufrj@fichaarq" || mgs
+        \ufrj@gsargs\space -sOutputFile="\ufrj@fichaconv" "\ufrj@fichaarq"}%
+    \fi
+    \IfFileExists{\ufrj@fichaconv}{%
+      \ifnum\pdf@strcmp{\pdf@filemoddate{\ufrj@fichaconv}}%
+                        {\pdf@filemoddate{\ufrj@fichaarq}}<\z@
+        \ufrj@avisoficha{a copia \ufrj@fichaconv\space e mais velha que
+          \ufrj@fichaarq}%
+      \else
+        \global\let\ufrj@fichausada\ufrj@fichaconv
+      \fi}{%
+      \ufrj@avisoficha{o Ghostscript nao rodou}}%
+  \fi\fi}
+\newcommand\ufrj@avisoficha[1]{%
+  \ClassWarningNoLine{ufrj}{A ficha catalografica entra como veio (#1).%
+    \MessageBreak A do gerador do SiBI nao embute as fontes, e o PDF
+    \MessageBreak deixa de ser PDF/A-2b (veraPDF, ISO 19005-2 6.2.11.4.1).
+    \MessageBreak Compile uma vez com --shell-escape, ou rode:
+    \MessageBreak gs \ufrj@gsargs
+    \MessageBreak \space\space -sOutputFile=\jobname-ficha.pdf
+    \ufrj@fichaarq
+    \MessageBreak (no Windows, gswin64c ou mgs no lugar de gs)}}
 \newcommand\ufrj@marcatipo[1]{%
   \ifthenelse{\equal{\ufrj@tipoproducao}{#1}}{$\times$}{\phantom{$\times$}}}
 \newcommand\ufrj@marcavinc[1]{%
@@ -7646,8 +7704,9 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
           arquivo com \texttt{\string\fichacatalografica\{arquivo.pdf\}},
           ou solicite-a à biblioteca da sua unidade.}}%
       \fi}{%
+      \ufrj@prepararficha
       \includegraphics[page=\ufrj@fichapage,width=\textwidth,%
-        height=.92\textheight,keepaspectratio]{\ufrj@fichafile}}%
+        height=.92\textheight,keepaspectratio]{\ufrj@fichausada}}%
   \end{center}
   \par}}
 %    \end{macrocode}
