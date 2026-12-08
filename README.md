@@ -3,7 +3,7 @@
 Classe LaTeX para teses, dissertações e Projetos de Graduação da UFRJ, conforme
 o *Manual para Elaboração e Normalização de Trabalhos Acadêmicos* da UFRJ/SiBI
 (9.ª ed. rev., 2026), com os estilos da COPPE e da Escola Politécnica e estilos
-biblatex ABNT. Esta é a CoppeTeX 5.0.1 — *This is CoppeTeX 5.0.1.*
+biblatex ABNT. Esta é a CoppeTeX 5.0.2 — *This is CoppeTeX 5.0.2.*
 
 > 🌐 **Site do projeto: <https://coppetex.coppe.ufrj.br>** — a porta de entrada:
 > baixe a sua distribuição, leia os manuais em PDF no navegador e comece por lá.
@@ -114,7 +114,16 @@ Passo a passo:
 
 O PDF sai em **PDF/A-2b** por padrão, que é o formato que o depósito exige
 (Manual 2.2d). Antes de depositar, inclua a ficha catalográfica real, gerada em
-<http://fichacatalografica.sibi.ufrj.br/>, com `\catalogcard{ficha.pdf}`.
+<http://fichacatalografica.sibi.ufrj.br/>, com `\catalogcard{ficha-pdfa.pdf}`.
+**Converta a ficha antes**: o PDF do gerador não embute as fontes e, incluído
+como vem, faz o trabalho deixar de ser PDF/A (#172). Com o Ghostscript:
+
+```
+gswin64c -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -sOutputFile=ficha-pdfa.pdf ficha.pdf
+```
+
+(`gs` no Linux e no macOS), ou salvando como PDF/A no Acrobat. Veja as
+[perguntas frequentes](https://coppe-ufrj.github.io/CoppeTeX/faq.html#ficha-pdfa).
 
 **A folha adicional e o aviso do Registro.** A folha adicional (ficha
 catalográfica) sai logo depois da folha de rosto; as opções de classe
@@ -286,4 +295,4 @@ reproduz e, se houver, o `.log` da compilação.
 GNU General Public License, versão 3 (`COPYING.txt`).
 
 <!-- registro de build -->
-_Último build exportado: 08/12/2026 — versão 5.0.1 (build/, dist-coppe, dist-poli, dist-biblatex, os `.zip` do raiz, o site `docs/` e o pacote CTAN)._
+_Último build exportado: 08/12/2026 — versão 5.0.2 (build/, dist-coppe, dist-poli, dist-biblatex, os `.zip` do raiz, o site `docs/` e o pacote CTAN)._
