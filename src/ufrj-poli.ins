@@ -71,6 +71,16 @@ License version 3 (see the COPYING.txt file).
 
 \endpreamble
 
+\declarepreamble\iniciopreamble
+
+O modelo de trabalho do CoppeTeX para a Escola Politecnica da UFRJ: o
+documento principal de um Projeto de Graduacao, que inclui os capitulos de
+capitulos/. Este arquivo e seu: troque os dados e escreva o seu trabalho. A
+copia original sai de ufrj-poli.dtx pelo docstrip. GNU General Public
+License versao 3 (veja o COPYING.txt).
+
+\endpreamble
+
 \declarepreamble\guiapreamble
 
 This is the "Guia Passo a Passo para Usar o CoppeTeX": a step-by-step guide to
@@ -99,6 +109,11 @@ License version 3 (see the COPYING.txt file).
   \usepreamble\examplepreamble
   \file{poli-min-exemplo.tex}{\from{ufrj-poli.dtx}{poliexemplo}}%
   \file{poli-max-exemplo.tex}{\from{ufrj-poli.dtx}{polimaxexemplo}}%
+% O modelo de trabalho, por onde o aluno comeca (2026-12-08). Os capitulos que
+% ele inclui saem do ufrj.ins.
+  \usepreamble\iniciopreamble
+  \file{iniciottc.tex}{\from{ufrj-poli.dtx}{iniciottc}}%
+  \usepreamble\examplepreamble
   \file{poli-quickref.tex}{\from{ufrj-poli.dtx}{quickrefpoli}}%
 % O Guia Passo a Passo da Escola: ensina a montar o trabalho e o que preencher.
   \usepreamble\guiapreamble
