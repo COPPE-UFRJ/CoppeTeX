@@ -57,6 +57,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % de porcentagem e documentacao, linha sem ele e codigo, e os guardas de modulo
 % dizem para qual arquivo gerado cada trecho vai. O ufrj-coppe.ins diz o resto.
 % \fi
+% \changes{v5.1}{2026/12/08}{A closing sheet with the notice of the COPPE Registro: the work must include the folha adicional for the Coleta CAPES, available on the Registro webpage and filled by the Coordenacao of the Programa. On by default; the style options semaviso and nowarning, or the same names as class options, leave it out, and aviso turns it back on.}
 % \changes{v5.0}{2026/09/15}{First version of the COPPE unit style, split out of the class: the institute, the thirteen Programas, the right-hand logo, the COPPE phrases of the abstract header and the COPPE norm in the colophon, plus the names the class had until v4.1, the coppe compatibility class and the example documents, which all use this style.}
 %
 % \ProvidesFile{ufrj-coppe.dtx}[2026/09/15 v5.0 CoppeTeX]
@@ -102,8 +103,35 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % árvore do \TeX. O logotipo da COPPE, |coppe-logo.pdf|, fica na pasta |coppetex/logos/|,
 % ao lado do da UFRJ.
 %
-% O estilo vem logo depois da classe, e antes de tudo o mais. Não há opção a
-% passar a ele.
+% O estilo vem logo depois da classe, e antes de tudo o mais.
+%
+% \subsection{A folha com o aviso do Registro}\label{sec:aviso}
+%
+% Por pedido da COPPE, o trabalho termina com uma folha, sem fólio, com este
+% aviso do Registro:
+% \begin{quote}
+% A tese ou dissertação devem incluir uma Folha Adicional com informações para
+% a Coleta Capes. Esta folha está disponível na webpage do Registro da Coppe,
+% \url{https://registro.daac.coppe.ufrj.br/deposito-de-defesas/depositos-2/}. O
+% seu preenchimento é de responsabilidade da Coordenação do Programa.
+% \end{quote}
+% \textbf{Ela sai por padrão}, depois de todas as outras folhas --- inclusive
+% da folha adicional, quando a opção |folhaadicionalnofim| da classe a leva
+% para o fim. Para tirá-la, a opção |semaviso| (ou, em inglês, |nowarning|),
+% no estilo ou na classe, dá no mesmo:
+% \begin{verbatim}
+% \documentclass[dsc]{ufrj}
+% \usepackage[semaviso]{ufrj-coppe}
+% \end{verbatim}
+% ou |\documentclass[dsc,semaviso]{ufrj}|. A opção |aviso| a põe de volta, e
+% vale a última escrita. Os exames de qualificação e o seminário não recebem o
+% aviso, porque não são depositados; numa obra em vários volumes, só o último o
+% recebe.
+%
+% A classe tem as três posições da folha adicional --- logo depois da folha de
+% rosto (o padrão), no fim, ou em lugar nenhum: são as opções |folhaadicional|,
+% |folhaadicionalnofim| e |semfolhaadicional| (|capesform|, |endcapesform| e
+% |nocapesform|), descritas no manual da classe.
 %
 % \section{O que o estilo declara}
 %
@@ -2275,6 +2303,29 @@ latexmk -pdf tese
 \ufrjdefunitstring{spanish}  {sciencename}{en Ciencias}
 \ufrjdefunitstring{french}   {sciencename}{en Sciences}
 \ufrjdefunitstring{italian}  {sciencename}{in Scienze}
+% O aviso do Registro da COPPE (pedido de 2026-12-08): a folha final que diz
+% onde esta a folha adicional da Coleta CAPES e quem a preenche. Sai por padrao;
+% semaviso, ou nowarning, a tira, no estilo ou na classe -- as opcoes da classe
+% chegam aqui como opcoes globais --, e aviso a devolve. Vale a ultima.
+\newif\if@ufrjcoppeaviso \@ufrjcoppeavisotrue
+\DeclareOption{aviso}{\@ufrjcoppeavisotrue}
+\DeclareOption{semaviso}{\@ufrjcoppeavisofalse}
+\DeclareOption{nowarning}{\@ufrjcoppeavisofalse}
+\ProcessOptions\relax
+\if@ufrjcoppeaviso
+  \ufrjdeclareendpage{%
+    \begin{otherlanguage}{brazilian}%
+    \noindent\begin{minipage}{\textwidth}
+      \setlength\parindent{0pt}%
+      \setlength\parskip{1ex}%
+      A tese ou dissertação devem incluir uma Folha Adicional com informações
+      para a Coleta Capes. Esta folha está disponível na webpage do Registro
+      da Coppe,
+      \url{https://registro.daac.coppe.ufrj.br/deposito-de-defesas/depositos-2/}.
+      O seu preenchimento é de responsabilidade da Coordenação do Programa.
+    \end{minipage}%
+    \end{otherlanguage}}
+\fi
 % Secao 16: a norma que o colofao diz seguir.
 \ufrjdeclarenorm{a}{\emph{Norma para a Elaboração Gráfica de Teses e Dissertações
   da COPPE/UFRJ}}
