@@ -1089,7 +1089,15 @@ gswin64c -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress
   -dEmbedAllFonts=true -sOutputFile=ficha-pdfa.pdf ficha.pdf
 \end{verbatim}
 
-  \noindent ou salve-o como PDF/A no Acrobat, e confira o PDF final no veraPDF.
+  \noindent ou salve-o como PDF/A no Acrobat. Ou, mais simples, transforme a
+  ficha numa imagem PNG a 300~dpi (imagem não tem fonte; o texto deixa de ser
+  selecionável) e inclua \verb|\catalogcard{ficha.png}|:
+
+\begin{verbatim}
+pdftoppm -png -r 300 -singlefile ficha.pdf ficha
+\end{verbatim}
+
+  \noindent Nos dois casos, confira o PDF final no veraPDF.
 
   A folha adicional sai, por padrão, logo depois da folha de rosto. A opção
   \texttt{folhaadicionalnofim} a leva para o fim do documento, e
