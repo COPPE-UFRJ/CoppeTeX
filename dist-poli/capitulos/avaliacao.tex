@@ -1,0 +1,45 @@
+%%
+%% This is file `avaliacao.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% ufrj.dtx  (with options: `modelocap4')
+%% 
+%% Parte do modelo de trabalho do CoppeTeX (o projeto da classe `ufrj'):
+%% um capitulo de exemplo, para trocar pelo seu. Pode editar a vontade:
+%% este arquivo e seu. A copia original sai de ufrj.dtx pelo docstrip.
+%% GNU General Public License versao 3 (veja o COPYING.txt).
+%% 
+
+\chapter{Avaliação}\label{cap:avaliacao}
+
+O artefato foi avaliado em instâncias de referência de três tamanhos,
+segundo o protocolo do Apêndice~\ref{apendice:protocolo}. Para cada instância
+foram medidos o tempo de execução e o desvio relativo da
+\autoref{eq:desvio}. A \autoref{tab:resultados} resume os resultados; os
+números são ilustrativos.
+
+\begin{table}[ht]
+  \caption{Desvio relativo e tempo médio por tamanho de instância}
+  \label{tab:resultados}
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Tamanho & Instâncias & Desvio médio (\%) & Tempo médio (s) \\
+    \midrule
+    Pequeno & 20 & 0,0 & 0,4 \\
+    Médio   & 20 & 1,2 & 3,1 \\
+    Grande  & 20 & 2,7 & 18,5 \\
+    \bottomrule
+  \end{tabular}
+  \source{Dados da pesquisa.}
+\end{table}
+
+Os resultados são coerentes com a teoria: nas instâncias pequenas, resolvidas
+de forma exata, não há desvio; nas maiores, o desvio cresce devagar, enquanto
+o tempo continua muito abaixo do de um método exato aplicado à instância
+inteira.
+%% 
+%%
+%% End of file `avaliacao.tex'.

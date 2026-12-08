@@ -33,8 +33,8 @@
 %%            Eduardo Mangeli
 %% 
 \def\filename{ufrj.dtx}
-\def\fileversion{v5.0}
-\def\filedate{2026/09/15}
+\def\fileversion{v5.0.1}
+\def\filedate{2026/12/08}
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
 \ProvidesClass{ufrj}[\filedate\ \fileversion\ UFRJ Dissertations and Theses]
 \let\ufrj@version\fileversion
@@ -295,7 +295,7 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
   \@mkboth{\MakeUppercase\listquadroname}{\MakeUppercase\listquadroname}%
   \@starttoc{loq}}
 \newcommand{\cpsourcename}{\ufrjstring{source}}
-\newcommand\ufrj@ilwidth{}
+\newcommand*\ufrj@ilwidth{}
 \newcommand\illustrationwidth[1]{%
   \captionsetup{width=#1}\def\ufrj@ilwidth{#1}}
 \newcommand{\cpsource}[1]{%
@@ -565,6 +565,17 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \DeclareOption{linhanafolhaderosto}{\@ufrjlinharostotrue}
 \newif\if@ufrjdadoscoleta \@ufrjdadoscoletafalse
 \DeclareOption{dadoscoleta}{\@ufrjdadoscoletatrue}
+\newif\if@ufrjfolhainicio \@ufrjfolhainiciotrue
+\newif\if@ufrjfolhafim \@ufrjfolhafimfalse
+\newif\if@ufrjfolhapedinicio \@ufrjfolhapediniciofalse
+\newif\if@ufrjfolhapedfim \@ufrjfolhapedfimfalse
+\newif\if@ufrjfolhapedsem \@ufrjfolhapedsemfalse
+\DeclareOption{folhaadicional}{\@ufrjfolhapediniciotrue}
+\DeclareOption{folhaadicionalnofim}{\@ufrjfolhapedfimtrue}
+\DeclareOption{semfolhaadicional}{\@ufrjfolhapedsemtrue}
+\DeclareOption{capesform}{\@ufrjfolhapediniciotrue}
+\DeclareOption{endcapesform}{\@ufrjfolhapedfimtrue}
+\DeclareOption{nocapesform}{\@ufrjfolhapedsemtrue}
 \newif\if@ufrjfloatcap \@ufrjfloatcapfalse
 \DeclareOption{numeracaocontinua}{\@ufrjfloatcapfalse}
 \DeclareOption{numeracaoporcapitulo}{\@ufrjfloatcaptrue}
@@ -585,6 +596,20 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \DeclareOption{semserifa}{\@ufrjsansseriftrue}
 \DeclareOption{comserifa}{\@ufrjsansseriffalse}
 \ProcessOptions\relax
+\@tempcnta\z@
+\if@ufrjfolhapedinicio\advance\@tempcnta\@ne\fi
+\if@ufrjfolhapedfim\advance\@tempcnta\@ne\fi
+\if@ufrjfolhapedsem\advance\@tempcnta\@ne\fi
+\ifnum\@tempcnta>\@ne
+  \ClassWarningNoLine{ufrj}{Mais de um lugar pedido para a folha adicional
+    (folhaadicional, folhaadicionalnofim, semfolhaadicional).\MessageBreak
+    Vale a mais restritiva: sem folha, depois no fim, depois no inicio}%
+\fi
+\if@ufrjfolhapedsem
+  \@ufrjfolhainiciofalse\@ufrjfolhafimfalse
+\else\if@ufrjfolhapedfim
+  \@ufrjfolhainiciofalse\@ufrjfolhafimtrue
+\fi\fi
 \if@ufrjfloatcap\else
   \counterwithout{figure}{chapter}
   \counterwithout{table}{chapter}
@@ -1527,13 +1552,13 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \else
     \setcounter{page}{2}%
   \fi
-  \if@ufrjexame\else
+  \if@ufrjexame\else\if@ufrjfolhainicio
     \begingroup
       \def\thepage{\arabic{page}-folhaadicional}%
       \makefolhaadicional\clearpage
     \endgroup
     \addtocounter{page}{-1}%
-  \fi
+  \fi\fi
   \global\let\maketitle\relax%
   \global\let\and\relax}
 \newcommand\ufrj@membroid[4]{%
@@ -1800,6 +1825,30 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
         height=.92\textheight,keepaspectratio]{\ufrj@fichafile}}%
   \end{center}
   \par}}
+\newcommand*\ufrj@endpage{}
+\newcommand\ufrjdeclareendpage[1]{\long\gdef\ufrj@endpage{#1}}
+\newcommand\ufrj@folhafinal[2]{%
+  \clearpage
+  \begingroup
+    \def\thepage{\arabic{page}-#1}%
+    #2\clearpage
+  \endgroup}
+\newcommand\ufrj@paginasfinais{%
+  \if@ufrjexame\else
+    \ifnum\ufrj@thisvolume<\ufrj@nvolumes\relax\else
+      \if@ufrjfolhafim
+        \ufrj@folhafinal{folhaadicional}{\makefolhaadicional}%
+      \fi
+      \if\relax\detokenize\expandafter{\ufrj@endpage}\relax\else
+        \ufrj@folhafinal{folhafinal}{%
+          \thispagestyle{empty}%
+          \vspace*{\fill}%
+          {\singlespacing\ufrj@endpage\par}%
+          \vspace*{\fill}}%
+      \fi
+    \fi
+  \fi}
+\AtEndDocument{\ufrj@paginasfinais}
 \newcommand\dedication[1]{%
   \ufrj@ordem{4}{dedicatoria}{\string\dedication}%
   \gdef\@dedic{#1}%
@@ -2602,6 +2651,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \let\ufrjdeclaralogotipos\ufrjdeclarelogos
 \let\ufrjdeclaranorma\ufrjdeclarenorm
 \let\ufrjdeclaralocal\ufrjdeclareplace
+\let\ufrjdeclarapaginafinal\ufrjdeclareendpage
 \let\ufrjdefinetextodaunidade\ufrjdefunitstring
 \let\ufrjdefinetexto\ufrjdefstring
 \let\ufrjtexto\ufrjstring

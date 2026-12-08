@@ -1,0 +1,58 @@
+%%
+%% This is file `proposta.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% ufrj.dtx  (with options: `modelocap3')
+%% 
+%% Parte do modelo de trabalho do CoppeTeX (o projeto da classe `ufrj'):
+%% um capitulo de exemplo, para trocar pelo seu. Pode editar a vontade:
+%% este arquivo e seu. A copia original sai de ufrj.dtx pelo docstrip.
+%% GNU General Public License versao 3 (veja o COPYING.txt).
+%% 
+
+\chapter{Teoria e artefato}\label{cap:proposta}
+
+Este capítulo apresenta a proposta do trabalho em duas partes: a teoria, que
+explica a estrutura das instâncias que ocorrem na prática, e o artefato, o
+programa que explora essa estrutura. A \autoref{fig:ciclo}, inspirada nos
+ciclos de \citet{wieringa2014}, mostra como uma alimenta a outra.
+
+\begin{figure}[ht]
+  \caption{O ciclo entre teoria, artefato e avaliação}\label{fig:ciclo}
+  \centering
+  \includegraphics[width=0.75\textwidth]{imagens/ciclo-teoria-artefato}
+  \source{Elaborada pelo autor.}
+\end{figure}
+
+\section{A teoria}
+
+A teoria afirma que, nas instâncias que ocorrem na prática, as boas soluções
+compartilham uma estrutura: partes do problema que podem ser decididas
+isoladamente sem perda relevante de qualidade. Se isso vale, decompor a
+instância e resolver as partes leva a um desvio pequeno, no sentido da
+\autoref{eq:desvio}, com um esforço muito menor.
+
+\section{O artefato}
+
+O artefato implementa a teoria em três etapas: identifica as partes
+independentes da instância, resolve cada uma com um método exato ou
+heurístico, conforme o tamanho, e recompõe a solução. O \autoref{qua:etapas}
+resume cada etapa.
+
+\begin{quadro}[ht]
+  \caption{As etapas do artefato}\label{qua:etapas}
+  \centering
+  \begin{tabular}{|l|p{0.6\textwidth}|}
+    \hline
+    \textbf{Etapa} & \textbf{O que faz} \\ \hline
+    Decomposição & Separa a instância em partes pouco acopladas. \\ \hline
+    Solução & Resolve cada parte, de forma exata quando ela é pequena. \\ \hline
+    Recomposição & Junta as soluções e corrige os conflitos nas fronteiras. \\ \hline
+  \end{tabular}
+  \source{Elaborado pelo autor.}
+\end{quadro}
+%% 
+%%
+%% End of file `proposta.tex'.

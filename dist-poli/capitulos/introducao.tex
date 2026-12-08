@@ -1,0 +1,63 @@
+%%
+%% This is file `introducao.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% ufrj.dtx  (with options: `modelocap1')
+%% 
+%% Parte do modelo de trabalho do CoppeTeX (o projeto da classe `ufrj'):
+%% um capitulo de exemplo, para trocar pelo seu. Pode editar a vontade:
+%% este arquivo e seu. A copia original sai de ufrj.dtx pelo docstrip.
+%% GNU General Public License versao 3 (veja o COPYING.txt).
+%% 
+
+\chapter{Introdução}\label{cap:introducao}
+
+Muitos problemas práticos de engenharia são \emph{difíceis} no sentido
+preciso da teoria da computação: não se conhece algoritmo que os resolva de
+forma exata em tempo polinomial, e a maioria dos pesquisadores acredita que
+tal algoritmo não exista \citep{garey1979}. Escalonar tarefas em máquinas,
+rotear veículos ou alocar recursos de uma rede são exemplos conhecidos. Ainda
+assim, esses problemas precisam ser resolvidos todos os dias, e a pergunta
+deixa de ser ``qual é a solução ótima?'' para ser ``como obter, com o esforço
+disponível, uma solução boa o bastante e justificável?''.
+
+Este trabalho trata dessa pergunta combinando duas coisas que costumam ser
+estudadas em separado: uma \emph{teoria}, que diz por que certas
+simplificações do problema preservam o que importa nas soluções, e um
+\emph{artefato}, um programa que põe essa teoria em uso e pode ser avaliado
+\citep{simon1996,hevner2004}.
+
+\section{Problema}
+
+O problema de pesquisa é o seguinte: dado um problema de otimização
+combinatória difícil, como construir um método de solução cujas decisões de
+projeto sejam derivadas de uma teoria explícita, e não apenas ajustadas por
+tentativa e erro?
+
+\section{Objetivos}
+
+O objetivo geral é propor e avaliar um artefato para resolver problemas
+difíceis guiado por uma teoria sobre a estrutura das suas instâncias. Os
+objetivos específicos são:
+\begin{enumerate}
+  \item revisar os fundamentos de complexidade computacional e da pesquisa
+    em ciência do projeto (\autoref{cap:fundamentacao});
+  \item formular a teoria e o artefato que a implementa
+    (\autoref{cap:proposta});
+  \item avaliar o artefato em um conjunto de instâncias de referência
+    (\autoref{cap:avaliacao}).
+\end{enumerate}
+
+\section{Organização do texto}
+
+O \autoref{cap:fundamentacao} apresenta a fundamentação teórica. O
+\autoref{cap:proposta} descreve a teoria e o artefato. O
+\autoref{cap:avaliacao} relata a avaliação, e o \autoref{cap:conclusao}
+conclui e aponta trabalhos futuros. O Apêndice~\ref{apendice:protocolo} traz
+o protocolo da avaliação, e o Anexo~\ref{anexo:enunciado}, o enunciado do
+problema de referência.
+%% 
+%%
+%% End of file `introducao.tex'.

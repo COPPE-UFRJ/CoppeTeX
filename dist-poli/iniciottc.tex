@@ -1,0 +1,119 @@
+%%
+%% This is file `iniciottc.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% ufrj-poli.dtx  (with options: `iniciottc')
+%% 
+%% O modelo de trabalho do CoppeTeX para a Escola Politecnica da UFRJ: o
+%% documento principal de um Projeto de Graduacao, que inclui os capitulos de
+%% capitulos/. Este arquivo e seu: troque os dados e escreva o seu trabalho. A
+%% copia original sai de ufrj-poli.dtx pelo docstrip. GNU General Public
+%% License versao 3 (veja o COPYING.txt).
+%% 
+%% !TeX program = pdflatex
+%% !TeX encoding = UTF-8
+%% !TeX spellcheck = pt_BR
+%% !BIB program = biber
+%%
+%% iniciottc.tex -- o ponto de partida de um PROJETO DE GRADUAÇÃO da Escola
+%% Politécnica da UFRJ. Troque os dados abaixo pelos seus, apague o texto dos
+%% capítulos em capitulos/ e escreva o seu. As figuras ficam em imagens/, e as
+%% referências, em referencias.bib.
+%%
+%% Compile este arquivo (ele é o documento principal):
+%%   latexmk -pdf iniciottc
+%% ou: pdflatex -> biber -> pdflatex -> pdflatex. No Overleaf, escolha este
+%% arquivo em Menu > Main document.
+%%
+%% Opções que você pode querer mudar (no \documentclass abaixo):
+%%   twoside ............. margens espelhadas, para imprimir frente e verso
+%%   numbers ............. citações numéricas em vez de autor-data
+%%   folhaadicionalnofim . a folha adicional (ficha catalográfica) no fim
+%%   semfolhaadicional ... sem a folha adicional
+%% A lista completa está no manual da classe (manuais/ufrj.pdf).
+\documentclass[grad]{ufrj}
+\usepackage{ufrj-poli}
+
+\addbibresource{referencias.bib}
+
+\begin{document}
+  \title{Teoria e Artefato para Resolver Problemas Difíceis}
+  \foreigntitle{Theory and Artifact to Solve Hard Problems}
+  \author{José da}{Silva}
+  \advisor{Ana Maria}{Ribeiro}{D.Sc.}{UFRJ}
+  % A folha de aprovação lista a banca na ordem declarada aqui; o orientador,
+  % que a preside, vem primeiro (3.1.2.1.3e).
+  \examiner{Ana Maria Ribeiro}{D.Sc.}{UFRJ}
+  \examiner{Paulo Henrique Costa}{D.Sc.}{UFRJ}
+  \examiner{Luiza Fernandes Lima}{M.Sc.}{UFRJ}
+  % O curso: AMBIENTAL, CIVIL, COMPUTACAO, CONTROLE, ELETRICA, ELETRONICA,
+  % MATERIAIS, MECANICA, METALURGICA, NAVAL, NUCLEAR, PETROLEO, PRODUCAO ou
+  % NANOTECNOLOGIA.
+  \department{COMPUTACAO}
+  \date{12}{2026}
+  \approvaldate{15 de dezembro de 2026}
+
+  \keyword{problemas difíceis}
+  \keyword{otimização combinatória}
+  \keyword{ciência do projeto}
+  \foreignkeyword{hard problems}
+  \foreignkeyword{combinatorial optimization}
+  \foreignkeyword{design science}
+
+  % A ficha catalográfica oficial vem do gerador do SiBI
+  % (fichacatalografica.sibi.ufrj.br). Com o arquivo em mãos, ponha-o nesta
+  % pasta e descomente a linha abaixo:
+  % \catalogcard{ficha.pdf}
+
+  \maketitle
+  \frontmatter
+
+  \chapter*{Agradecimentos}
+  Agradeço à minha orientadora, aos colegas de curso e à minha família.
+
+  \begin{abstract}
+  Muitos problemas práticos de engenharia são difíceis no sentido da teoria
+  da computação: não se conhece algoritmo eficiente que os resolva de forma
+  exata. Este trabalho propõe uma teoria sobre a estrutura das instâncias que
+  ocorrem na prática e um artefato que a explora, decompondo a instância,
+  resolvendo as partes e recompondo a solução. A avaliação em instâncias de
+  referência indica que o artefato reduz o esforço de solução com perda
+  pequena de qualidade.
+  \end{abstract}
+
+  \begin{foreignabstract}
+  Many practical engineering problems are hard in the sense of the theory of
+  computation: no efficient algorithm is known to solve them exactly. This
+  work proposes a theory about the structure of the instances that occur in
+  practice and an artifact that exploits it, decomposing the instance,
+  solving the parts and recombining the solution. The evaluation on benchmark
+  instances indicates that the artifact reduces the solution effort with a
+  small loss of quality.
+  \end{foreignabstract}
+
+  \listoffigures
+  \listofquadros
+  \listoftables
+  \tableofcontents
+
+  \mainmatter
+  \input{capitulos/introducao}
+  \input{capitulos/fundamentacao}
+  \input{capitulos/proposta}
+  \input{capitulos/avaliacao}
+  \input{capitulos/conclusao}
+
+  \backmatter
+  \printbibliography
+
+  \appendix
+  \input{capitulos/apendice}
+
+  \annex
+  \input{capitulos/anexo}
+\end{document}
+%% 
+%%
+%% End of file `iniciottc.tex'.

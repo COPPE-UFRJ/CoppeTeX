@@ -1,0 +1,53 @@
+%%
+%% This is file `fundamentacao.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% ufrj.dtx  (with options: `modelocap2')
+%% 
+%% Parte do modelo de trabalho do CoppeTeX (o projeto da classe `ufrj'):
+%% um capitulo de exemplo, para trocar pelo seu. Pode editar a vontade:
+%% este arquivo e seu. A copia original sai de ufrj.dtx pelo docstrip.
+%% GNU General Public License versao 3 (veja o COPYING.txt).
+%% 
+
+\chapter{Fundamentação teórica}\label{cap:fundamentacao}
+
+Este capítulo reúne os dois corpos de conhecimento em que o trabalho se
+apoia: a teoria da complexidade computacional, que explica por que os
+problemas estudados são difíceis, e a pesquisa em ciência do projeto, que
+orienta a construção e a avaliação de artefatos.
+
+\section{Problemas difíceis}
+
+Um problema de decisão pertence à classe NP quando uma solução proposta pode
+ser verificada em tempo polinomial. Um problema é NP-difícil quando todo
+problema de NP se reduz a ele em tempo polinomial; \citet{karp1972} mostrou
+que vinte e um problemas combinatórios clássicos têm essa propriedade, e
+\citet{garey1979} catalogaram centenas de outros.
+
+Na forma de otimização, procura-se uma solução $x$ de um conjunto finito
+$X$ que minimize um custo $c$:
+\begin{equation}\label{eq:otimizacao}
+  x^\ast = \arg\min_{x \in X} c(x).
+\end{equation}
+Quando não se pode garantir $x^\ast$, mede-se a qualidade de uma solução
+$\hat{x}$ pelo seu \emph{desvio relativo} em relação ao melhor valor
+conhecido $c^\ast$:
+\begin{equation}\label{eq:desvio}
+  \delta(\hat{x}) = \frac{c(\hat{x}) - c^\ast}{c^\ast}.
+\end{equation}
+
+\section{Pesquisa em ciência do projeto}
+
+\citet{simon1996} distingue as ciências naturais, que descrevem como as
+coisas são, das ciências do artificial, que tratam de como as coisas devem
+ser para atingir um objetivo. A pesquisa em ciência do projeto
+\citep{hevner2004,peffers2007} produz conhecimento ao construir e avaliar
+artefatos, e \citet{wieringa2014} a organiza em ciclos de projeto e de
+investigação: o artefato é projetado a partir de uma teoria e avaliado
+contra ela.
+%% 
+%%
+%% End of file `fundamentacao.tex'.
