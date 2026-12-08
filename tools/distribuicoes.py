@@ -230,9 +230,9 @@ PACOTES = {
     },
     # O Overleaf abre o .zip COMO PROJETO: o que estiver na raiz do zip vira a
     # raiz do projeto, e por isso aqui nao ha pasta de dentro. A raiz e a mesma
-    # da dist-coppe, com os dois exemplos -- o minimo e o maximo --, e o
-    # coppe-min-exemplo.tex e o documento principal, que o README manda
-    # confirmar em Menu > Main document. A coppe.cls nao vai: projeto novo nao
+    # da dist-coppe, com o modelo de trabalho e os dois exemplos, e o
+    # documento principal e o iniciomsc.tex ou o iniciodsc.tex, que o README
+    # manda escolher em Menu > Main document. A coppe.cls nao vai: projeto novo nao
     # comeca com \documentclass{coppe}. Os manuais em PDF vao em manuais/, como
     # na dist-coppe: o aluno le sem sair do projeto.
     "overleaf": {
