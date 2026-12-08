@@ -117,6 +117,23 @@ def _pasta(logos):
             + [_s("logos/" + n, PASTA + "/logos") for n in logos])
 
 
+# O modelo de trabalho (2026-12-08), por onde o aluno comeca: o documento
+# principal da unidade (iniciomsc.tex, iniciodsc.tex, iniciottc.tex) na raiz, os
+# cinco capitulos, o apendice e o anexo em capitulos/, a figura em imagens/ e a
+# base referencias.bib na raiz, onde o biber a acha. Os capitulos saem soltos do
+# ufrj.ins (o TeX nao cria pasta), e e aqui que vao para capitulos/.
+CAPITULOS = ["introducao.tex", "fundamentacao.tex", "proposta.tex",
+             "avaliacao.tex", "conclusao.tex", "apendice.tex", "anexo.tex"]
+IMAGENS = ["ciclo-teoria-artefato.pdf"]
+
+
+def _modelo(inicios):
+    """O modelo de trabalho: os documentos principais e o que eles incluem."""
+    return ([_b(n) for n in inicios] + [_b("referencias.bib")]
+            + [_b(n, "capitulos") for n in CAPITULOS]
+            + [_s("modelo/imagens/" + n, "imagens") for n in IMAGENS])
+
+
 # Os manuais da COPPE, em PDF: na dist-coppe e no projeto do Overleaf, numa
 # pasta manuais/ que so se le -- nenhum documento depende dela.
 MANUAIS_COPPE = ("ufrj.pdf", "ufrj-coppe.pdf", "ufrj-quickref.pdf",
@@ -144,6 +161,7 @@ DISTRIBUICOES = {
            _b("coppe-min-exemplo.tex"), _b("coppe-max-exemplo.tex"),
            _b("exemplo.bib")]
         + _pasta(["coppe-logo.pdf", "coppe-logo.eps", "ufrj-logo.pdf"])
+        + _modelo(["iniciomsc.tex", "iniciodsc.tex"])
         + [_b(n, "manuais") for n in MANUAIS_COPPE]
         + [_b(n, "exemplos") for n in (
             "example_en.tex", "example_en.pdf", "example_es.tex", "example_es.pdf")]
@@ -159,6 +177,7 @@ DISTRIBUICOES = {
            _b("poli-min-exemplo.tex"), _b("poli-max-exemplo.tex"),
            _b("exemplo.bib")]
         + _pasta(["poli-logo.pdf", "ufrj-logo.pdf"])
+        + _modelo(["iniciottc.tex"])
         + [_b(n, "manuais") for n in (
             "ufrj.pdf", "ufrj-poli.pdf", "ufrj-quickref.pdf", "poli-quickref.pdf",
             "poli-guia.pdf", "poli-min-exemplo.pdf", "poli-max-exemplo.pdf")]
@@ -225,6 +244,7 @@ PACOTES = {
                _b("coppe-min-exemplo.tex"), _b("coppe-max-exemplo.tex"),
                _b("exemplo.bib")]
             + _pasta(["coppe-logo.pdf", "ufrj-logo.pdf"])
+            + _modelo(["iniciomsc.tex", "iniciodsc.tex"])
             + [_b(n, "manuais") for n in MANUAIS_COPPE]
         ),
     },
