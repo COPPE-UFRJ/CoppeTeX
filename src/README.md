@@ -40,6 +40,8 @@ Gerado em `../build/` — **não edite, e não traga para cá**:
 | `ufrj-lang-spanish.def`, `-french.def`, `-italian.def` | Textos fixos da classe nesses idiomas. Português e inglês vivem dentro da classe. |
 | `ufrj.ist` | Estilo de ordenação do glossário e das listas de siglas e símbolos. |
 | `ufrj.bib`, `exemplo.bib` | Bases de referências: a do manual da classe e a dos exemplos. |
+| `iniciomsc.tex`, `iniciodsc.tex` | O modelo de trabalho da COPPE, por onde o aluno começa: o documento principal, que inclui os capítulos de `capitulos/`. Saem do `ufrj-coppe.dtx`; o `iniciottc.tex`, da Poli, sai do `ufrj-poli.dtx`. |
+| `introducao.tex`, `fundamentacao.tex`, `proposta.tex`, `avaliacao.tex`, `conclusao.tex`, `apendice.tex`, `anexo.tex`, `referencias.bib` | Os capítulos, o apêndice, o anexo e a base do modelo, comuns a toda unidade. Saem soltos do `ufrj.ins` (o TeX não cria pasta), e o `tools/distribuicoes.py` os põe em `capitulos/`. A figura do modelo está em `src/modelo/imagens/`. |
 | `coppe-min-exemplo.tex`, `coppe-max-exemplo.tex` | Os exemplos em português: só o obrigatório, e tudo. Saem do `ufrj-coppe.dtx`. |
 | `example_pt`, `_en`, `_es`, `_fr`, `_it` `.tex` | Os demos de idioma. Saem do `ufrj-coppe.dtx`. |
 | `covers_5languages.tex` | A montagem das capas lado a lado. Sai do `ufrj-coppe.dtx`. |
