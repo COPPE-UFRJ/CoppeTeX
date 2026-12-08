@@ -34,7 +34,7 @@
 %%            Eduardo Mangeli
 %% 
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{ufrj-coppe}[2026/09/15 v5.0 CoppeTeX COPPE/UFRJ unit style]
+\ProvidesPackage{ufrj-coppe}[2026/12/08 v5.0.1 CoppeTeX COPPE/UFRJ unit style]
 \@ifclassloaded{ufrj}{}{%
   \PackageError{ufrj-coppe}{O estilo ufrj-coppe precisa da classe ufrj}{%
     Escreva \string\documentclass[...]{ufrj} antes de\MessageBreak
@@ -73,6 +73,25 @@
 \ufrjdefunitstring{spanish}  {sciencename}{en Ciencias}
 \ufrjdefunitstring{french}   {sciencename}{en Sciences}
 \ufrjdefunitstring{italian}  {sciencename}{in Scienze}
+\newif\if@ufrjcoppeaviso \@ufrjcoppeavisotrue
+\DeclareOption{aviso}{\@ufrjcoppeavisotrue}
+\DeclareOption{semaviso}{\@ufrjcoppeavisofalse}
+\DeclareOption{nowarning}{\@ufrjcoppeavisofalse}
+\ProcessOptions*\relax
+\if@ufrjcoppeaviso
+  \ufrjdeclareendpage{%
+    \begin{otherlanguage}{brazilian}%
+    \noindent\begin{minipage}{\textwidth}
+      \setlength\parindent{0pt}%
+      \setlength\parskip{1ex}%
+      A tese ou dissertação devem incluir uma Folha Adicional com informações
+      para a Coleta Capes. Esta folha está disponível na webpage do Registro
+      da Coppe,
+      \url{https://registro.daac.coppe.ufrj.br/deposito-de-defesas/depositos-2/}.
+      O seu preenchimento é de responsabilidade da Coordenação do Programa.
+    \end{minipage}%
+    \end{otherlanguage}}
+\fi
 \ufrjdeclarenorm{a}{\emph{Norma para a Elaboração Gráfica de Teses e Dissertações
   da COPPE/UFRJ}}
 \let\copperdefstring\ufrjdefstring

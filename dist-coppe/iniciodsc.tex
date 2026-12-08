@@ -1,0 +1,131 @@
+%%
+%% This is file `iniciodsc.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% ufrj-coppe.dtx  (with options: `inicio,dsc')
+%% 
+%% O modelo de trabalho do CoppeTeX para a COPPE/UFRJ: o documento principal
+%% de uma dissertacao ou tese, que inclui os capitulos de capitulos/. Este
+%% arquivo e seu: troque os dados e escreva o seu trabalho. A copia original
+%% sai de ufrj-coppe.dtx pelo docstrip. GNU General Public License versao 3
+%% (veja o COPYING.txt).
+%% 
+%% !TeX program = pdflatex
+%% !TeX encoding = UTF-8
+%% !TeX spellcheck = pt_BR
+%% !BIB program = biber
+%%
+%% iniciodsc.tex -- o ponto de partida de uma TESE DE DOUTORADO da
+%% COPPE/UFRJ. Troque os dados abaixo pelos seus, apague o texto dos capítulos
+%% em capitulos/ e escreva o seu. As figuras ficam em imagens/, e as
+%% referências, em referencias.bib.
+%%
+%% Compile este arquivo (ele é o documento principal):
+%%   latexmk -pdf <este arquivo>
+%% ou: pdflatex -> biber -> pdflatex -> pdflatex. No Overleaf, escolha este
+%% arquivo em Menu > Main document.
+%%
+%% Opções que você pode querer mudar (todas no \documentclass abaixo):
+%%   dsc / msc ........... tese de doutorado / dissertação de mestrado
+%%   english, spanish .... trabalho escrito em inglês ou espanhol
+%%   twoside ............. margens espelhadas, para imprimir frente e verso
+%%   numbers ............. citações numéricas em vez de autor-data
+%%   folhaadicionalnofim . a folha adicional (ficha catalográfica) no fim
+%%   semfolhaadicional ... sem a folha adicional
+%%   semaviso ............ sem a folha final com o aviso do Registro da COPPE
+%% A lista completa está no manual da classe (manuais/ufrj.pdf) e nas
+%% perguntas frequentes do site do CoppeTeX.
+\documentclass[dsc]{ufrj}
+\usepackage{ufrj-coppe}
+
+\addbibresource{referencias.bib}
+
+\begin{document}
+  \title{Teoria e Artefato para Resolver Problemas Difíceis}
+  \foreigntitle{Theory and Artifact to Solve Hard Problems}
+  \author{Chris}{Silva}
+  \advisor{Ana Maria}{Ribeiro}{D.Sc.}{UFRJ}
+  % A folha de aprovação lista a banca na ordem declarada aqui; o orientador,
+  % que a preside, vem primeiro (3.1.2.1.3e).
+  \examiner{Ana Maria Ribeiro}{D.Sc.}{UFRJ}
+  \examiner{Paulo Henrique Costa}{D.Sc.}{UFRJ}
+  \examiner{Luiza Fernandes Lima}{Ph.D.}{UFF}
+  \examiner{Ricardo Alves Pereira}{D.Sc.}{UFRJ}
+  \examiner{Beatriz Moura Santos}{D.Sc.}{USP}
+  % A sigla do Programa: PEB, PEC, PEE, PEM, PEMM, PEN, PENO, PENT, PEP, PEQ,
+  % PESC, PET ou PPE.
+  \department{PESC}
+  \date{12}{2026}
+  \approvaldate{15 de dezembro de 2026}
+
+  % Palavras-chave, ao final de cada resumo (3.1.2.1.4 e 3.1.2.1.5).
+  \keyword{problemas difíceis}
+  \keyword{otimização combinatória}
+  \keyword{ciência do projeto}
+  \foreignkeyword{hard problems}
+  \foreignkeyword{combinatorial optimization}
+  \foreignkeyword{design science}
+
+  % A ficha catalográfica oficial vem do gerador do SiBI
+  % (fichacatalografica.sibi.ufrj.br). Com o arquivo em mãos, ponha-o nesta
+  % pasta e descomente a linha abaixo:
+  % \catalogcard{ficha.pdf}
+
+  % Capa, folha de rosto e folha adicional.
+  \maketitle
+
+  % Folha de aprovação.
+  \frontmatter
+
+  \chapter*{Agradecimentos}
+  Agradeço à minha orientadora, aos colegas do laboratório e à minha
+  família. Agradeço também ao Conselho Nacional de Desenvolvimento
+  Científico e Tecnológico (CNPq), pelo apoio financeiro.
+
+  \begin{abstract}
+  Muitos problemas práticos de engenharia são difíceis no sentido da teoria
+  da computação: não se conhece algoritmo eficiente que os resolva de forma
+  exata. Este trabalho propõe uma teoria sobre a estrutura das instâncias que
+  ocorrem na prática e um artefato que a explora, decompondo a instância,
+  resolvendo as partes e recompondo a solução. A avaliação em instâncias de
+  referência indica que o artefato reduz o esforço de solução com perda
+  pequena de qualidade.
+  \end{abstract}
+
+  \begin{foreignabstract}
+  Many practical engineering problems are hard in the sense of the theory of
+  computation: no efficient algorithm is known to solve them exactly. This
+  work proposes a theory about the structure of the instances that occur in
+  practice and an artifact that exploits it, decomposing the instance,
+  solving the parts and recombining the solution. The evaluation on benchmark
+  instances indicates that the artifact reduces the solution effort with a
+  small loss of quality.
+  \end{foreignabstract}
+
+  % As listas vêm depois dos resumos, e o sumário é sempre o último.
+  \listoffigures
+  \listofquadros
+  \listoftables
+  \tableofcontents
+
+  \mainmatter
+  \input{capitulos/introducao}
+  \input{capitulos/fundamentacao}
+  \input{capitulos/proposta}
+  \input{capitulos/avaliacao}
+  \input{capitulos/conclusao}
+
+  \backmatter
+  \printbibliography
+
+  \appendix
+  \input{capitulos/apendice}
+
+  \annex
+  \input{capitulos/anexo}
+\end{document}
+%% 
+%%
+%% End of file `iniciodsc.tex'.
