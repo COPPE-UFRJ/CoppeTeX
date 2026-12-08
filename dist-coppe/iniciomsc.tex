@@ -67,9 +67,11 @@
   \foreignkeyword{design science}
 
   % A ficha catalográfica oficial vem do gerador do SiBI
-  % (fichacatalografica.sibi.ufrj.br). Com o arquivo em mãos, ponha-o nesta
-  % pasta e descomente a linha abaixo:
-  % \catalogcard{ficha.pdf}
+  % (fichacatalografica.sibi.ufrj.br). ATENÇÃO: o PDF do gerador não embute as
+  % fontes, e incluído como vem faz o trabalho inteiro deixar de ser PDF/A.
+  % Converta-o antes (veja "A ficha quebra o PDF/A" nas perguntas frequentes
+  % do site), ponha a cópia convertida nesta pasta e descomente a linha abaixo:
+  % \catalogcard{ficha-pdfa.pdf}
 
   % Capa, folha de rosto e folha adicional.
   \maketitle
@@ -109,20 +111,20 @@
   \tableofcontents
 
   \mainmatter
-  \input{capitulos/introducao}
-  \input{capitulos/fundamentacao}
-  \input{capitulos/proposta}
-  \input{capitulos/avaliacao}
-  \input{capitulos/conclusao}
+  \include{capitulos/introducao}
+  \include{capitulos/fundamentacao}
+  \include{capitulos/proposta}
+  \include{capitulos/avaliacao}
+  \include{capitulos/conclusao}
 
   \backmatter
   \printbibliography
 
   \appendix
-  \input{capitulos/apendice}
+  \include{capitulos/apendice}
 
   \annex
-  \input{capitulos/anexo}
+  \include{capitulos/anexo}
 \end{document}
 %% 
 %%

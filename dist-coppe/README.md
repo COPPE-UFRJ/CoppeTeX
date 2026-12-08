@@ -1,7 +1,7 @@
 # CoppeTeX para a COPPE — teses e dissertações
 
 **Esta pasta é tudo o que você precisa para escrever uma tese ou dissertação da
-COPPE/UFRJ em LaTeX.** Esta é a CoppeTeX 5.0.1. Baixe só ela — ou o `.zip` do *release*, que é a mesma
+COPPE/UFRJ em LaTeX.** Esta é a CoppeTeX 5.0.2. Baixe só ela — ou o `.zip` do *release*, que é a mesma
 coisa — e ignore o resto do repositório.
 
 > Esta pasta é gerada. Não edite nada aqui dentro: a fonte está em `src/` no
@@ -135,8 +135,19 @@ local do TeX e rode `texhash` (TeX Live) ou `initexmf --update-fndb` (MiKTeX).
 
 - O PDF sai em **PDF/A-2b** por padrão, como exige o item 2.2(d) do Manual.
 - Inclua a ficha catalográfica real, gerada em
-  <http://fichacatalografica.sibi.ufrj.br/> ou pedida à biblioteca do Programa:
-  `\catalogcard{ficha.pdf}`.
+  <http://fichacatalografica.sibi.ufrj.br/> ou pedida à biblioteca do Programa,
+  **depois de convertê-la**: o PDF do gerador não embute as fontes e, incluído
+  como vem, faz o trabalho deixar de ser PDF/A. Com o Ghostscript (`gs` no
+  Linux e no macOS):
+
+  ```
+  gswin64c -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -sOutputFile=ficha-pdfa.pdf ficha.pdf
+  ```
+
+  e então `\catalogcard{ficha-pdfa.pdf}`. Ou, mais simples, transforme a ficha
+  numa imagem PNG a 300 dpi (`pdftoppm -png -r 300 -singlefile ficha.pdf ficha`) e
+  inclua `\catalogcard{ficha.png}`. Veja as
+  [perguntas frequentes](https://coppe-ufrj.github.io/CoppeTeX/faq.html#ficha-pdfa).
 - A **folha adicional** sai logo depois da folha de rosto. Para levá-la ao fim
   do documento, use a opção de classe `folhaadicionalnofim`; para tirá-la,
   `semfolhaadicional` (em inglês `endcapesform` e `nocapesform`).
