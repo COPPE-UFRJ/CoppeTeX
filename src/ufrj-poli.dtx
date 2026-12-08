@@ -8,7 +8,7 @@
 %
 % Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
 %                         Geraldo Xexéo and Eduardo Mangeli.
-% CoppeTeX 5.0.
+% CoppeTeX 5.0.1.
 %
 % This program is free software; you can redistribute it and/or modify
 % it under the terms of the GNU General Public License version 3 as
@@ -58,10 +58,10 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % os guardas de modulo dizem para qual arquivo gerado cada trecho vai. O
 % ufrj-poli.ins diz o resto.
 % \fi
-% \changes{v5.1}{2026/12/08}{New iniciottc.tex: the starting point of an undergraduate project, with the chapters, appendix, annex, figure and database of the shared model in capitulos/, imagens/ and referencias.bib.}
+% \changes{v5.0.1}{2026/12/08}{New iniciottc.tex: the starting point of an undergraduate project, with the chapters, appendix, annex, figure and database of the shared model in capitulos/, imagens/ and referencias.bib.}
 % \changes{v5.0}{2026/09/21}{First version of the Escola Politecnica unit style: the school, its thirteen departments with the course and the title each one confers, the name the Poli gives to the undergraduate work (Projeto de Graduacao), and an example document. It uses the grad work type of the class.}
 %
-% \ProvidesFile{ufrj-poli.dtx}[2026/09/21 v5.0 CoppeTeX]
+% \ProvidesFile{ufrj-poli.dtx}[2026/12/08 v5.0.1 CoppeTeX]
 % \GetFileInfo{ufrj-poli.dtx}
 %
 % \title{O estilo \texttt{ufrj-poli}\\
@@ -100,8 +100,15 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % Universidade Federal do Rio de Janeiro''. O resto --- ordem dos elementos,
 % margens, fontes, citações e referências --- é a classe, que segue o Manual.
 %
-% O |poli-min-exemplo.tex|, gerado deste arquivo, é um trabalho completo com o
-% estilo.
+% \textbf{O aluno começa pelo |iniciottc.tex|}, gerado deste arquivo: um
+% Projeto de Graduação completo, com os capítulos em |capitulos/|, a figura em
+% |imagens/| e a base |referencias.bib|. O |poli-min-exemplo.tex| e o
+% |poli-max-exemplo.tex| ficam como referência.
+%
+% A folha adicional sai logo depois da folha de rosto; as opções de classe
+% |folhaadicionalnofim| e |semfolhaadicional| (|endcapesform| e |nocapesform|)
+% a levam para o fim ou a tiram. A folha final com o aviso do Registro é da
+% COPPE, e não sai nos trabalhos da Escola.
 %
 % \section{De onde vêm os dados}
 %
@@ -212,7 +219,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %    \begin{macrocode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{ufrj-poli}[2026/09/21 v5.0 CoppeTeX Escola Politecnica/UFRJ unit style]
+\ProvidesPackage{ufrj-poli}[2026/12/08 v5.0.1 CoppeTeX Escola Politecnica/UFRJ unit style]
 \@ifclassloaded{ufrj}{}{%
   \PackageError{ufrj-poli}{O estilo ufrj-poli precisa da classe ufrj}{%
     Escreva \string\documentclass[grad]{ufrj} antes de\MessageBreak
@@ -391,7 +398,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %    \begin{macrocode}
 %<*compat>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesClass{poli}[2026/09/23 v5.0 CoppeTeX compatibility class: ufrj with ufrj-poli]
+\ProvidesClass{poli}[2026/12/08 v5.0.1 CoppeTeX compatibility class: ufrj with ufrj-poli]
 \ClassWarningNoLine{poli}{A classe poli agora e a classe ufrj com o estilo\MessageBreak
   ufrj-poli. Este documento compila como esta, mas troque\MessageBreak
   \string\documentclass[grad]{poli} por\MessageBreak
@@ -639,8 +646,9 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %    \begin{macrocode}
 %<*polimaxexemplo>
 % Um Projeto de Graduacao da Escola Politecnica com TUDO o que a classe compoe.
-% Para comecar a escrever, prefira o poli-min-exemplo.tex, que e o menor
-% trabalho que a norma aceita. Este aqui existe para exercitar a classe: cada
+% Para comecar a escrever, prefira o iniciottc.tex, o modelo arrumado em
+% capitulos/, ou o poli-min-exemplo.tex, que e o menor trabalho que a norma
+% aceita. Este aqui existe para exercitar a classe: cada
 % folha, cada lista e cada tipo de ilustracao aparece uma vez.
 %
 % A familia da letra e escolha da Escola (Resolucao 05/2012): sem opcao, sai a
@@ -841,7 +849,7 @@ def soma(a, b):
 %% !TeX spellcheck = pt_BR
 %% Guia Passo a Passo para Usar o CoppeTeX -- Escola Politecnica.
 %% Este arquivo e, ele mesmo, um Projeto de Graduacao composto com a classe ufrj.
-%% Para comecar o SEU trabalho NAO copie este guia: copie o poli-min-exemplo.tex,
+%% Para comecar o SEU trabalho NAO copie este guia: comece pelo iniciottc.tex,
 %% que e o ponto de partida. Gerado de ufrj-poli.dtx por docstrip.
 \documentclass[grad]{ufrj}
 \usepackage{ufrj-poli}
@@ -858,8 +866,8 @@ def soma(a, b):
   \examiner{Nome do Orientador}{D.Sc.}{UFRJ}
   \examiner{Nome do Examinador}{D.Sc.}{UFRJ}
   \department{ECI}
-  \date{11}{2026}
-  \approvaldate{15 de novembro de 2026}
+  \date{12}{2026}
+  \approvaldate{15 de dezembro de 2026}
 
   \keyword{CoppeTeX}
   \keyword{LaTeX}
@@ -907,11 +915,17 @@ def soma(a, b):
   \texttt{dist-poli.zip} --- ou copie a pasta \texttt{dist-poli/} --- para onde
   vai escrever.
 
-  Em qualquer caso, \textbf{não comece deste guia}: o ponto de partida é o
-  \texttt{poli-min-exemplo.tex}, que já traz o esqueleto de um Projeto de
-  Graduação com o mínimo que a norma exige. Renomeie-o para o nome do seu
-  trabalho (por exemplo \texttt{projeto.tex}) e escreva por cima. O
-  \texttt{poli-max-exemplo.tex} mostra tudo o que a classe oferece.
+  Em qualquer caso, \textbf{não comece deste guia: comece pelo arquivo
+  \texttt{iniciottc.tex}}. Ele é um Projeto de Graduação completo, já arrumado em
+  pastas: o arquivo principal, cinco capítulos em \texttt{capitulos/}, um
+  apêndice, um anexo, uma figura em \texttt{imagens/} e a base
+  \texttt{referencias.bib}. Compile-o como está, para ver que tudo funciona;
+  depois troque os dados pelos seus e escreva por cima dos capítulos. Pode
+  renomeá-lo (\texttt{projeto.tex}, por exemplo).
+
+  Os outros dois exemplos ficam como referência: o
+  \texttt{poli-min-exemplo.tex} mostra num arquivo só o mínimo que a norma
+  exige, e o \texttt{poli-max-exemplo.tex}, tudo o que a classe oferece.
 
   \begin{quote}
   \textbf{A regra de ouro da arrumação:} ao lado do seu \texttt{.tex} ficam a
@@ -925,8 +939,8 @@ def soma(a, b):
   Um trabalho curto cabe num \texttt{.tex} só. Um projeto mais longo, não:
   muitas páginas num arquivo tornam a navegação e a compilação lentas, e um erro
   num capítulo esconde o resto. A saída é \textbf{um arquivo por capítulo},
-  reunidos por um arquivo principal. A \autoref{qua:pastaspoli} é a arrumação
-  recomendada.
+  reunidos por um arquivo principal. É assim que o \texttt{iniciottc.tex} já vem
+  arrumado, e a \autoref{qua:pastaspoli} resume a arrumação.
 
   \begin{framefloat}[ht]
   \centering
@@ -936,17 +950,14 @@ def soma(a, b):
   \hline
   \textbf{Pasta ou arquivo} & \textbf{O que guarda} \\
   \hline
-  \texttt{projeto.tex} & o arquivo principal (preâmbulo e montagem) \\
+  \texttt{iniciottc.tex} & o arquivo principal (dados, ordem das folhas e
+    montagem) \\
   \hline
-  \texttt{pre-textual/} & agradecimentos, epígrafe, resumos \\
+  \texttt{capitulos/} & um arquivo por capítulo, e o apêndice e o anexo \\
   \hline
-  \texttt{capitulos/} & um arquivo por capítulo do texto \\
+  \texttt{imagens/} & as figuras \\
   \hline
-  \texttt{pos-textual/} & apêndices e anexos \\
-  \hline
-  \texttt{figuras/} & as imagens \\
-  \hline
-  \texttt{referencias/} & a base \texttt{.bib} \\
+  \texttt{referencias.bib} & a base de referências \\
   \hline
   \texttt{coppetex/} & o que é da classe (copie junto, não abra) \\
   \hline
@@ -958,37 +969,38 @@ def soma(a, b):
 
 \begin{verbatim}
 meu-projeto/
-  projeto.tex
+  iniciottc.tex        <- o principal
+  referencias.bib
   coppetex/            <- veio da distribuicao; nao mexa
   ufrj.cls  ufrj-poli.sty  ufrj.ist  latexmkrc
-  pre-textual/
-    agradecimentos.tex
   capitulos/
-    01-introducao.tex
-    02-desenvolvimento.tex
-    03-conclusao.tex
-  pos-textual/
-    apendice-a.tex
-  figuras/
-    diagrama.pdf
-  referencias/
-    meu-projeto.bib
+    introducao.tex
+    fundamentacao.tex
+    proposta.tex
+    avaliacao.tex
+    conclusao.tex
+    apendice.tex
+    anexo.tex
+  imagens/
+    ciclo-teoria-artefato.pdf
 \end{verbatim}
 
   Os nomes são seus; o que importa é a ideia: o principal monta, e cada parte
-  mora no seu arquivo.
+  mora no seu arquivo. Um capítulo novo é um arquivo novo em
+  \texttt{capitulos/} e um \verb|\input| no principal; uma figura nova vai para
+  \texttt{imagens/} e entra com \verb|\includegraphics[width=...]{imagens/nome}|.
 
   \chapter{O arquivo principal, parte por parte}
   \label{cap:principal}
 
-  O \texttt{projeto.tex} tem duas metades: o \textbf{preâmbulo}, antes do
+  O \texttt{iniciottc.tex} tem duas metades: o \textbf{preâmbulo}, antes do
   \verb|\begin{document}|, onde se declara a classe; e o \textbf{corpo}, onde se
   preenchem os dados e se chamam os capítulos. O esqueleto é este:
 
 \begin{verbatim}
 \documentclass[grad]{ufrj}   % grad = Projeto de Graduacao
 \usepackage{ufrj-poli}
-\addbibresource{referencias/meu-projeto.bib}
+\addbibresource{referencias.bib}
 
 \begin{document}
   % --- dados do trabalho (o que preencher: proximo capitulo) ---
@@ -996,37 +1008,42 @@ meu-projeto/
   \author{...}{...}
   \advisor{...}{...}{D.Sc.}{UFRJ}
   \examiner{...}{D.Sc.}{UFRJ}
-  \department{ECI}
-  \date{11}{2026}
+  \department{COMPUTACAO}
+  \date{12}{2026}
   \approvaldate{...}
   \keyword{...}   \foreignkeyword{...}
 
   \maketitle       % capa, folha de rosto e folha adicional (a ficha)
   \frontmatter     % folha de aprovacao
 
-  \include{pre-textual/agradecimentos}
+  \chapter*{Agradecimentos}  ...
   \begin{abstract}  ...  \end{abstract}
   \begin{foreignabstract}  ...  \end{foreignabstract}
+  \listoffigures  \listofquadros  \listoftables
   \tableofcontents
 
-  \mainmatter      % comeca a numeracao 1, 2, 3 e o texto
-  \include{capitulos/01-introducao}
-  \include{capitulos/02-desenvolvimento}
-  \include{capitulos/03-conclusao}
+  \mainmatter      % o texto
+  \input{capitulos/introducao}
+  \input{capitulos/fundamentacao}
+  \input{capitulos/proposta}
+  \input{capitulos/avaliacao}
+  \input{capitulos/conclusao}
 
   \backmatter      % referencias e, depois, apendices e anexos
   \printbibliography
   \appendix
-  \include{pos-textual/apendice-a}
+  \input{capitulos/apendice}
+  \annex
+  \input{capitulos/anexo}
 \end{document}
 \end{verbatim}
 
-  Cada \verb|\include{capitulos/01-introducao}| traz o conteúdo de
-  \texttt{capitulos/01-introducao.tex} (sem a extensão, e com barra para frente
+  Cada \verb|\input{capitulos/introducao}| traz o conteúdo de
+  \texttt{capitulos/introducao.tex} (sem a extensão, e com barra para frente
   mesmo no Windows). Dentro de cada arquivo vai só o conteúdo ---
-  \verb|\chapter{...}| e o texto ---, sem preâmbulo. Enquanto escreve um
-  capítulo, compile só ele com \verb|\includeonly{capitulos/02-desenvolvimento}|
-  no preâmbulo.
+  \verb|\chapter{...}| e o texto ---, sem preâmbulo. Num trabalho longo, troque
+  \verb|\input| por \verb|\include| e compile só o capítulo em que está com
+  \verb|\includeonly{capitulos/proposta}| no preâmbulo.
 
   \chapter{O que preencher no \texttt{.tex}}
 
@@ -1043,11 +1060,14 @@ meu-projeto/
     orientador.
   \item[Banca] um \verb|\examiner{Nome Sobrenome}{D.Sc.}{Instituição}| por
     membro, na ordem; o orientador preside e vem primeiro (3.1.2.1.3e).
-  \item[Curso] \verb|\department{ECI}| --- a sigla do seu curso, como o estilo da
-    Escola a declara (a folha de consulta rápida lista todas: DCC, DES, DEG, DET,
-    DHIMA, DEE, DEM, DMM, DNC, DENO, DEI, ECI, DEL).
+  \item[Curso] \verb|\department{COMPUTACAO}| --- o seu curso, como o estilo da
+    Escola o declara: AMBIENTAL, CIVIL, COMPUTACAO, CONTROLE, ELETRICA,
+    ELETRONICA, MATERIAIS, MECANICA, METALURGICA, NAVAL, NUCLEAR, PETROLEO,
+    PRODUCAO ou NANOTECNOLOGIA. As siglas de departamento da classe antiga (DCC,
+    DES, DEG, DET, DHIMA, DEE, DEM, DMM, DNC, DENO, DEI, ECI, DEL) continuam
+    valendo; a folha de consulta rápida lista todas.
   \item[Datas] \verb|\date{mes}{ano}| e, na folha de aprovação,
-    \verb|\approvaldate{15 de novembro de 2026}|.
+    \verb|\approvaldate{15 de dezembro de 2026}|.
   \item[Palavras-chave] \verb|\keyword{...}| e \verb|\foreignkeyword{...}|, uma
     chamada por palavra.
   \end{description}
@@ -1056,6 +1076,16 @@ meu-projeto/
   catalográfica} --- os campos da Coleta CAPES são das teses e dissertações. A
   ficha vem de \texttt{fichacatalografica.sibi.ufrj.br} e entra com
   \verb|\catalogcard{ficha.pdf}|.
+
+  A folha adicional sai, por padrão, logo depois da folha de rosto. A opção
+  \texttt{folhaadicionalnofim} a leva para o fim do documento, e
+  \texttt{semfolhaadicional} a tira (em inglês, \texttt{endcapesform} e
+  \texttt{nocapesform}; \texttt{folhaadicional}, ou \texttt{capesform}, é o
+  padrão):
+
+\begin{verbatim}
+\documentclass[grad,folhaadicionalnofim]{ufrj}
+\end{verbatim}
 
   \chapter{Pré-textual, textual e pós-textual}
 
@@ -1071,8 +1101,8 @@ meu-projeto/
   \verb|\tableofcontents| fecham a parte, nessa ordem.
 
   \textbf{Textual} --- a introdução, o desenvolvimento e a conclusão, cada
-  capítulo no seu arquivo, trazidos por \verb|\include| depois do
-  \verb|\mainmatter|.
+  capítulo no seu arquivo, trazidos por \verb|\input| (ou \verb|\include|)
+  depois do \verb|\mainmatter|.
 
   \textbf{Pós-textual} --- depois do \verb|\backmatter|: as referências
   (\verb|\printbibliography|) e, então, os apêndices (depois de \verb|\appendix|)
@@ -1124,7 +1154,7 @@ latexmk -pdf projeto
 \usepackage{xcolor}
 \usepackage[colorlinks=true,allbordercolors=white]{hyperref}
 
-\newcommand\ufrjversion{v5.0}
+\newcommand\ufrjversion{v5.0.1}
 
 \newcolumntype{C}{>{\ttfamily\raggedright\arraybackslash}p{0.17\textwidth}}
 \newcolumntype{D}{>{\raggedright\arraybackslash}p{0.44\textwidth}}
@@ -1233,8 +1263,13 @@ for. It relaxes no rule of the class --- the order of the pre-textual elements
 is an error there too.
 
 \medskip
-Worked examples: \texttt{poli-min-exemplo.tex}, only what is mandatory, and
-\texttt{poli-max-exemplo.tex}, everything the class composes.\quad
+Start from \texttt{iniciottc.tex}: a complete project with its chapters in
+\texttt{capitulos/}, figures in \texttt{imagens/} and \texttt{referencias.bib}.
+The folha adicional goes after the title page; the class options
+\texttt{folhaadicionalnofim} and \texttt{semfolhaadicional}
+(\texttt{endcapesform}, \texttt{nocapesform}) move it to the end or leave it
+out. Worked examples: \texttt{poli-min-exemplo.tex}, only what is mandatory,
+and \texttt{poli-max-exemplo.tex}, everything the class composes.\quad
 Problems: \url{https://github.com/COPPE-UFRJ/CoppeTeX/issues}
 \end{minipage}
 \end{center}
