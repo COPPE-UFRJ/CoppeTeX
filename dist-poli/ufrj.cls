@@ -33,7 +33,7 @@
 %%            Eduardo Mangeli
 %% 
 \def\filename{ufrj.dtx}
-\def\fileversion{v5.0.1}
+\def\fileversion{v5.0.2}
 \def\filedate{2026/12/08}
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
 \ProvidesClass{ufrj}[\filedate\ \fileversion\ UFRJ Dissertations and Theses]
