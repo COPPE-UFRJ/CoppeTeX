@@ -144,7 +144,9 @@ local do TeX e rode `texhash` (TeX Live) ou `initexmf --update-fndb` (MiKTeX).
   gswin64c -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -sOutputFile=ficha-pdfa.pdf ficha.pdf
   ```
 
-  e então `\catalogcard{ficha-pdfa.pdf}`. Veja as
+  e então `\catalogcard{ficha-pdfa.pdf}`. Ou, mais simples, transforme a ficha
+  numa imagem PNG a 300 dpi (`pdftoppm -png -r 300 -singlefile ficha.pdf ficha`) e
+  inclua `\catalogcard{ficha.png}`. Veja as
   [perguntas frequentes](https://coppe-ufrj.github.io/CoppeTeX/faq.html#ficha-pdfa).
 - A **folha adicional** sai logo depois da folha de rosto. Para levá-la ao fim
   do documento, use a opção de classe `folhaadicionalnofim`; para tirá-la,
