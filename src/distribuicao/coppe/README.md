@@ -1,7 +1,7 @@
 # CoppeTeX para a COPPE — teses e dissertações
 
 **Esta pasta é tudo o que você precisa para escrever uma tese ou dissertação da
-COPPE/UFRJ em LaTeX.** Baixe só ela — ou o `.zip` do *release*, que é a mesma
+COPPE/UFRJ em LaTeX.** Esta é a CoppeTeX 5.0.1. Baixe só ela — ou o `.zip` do *release*, que é a mesma
 coisa — e ignore o resto do repositório.
 
 > Esta pasta é gerada. Não edite nada aqui dentro: a fonte está em `src/` no
@@ -13,11 +13,18 @@ coisa — e ignore o resto do repositório.
 
 ## Em 30 segundos
 
-1. Copie **os arquivos da raiz desta pasta e a pasta `coppetex/`** para a
-   pasta do seu trabalho.
-2. Abra o `coppe-min-exemplo.tex` e troque o conteúdo pelo seu.
-3. Compile com `latexmk -pdf coppe-min-exemplo` (ou pdflatex → biber → pdflatex
-   → pdflatex).
+1. Copie **os arquivos da raiz desta pasta e as pastas `coppetex/`,
+   `capitulos/` e `imagens/`** para a pasta do seu trabalho.
+2. **Comece pelo arquivo `inicio`**: o `iniciomsc.tex` para uma dissertação de
+   mestrado, o `iniciodsc.tex` para uma tese de doutorado. É um trabalho
+   completo — os capítulos estão em `capitulos/`, a figura em `imagens/` e as
+   referências em `referencias.bib`. Compile-o como está, troque os dados pelos
+   seus e escreva por cima dos capítulos.
+3. Compile com `latexmk -pdf iniciomsc` (ou pdflatex → biber → pdflatex →
+   pdflatex).
+
+Dúvidas comuns — como mudar o que parece fixo no documento — estão nas
+**[perguntas frequentes](https://coppe-ufrj.github.io/CoppeTeX/faq.html)** do site.
 
 As duas primeiras linhas de todo trabalho da COPPE são:
 
@@ -39,7 +46,9 @@ qualquer jeito: `pdflatex` à mão, o botão do seu editor, `latexmk` ou Overlea
 
 | Pasta | O que é | O que fazer |
 |---|---|---|
-| **raiz** | Classe, estilo da COPPE, exemplos em português, base de referências | Copie para a pasta do trabalho. |
+| **raiz** | Classe, estilo da COPPE, o seu arquivo `inicio`, exemplos em português, bases de referências | Copie para a pasta do trabalho. |
+| `capitulos/` | Os capítulos, o apêndice e o anexo que o `inicio` inclui | Escreva o seu trabalho aqui. |
+| `imagens/` | As figuras do trabalho | Ponha as suas aqui. |
 | `coppetex/` | Estilos de bibliografia, os arquivos de **todo** idioma e os logotipos | Copie junto, sem abrir. |
 | `manuais/` | Os PDFs para ler | Nada. |
 | `exemplos/` | Exemplos em **inglês** e em **espanhol**, com o PDF de cada um | Para usar um, traga o `.tex` para a raiz. |
@@ -52,7 +61,9 @@ qualquer jeito: `pdflatex` à mão, o botão do seu editor, `latexmk` ou Overlea
 | `ufrj-coppe.sty` | O estilo da COPPE, carregado logo depois da classe. |
 | `ufrj.ist` | Ordenação das listas de siglas, abreviaturas e símbolos e do glossário. Fica na raiz porque quem o lê é o `makeindex`, e não o LaTeX. |
 | `latexmkrc` | Receita de compilação para `latexmk` e Overleaf: monta as listas sozinho. |
-| `coppe-min-exemplo.tex` | **Ponto de partida**: só o que a norma exige. |
+| `iniciomsc.tex` / `iniciodsc.tex` | **Comece por aqui**: o documento principal de uma dissertação de mestrado ou de uma tese de doutorado, já arrumado em `capitulos/` e `imagens/`. |
+| `referencias.bib` | A base de referências do `inicio`: troque pelas suas. |
+| `coppe-min-exemplo.tex` | Só o que a norma exige, num arquivo só. |
 | `coppe-max-exemplo.tex` | Tudo o que a classe oferece, comentado linha a linha. |
 | `exemplo.bib` | Base de referências dos exemplos, com uma entrada de cada tipo do Manual. |
 | `COPYING.txt` | Licença GNU GPL v3. |
@@ -126,6 +137,14 @@ local do TeX e rode `texhash` (TeX Live) ou `initexmf --update-fndb` (MiKTeX).
 - Inclua a ficha catalográfica real, gerada em
   <http://fichacatalografica.sibi.ufrj.br/> ou pedida à biblioteca do Programa:
   `\catalogcard{ficha.pdf}`.
+- A **folha adicional** sai logo depois da folha de rosto. Para levá-la ao fim
+  do documento, use a opção de classe `folhaadicionalnofim`; para tirá-la,
+  `semfolhaadicional` (em inglês `endcapesform` e `nocapesform`).
+- O trabalho termina com uma folha que reproduz o **aviso do Registro da
+  COPPE**: a folha adicional com as informações para a Coleta CAPES está em
+  <https://registro.daac.coppe.ufrj.br/deposito-de-defesas/depositos-2/> e é
+  preenchida pela Coordenação do Programa. Para tirar essa folha, use a opção
+  `semaviso` (ou `nowarning`): `\usepackage[semaviso]{ufrj-coppe}`.
 - Confira a lista de verificação no fim do `manuais/manual.pdf`. A norma da
   COPPE está no repositório (em `specs/` e em `src/normas/`).
 
@@ -137,6 +156,7 @@ local do TeX e rode `texhash` (TeX Live) ou `initexmf --update-fndb` (MiKTeX).
 | `Programa 'PESC' nao declarado` | Faltou `\usepackage{ufrj-coppe}` depois do `\documentclass`. |
 | Citações em negrito com a chave | Não rodou o biber. |
 | `Cannot find 'exemplo.bib'` | O `.bib` não está onde o `\addbibresource` diz. |
+| `File 'capitulos/introducao.tex' not found` | Faltou copiar a pasta `capitulos/` para junto do `inicio`. |
 
 ## Pedidos e defeitos
 
