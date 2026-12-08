@@ -2323,8 +2323,19 @@ gswin64c -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress
     \emph{Salvar como} $\to$ PDF/A), ou que embuta as fontes.
   \end{description}
 
-  Inclua a cópia, \verb|\catalogcard{ficha-pdfa.pdf}|, e confira o PDF final no
-  veraPDF. No Overleaf, converta no seu computador e envie a cópia.
+  \noindent e inclua a cópia, \verb|\catalogcard{ficha-pdfa.pdf}|. Ou, mais
+  simples, \textbf{transforme a ficha numa imagem PNG} a 300~dpi --- imagem não
+  tem fonte ---; o texto da ficha deixa de ser selecionável:
+
+\begin{verbatim}
+pdftoppm -png -r 300 -singlefile ficha.pdf ficha
+gswin64c -dNOPAUSE -dBATCH -sDEVICE=png16m -r300 -sOutputFile=ficha.png ficha.pdf
+\end{verbatim}
+
+  \noindent e inclua \verb|\catalogcard{ficha.png}|. Qualquer visualizador de
+  PDF que exporte PNG serve, sem transparência e a pelo menos 300~dpi. Nos dois
+  casos, confira o PDF final no veraPDF. No Overleaf, converta no seu computador
+  e envie o arquivo convertido.
 
 
   \section{Onde fica a folha adicional, e o aviso do Registro}
