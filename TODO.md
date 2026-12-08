@@ -62,13 +62,14 @@ um — o que cada um confere:
 - `rt74-legenda-e-fonte-a-esquerda` — legenda/fonte alinhadas à esquerda (margem da ilustração).
 - `rtu16-capa-espaco-entre-blocos` — espaçamento do bloco institucional da capa.
 
-## 0. Levar o `V05-unificada` ao `master`
+## 0. Depois da 5.0.1
 
-- **A conferência de 16/09 (#112) está junta com a 5.0 e corrigida**, no ramo
-  `V05-unificada`: o `goufrj` mais o `conformidade-manual-2026`, com as issues
-  #113 a #153 fechadas uma por commit, e as achadas no caminho (#155, #156).
-  Nenhum teste `rt` está marcado `ABERTO`. Falta publicar o ramo, abrir o PR
-  para o `master` e decidir se a 5.0 vai à CPGP (item do fim da seção 3).
+- O `V05-unificada` já está no `master` (aprovado pela CPGP), e a 5.0.1 saiu em
+  2026-12-08: folha adicional em três lugares, aviso do Registro da COPPE e o
+  arquivo `inicio`. Falta **rodar a suíte regressiva no Windows**
+  (`python tests\regressivo\run-regressivo.py`, pelo PowerShell): os testes
+  novos `rtu19`, `rtu20` e `rtu21` e os cinco que passaram a usar `semaviso`
+  (`r03`, `r17`, `r27`, `r28`, `rt76`) só rodaram no TeX Live 2023 do Linux.
 - **Testes: uma compilação para muitos testes** (#154) — o principal que
   descobre os testes, agrupa os documentos compatíveis e injeta o documento já
   compilado, para a suíte rodar inteira em uma fração do tempo.
