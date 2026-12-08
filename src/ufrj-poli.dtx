@@ -8,7 +8,7 @@
 %
 % Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
 %                         Geraldo Xexéo and Eduardo Mangeli.
-% CoppeTeX 5.0.1.
+% CoppeTeX 5.0.2.
 %
 % This program is free software; you can redistribute it and/or modify
 % it under the terms of the GNU General Public License version 3 as
@@ -58,10 +58,11 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % os guardas de modulo dizem para qual arquivo gerado cada trecho vai. O
 % ufrj-poli.ins diz o resto.
 % \fi
+% \changes{v5.0.2}{2026/12/08}{iniciottc.tex brings each chapter, the appendix and the annex with include, which opens a new sheet; the guide tells how to convert the catalogue card before including it (\#172).}
 % \changes{v5.0.1}{2026/12/08}{New iniciottc.tex: the starting point of an undergraduate project, with the chapters, appendix, annex, figure and database of the shared model in capitulos/, imagens/ and referencias.bib.}
 % \changes{v5.0}{2026/09/21}{First version of the Escola Politecnica unit style: the school, its thirteen departments with the course and the title each one confers, the name the Poli gives to the undergraduate work (Projeto de Graduacao), and an example document. It uses the grad work type of the class.}
 %
-% \ProvidesFile{ufrj-poli.dtx}[2026/12/08 v5.0.1 CoppeTeX]
+% \ProvidesFile{ufrj-poli.dtx}[2026/12/08 v5.0.2 CoppeTeX]
 % \GetFileInfo{ufrj-poli.dtx}
 %
 % \title{O estilo \texttt{ufrj-poli}\\
@@ -219,7 +220,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %    \begin{macrocode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{ufrj-poli}[2026/12/08 v5.0.1 CoppeTeX Escola Politecnica/UFRJ unit style]
+\ProvidesPackage{ufrj-poli}[2026/12/08 v5.0.2 CoppeTeX Escola Politecnica/UFRJ unit style]
 \@ifclassloaded{ufrj}{}{%
   \PackageError{ufrj-poli}{O estilo ufrj-poli precisa da classe ufrj}{%
     Escreva \string\documentclass[grad]{ufrj} antes de\MessageBreak
@@ -398,7 +399,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %    \begin{macrocode}
 %<*compat>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesClass{poli}[2026/12/08 v5.0.1 CoppeTeX compatibility class: ufrj with ufrj-poli]
+\ProvidesClass{poli}[2026/12/08 v5.0.2 CoppeTeX compatibility class: ufrj with ufrj-poli]
 \ClassWarningNoLine{poli}{A classe poli agora e a classe ufrj com o estilo\MessageBreak
   ufrj-poli. Este documento compila como esta, mas troque\MessageBreak
   \string\documentclass[grad]{poli} por\MessageBreak
@@ -589,9 +590,11 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \foreignkeyword{design science}
 
   % A ficha catalográfica oficial vem do gerador do SiBI
-  % (fichacatalografica.sibi.ufrj.br). Com o arquivo em mãos, ponha-o nesta
-  % pasta e descomente a linha abaixo:
-  % \catalogcard{ficha.pdf}
+  % (fichacatalografica.sibi.ufrj.br). ATENÇÃO: o PDF do gerador não embute as
+  % fontes, e incluído como vem faz o trabalho inteiro deixar de ser PDF/A.
+  % Converta-o antes (veja "A ficha quebra o PDF/A" nas perguntas frequentes
+  % do site), ponha a cópia convertida nesta pasta e descomente a linha abaixo:
+  % \catalogcard{ficha-pdfa.pdf}
 
   \maketitle
   \frontmatter
@@ -625,20 +628,20 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \tableofcontents
 
   \mainmatter
-  \input{capitulos/introducao}
-  \input{capitulos/fundamentacao}
-  \input{capitulos/proposta}
-  \input{capitulos/avaliacao}
-  \input{capitulos/conclusao}
+  \include{capitulos/introducao}
+  \include{capitulos/fundamentacao}
+  \include{capitulos/proposta}
+  \include{capitulos/avaliacao}
+  \include{capitulos/conclusao}
 
   \backmatter
   \printbibliography
 
   \appendix
-  \input{capitulos/apendice}
+  \include{capitulos/apendice}
 
   \annex
-  \input{capitulos/anexo}
+  \include{capitulos/anexo}
 \end{document}
 %</iniciottc>
 %    \end{macrocode}
@@ -987,7 +990,7 @@ meu-projeto/
 
   Os nomes são seus; o que importa é a ideia: o principal monta, e cada parte
   mora no seu arquivo. Um capítulo novo é um arquivo novo em
-  \texttt{capitulos/} e um \verb|\input| no principal; uma figura nova vai para
+  \texttt{capitulos/} e um \verb|\include| no principal; uma figura nova vai para
   \texttt{imagens/} e entra com \verb|\includegraphics[width=...]{imagens/nome}|.
 
   \chapter{O arquivo principal, parte por parte}
@@ -1023,27 +1026,28 @@ meu-projeto/
   \tableofcontents
 
   \mainmatter      % o texto
-  \input{capitulos/introducao}
-  \input{capitulos/fundamentacao}
-  \input{capitulos/proposta}
-  \input{capitulos/avaliacao}
-  \input{capitulos/conclusao}
+  \include{capitulos/introducao}
+  \include{capitulos/fundamentacao}
+  \include{capitulos/proposta}
+  \include{capitulos/avaliacao}
+  \include{capitulos/conclusao}
 
   \backmatter      % referencias e, depois, apendices e anexos
   \printbibliography
   \appendix
-  \input{capitulos/apendice}
+  \include{capitulos/apendice}
   \annex
-  \input{capitulos/anexo}
+  \include{capitulos/anexo}
 \end{document}
 \end{verbatim}
 
-  Cada \verb|\input{capitulos/introducao}| traz o conteúdo de
+  Cada \verb|\include{capitulos/introducao}| traz o conteúdo de
   \texttt{capitulos/introducao.tex} (sem a extensão, e com barra para frente
-  mesmo no Windows). Dentro de cada arquivo vai só o conteúdo ---
-  \verb|\chapter{...}| e o texto ---, sem preâmbulo. Num trabalho longo, troque
-  \verb|\input| por \verb|\include| e compile só o capítulo em que está com
-  \verb|\includeonly{capitulos/proposta}| no preâmbulo.
+  mesmo no Windows) e começa sempre numa folha nova, como a norma pede para
+  cada capítulo, apêndice e anexo. Dentro de cada arquivo vai só o conteúdo ---
+  \verb|\chapter{...}| e o texto ---, sem preâmbulo. Enquanto escreve, compile
+  só o capítulo em que está com \verb|\includeonly{capitulos/proposta}| no
+  preâmbulo.
 
   \chapter{O que preencher no \texttt{.tex}}
 
@@ -1075,7 +1079,17 @@ meu-projeto/
   No Projeto de Graduação, a folha adicional traz \textbf{só a ficha
   catalográfica} --- os campos da Coleta CAPES são das teses e dissertações. A
   ficha vem de \texttt{fichacatalografica.sibi.ufrj.br} e entra com
-  \verb|\catalogcard{ficha.pdf}|.
+  \verb|\catalogcard{ficha-pdfa.pdf}| --- \textbf{depois de convertida}: o
+  PDF do gerador não embute as fontes, e incluído como vem faz o trabalho deixar
+  de ser PDF/A. Converta-o com o Ghostscript (no Windows, \texttt{gswin64c}; no
+  Linux e no macOS, \texttt{gs}):
+
+\begin{verbatim}
+gswin64c -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress
+  -dEmbedAllFonts=true -sOutputFile=ficha-pdfa.pdf ficha.pdf
+\end{verbatim}
+
+  \noindent ou salve-o como PDF/A no Acrobat, e confira o PDF final no veraPDF.
 
   A folha adicional sai, por padrão, logo depois da folha de rosto. A opção
   \texttt{folhaadicionalnofim} a leva para o fim do documento, e
@@ -1101,8 +1115,8 @@ meu-projeto/
   \verb|\tableofcontents| fecham a parte, nessa ordem.
 
   \textbf{Textual} --- a introdução, o desenvolvimento e a conclusão, cada
-  capítulo no seu arquivo, trazidos por \verb|\input| (ou \verb|\include|)
-  depois do \verb|\mainmatter|.
+  capítulo no seu arquivo, trazidos por \verb|\include| depois do
+  \verb|\mainmatter|.
 
   \textbf{Pós-textual} --- depois do \verb|\backmatter|: as referências
   (\verb|\printbibliography|) e, então, os apêndices (depois de \verb|\appendix|)
@@ -1154,7 +1168,7 @@ latexmk -pdf projeto
 \usepackage{xcolor}
 \usepackage[colorlinks=true,allbordercolors=white]{hyperref}
 
-\newcommand\ufrjversion{v5.0.1}
+\newcommand\ufrjversion{v5.0.2}
 
 \newcolumntype{C}{>{\ttfamily\raggedright\arraybackslash}p{0.17\textwidth}}
 \newcolumntype{D}{>{\raggedright\arraybackslash}p{0.44\textwidth}}
