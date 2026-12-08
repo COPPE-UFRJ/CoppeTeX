@@ -122,7 +122,9 @@ como vem, faz o trabalho deixar de ser PDF/A (#172). Com o Ghostscript:
 gswin64c -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -sOutputFile=ficha-pdfa.pdf ficha.pdf
 ```
 
-(`gs` no Linux e no macOS), ou salvando como PDF/A no Acrobat. Veja as
+(`gs` no Linux e no macOS), ou salvando como PDF/A no Acrobat. Ou, mais
+simples, transforme a ficha numa imagem PNG a 300 dpi
+(`pdftoppm -png -r 300 -singlefile ficha.pdf ficha`) e inclua `\catalogcard{ficha.png}`. Veja as
 [perguntas frequentes](https://coppe-ufrj.github.io/CoppeTeX/faq.html#ficha-pdfa).
 
 **A folha adicional e o aviso do Registro.** A folha adicional (ficha
