@@ -1322,7 +1322,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %   \item[\texttt{folhaadicional}, \texttt{folhaadicionalnofim},
 %     \texttt{semfolhaadicional}] \textbf{Onde fica a folha adicional} --- a
 %     da ficha catalográfica e, com |dadoscoleta|, dos campos da Coleta CAPES.
-%     Vale a última das três que for escrita.
+%     Escreva só uma; se duas vierem juntas, a classe avisa e vale a mais
+%     restritiva (sem folha, depois no fim, depois no início).
 %     \begin{itemize}
 %       \item |folhaadicional| (\textbf{o padrão}): logo depois da folha de
 %         rosto, na segunda folha, como manda a 3.1.2.1.2.
@@ -5285,19 +5286,27 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % A 3.1.2.1.2 a poe logo depois da folha de rosto, e e o padrao; mas a folha e
 % preenchida pelo Programa, e ha unidade que a quer no fim do documento, para o
 % Programa trocar sem mexer na paginacao, e ha quem a junte por fora, no
-% deposito. Tres opcoes, das quais vale a ultima escrita (ordem do autor
-% 2026-12-08): folhaadicional (no inicio, o padrao), folhaadicionalnofim e
-% semfolhaadicional, com os nomes em ingles capesform, endcapesform e
-% nocapesform. Os dois exames e o seminario continuam sem folha adicional, em
-% qualquer caso.
+% deposito (ordem do autor 2026-12-08): folhaadicional (no inicio, o padrao),
+% folhaadicionalnofim e semfolhaadicional, com os nomes em ingles capesform,
+% endcapesform e nocapesform. Os dois exames e o seminario continuam sem folha
+% adicional, em qualquer caso.
+%
+% O \ProcessOptions da classe roda as opcoes na ordem em que foram DECLARADAS,
+% e nao na em que o autor as escreveu: "vale a ultima" nao e possivel aqui sem
+% trocar a ordem de todas as outras. Cada opcao so marca o pedido, e a decisao,
+% depois do \ProcessOptions, e pela mais restritiva -- sem folha, depois no
+% fim, depois no inicio --, com um aviso quando o autor pediu duas.
 \newif\if@ufrjfolhainicio \@ufrjfolhainiciotrue
 \newif\if@ufrjfolhafim \@ufrjfolhafimfalse
-\DeclareOption{folhaadicional}{\@ufrjfolhainiciotrue\@ufrjfolhafimfalse}
-\DeclareOption{folhaadicionalnofim}{\@ufrjfolhainiciofalse\@ufrjfolhafimtrue}
-\DeclareOption{semfolhaadicional}{\@ufrjfolhainiciofalse\@ufrjfolhafimfalse}
-\DeclareOption{capesform}{\@ufrjfolhainiciotrue\@ufrjfolhafimfalse}
-\DeclareOption{endcapesform}{\@ufrjfolhainiciofalse\@ufrjfolhafimtrue}
-\DeclareOption{nocapesform}{\@ufrjfolhainiciofalse\@ufrjfolhafimfalse}
+\newif\if@ufrjfolhapedinicio \@ufrjfolhapediniciofalse
+\newif\if@ufrjfolhapedfim \@ufrjfolhapedfimfalse
+\newif\if@ufrjfolhapedsem \@ufrjfolhapedsemfalse
+\DeclareOption{folhaadicional}{\@ufrjfolhapediniciotrue}
+\DeclareOption{folhaadicionalnofim}{\@ufrjfolhapedfimtrue}
+\DeclareOption{semfolhaadicional}{\@ufrjfolhapedsemtrue}
+\DeclareOption{capesform}{\@ufrjfolhapediniciotrue}
+\DeclareOption{endcapesform}{\@ufrjfolhapedfimtrue}
+\DeclareOption{nocapesform}{\@ufrjfolhapedsemtrue}
 % Ilustracoes e tabelas: "numero de ordem de ocorrencia no texto" (2.10, 2.11;
 % NBR 14724 5.8), e os exemplos sao Figura 1, Quadro 1, Tabela 1. A numeracao
 % corre no trabalho todo; numeracaoporcapitulo devolve a do capitulo (4.1).
@@ -5379,6 +5388,23 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %
 %    \begin{macrocode}
 \ProcessOptions\relax
+% O lugar da folha adicional: a opcao mais restritiva decide, e duas opcoes que
+% se contradizem merecem um aviso, porque a que o autor escreveu por ultimo
+% pode nao ser a que vale.
+\@tempcnta\z@
+\if@ufrjfolhapedinicio\advance\@tempcnta\@ne\fi
+\if@ufrjfolhapedfim\advance\@tempcnta\@ne\fi
+\if@ufrjfolhapedsem\advance\@tempcnta\@ne\fi
+\ifnum\@tempcnta>\@ne
+  \ClassWarningNoLine{ufrj}{Mais de um lugar pedido para a folha adicional
+    (folhaadicional, folhaadicionalnofim, semfolhaadicional).\MessageBreak
+    Vale a mais restritiva: sem folha, depois no fim, depois no inicio}%
+\fi
+\if@ufrjfolhapedsem
+  \@ufrjfolhainiciofalse\@ufrjfolhafimfalse
+\else\if@ufrjfolhapedfim
+  \@ufrjfolhainiciofalse\@ufrjfolhafimtrue
+\fi\fi
 % A numeracao das ilustracoes e das equacoes: o book numera figure, table e
 % equation dentro do capitulo, e o quadro nasceu com [chapter]. Na numeracao
 % continua (o padrao) os quatro saem do capitulo; programas e algoritmos sao
