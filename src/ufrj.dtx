@@ -7,7 +7,7 @@
 %
 % Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
 %                         Geraldo Xexéo and Eduardo Mangeli.
-% CoppeTeX 5.0.1.
+% CoppeTeX 5.0.2.
 %
 % This program is free software; you can redistribute it and/or modify
 % it under the terms of the GNU General Public License version 3 as
@@ -237,6 +237,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.0}{2026/10/29}{Equations follow the same option as the floats: numbered through the whole work by default, (1), (2), as in the only example, that of 5.7 of NBR 14724; within the chapter, (4.1), under numeracaoporcapitulo. The Manual (2.9) and the NBR ask only for the number in parentheses, on the right.}
 % \changes{v5.0}{2026/10/29}{Floats are numbered continuously through the whole work (Figura 1, 2, 3...), as 2.10 and 2.11 of the Manual and 5.8 of NBR 14724 ask: the number of order of occurrence in the text, and every example there is Figura 1, Quadro 1, Tabela 1. The new option numeracaoporcapitulo brings back the numbering within the chapter (Figura 4.1); numeracaocontinua names the default. It covers figure, table, quadro, the programs of listings, the algorithms of algorithm2e and the floats of newufrjfloat. Equations keep the chapter.}
 % \changes{v5.0}{2026/10/29}{The linha de pesquisa leaves the folha de rosto by default, and the new option linhanafolhaderosto brings it back. The body of the Manual does not list it among the elements of the folha de rosto; only the SiBI model carries it. researchline still records the value, and titlepageconcentrationarea and titlepagefield still fill the place without the option.}
+% \changes{v5.0.2}{2026/12/08}{The manual tells how to convert the SiBI catalogue card, which does not embed its fonts, before including it: included as it comes, it breaks PDF/A-2b (ISO 19005-2, 6.2.11.4.1; \#172).}
 % \changes{v5.0.1}{2026/12/08}{The shared model of a work: ufrj.ins generates the five chapters (introducao, fundamentacao, proposta, avaliacao, conclusao), the appendix, the annex and referencias.bib that the units' starting documents (iniciomsc.tex, iniciodsc.tex, iniciottc.tex) include from capitulos/.}
 % \changes{v5.0.1}{2026/12/08}{The folha adicional gains a place: the new options folhaadicionalnofim (endcapesform) and semfolhaadicional (nocapesform) put it after the last page of the work or leave it out; folhaadicional (capesform), right after the folha de rosto, stays the default. A unit style can declare a closing sheet with the new ufrjdeclareendpage, typeset at end document after the folha adicional, without folio, in the last volume only and never in an exam.}
 % \changes{v5.0}{2026/11/05}{The Informacoes Coleta CAPES block of the folha adicional leaves the document by default, and the new option dadoscoleta brings it back. The sheet is filled by the Programa, so the student's document no longer carries the fields: without the option the folha adicional shows only the ficha catalografica, which is always present. The data commands (concentrationarea, productiontype, linkedproject, projectname, fundingagency) still record their values; the option is what makes the table appear.}
@@ -304,7 +305,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % lido pelo driver -- ele e uma classe, e o driver usa ltxdoc. O proprio .dtx,
 % que esta sendo lido agora, serve de fonte.
 % \fi
-% \ProvidesFile{ufrj.dtx}[2026/12/08 v5.0.1 CoppeTeX]
+% \ProvidesFile{ufrj.dtx}[2026/12/08 v5.0.2 CoppeTeX]
 % \GetFileInfo{ufrj.dtx}
 %
 % \title{A classe \texttt{ufrj}, do projeto \CoppeTeX\ \\
@@ -1924,6 +1925,19 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % Sem esse comando, a folha reserva um espaço emoldurado com a instrução
 % de como obter a ficha.
 %
+% \textbf{Converta a ficha antes de incluí-la} (\#172). O PDF do gerador do
+% SiBI não embute as fontes --- usa a Helvetica do leitor de PDF ---, e o
+% \hologo{pdfTeX} copia a página como ela é: o trabalho inteiro deixa de ser
+% PDF/A-2b, e o veraPDF o reprova pela 6.2.11.4.1 da ISO 19005-2. Nenhuma
+% primitiva do \hologo{pdfTeX} embute a fonte de um PDF incluído. Passe a ficha
+% pelo Ghostscript (|gswin64c| no Windows, |gs| no Linux e no macOS):
+% \begin{verbatim}
+% gswin64c -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress
+%   -dEmbedAllFonts=true -sOutputFile=ficha-pdfa.pdf ficha.pdf
+% \end{verbatim}
+% ou salve-a como PDF/A no Acrobat, e inclua a cópia:
+% |\catalogcard{ficha-pdfa.pdf}|.
+%
 % \subsection{As folhas, uma a uma}\label{sec:resumos}
 %
 % \DescribeMacro{\maketitle}
@@ -3169,34 +3183,34 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % Projeto vinculado            & |\linkedproject|     & 193 \\
 % Nome do projeto              & |\projectname|          & 194 \\
 % Agência de fomento         & |\fundingagency|       & 195 \\
-% Ficha catalográfica        & |\catalogcard|   & 198 \\
-% Capa e folha de rosto        & |\maketitle|            & 203 \\
-% Parte pré-textual          & |\frontmatter|          & 205 \\
-% Dedicatória                & |\dedication|           & 206 \\
+% Ficha catalográfica        & |\catalogcard|   & 200 \\
+% Capa e folha de rosto        & |\maketitle|            & 205 \\
+% Parte pré-textual          & |\frontmatter|          & 207 \\
+% Dedicatória                & |\dedication|           & 208 \\
 % Resumo                       & |abstract|              & 226 \\
 % Abstract                     & |foreignabstract|       & 242 \\
 % Listas pré-textuais        & |\listoffigures| \dots  & 282 \\
-% Sumário                    & |\tableofcontents|      & 213 \\
-% Parte textual                & |\mainmatter|           & 296 \\
-% Símbolo                    & |\symbl|                & 364 \\
+% Sumário                    & |\tableofcontents|      & 215 \\
+% Parte textual                & |\mainmatter|           & 298 \\
+% Símbolo                    & |\symbl|                & 366 \\
 % Citação longa           & |longquote|             & 390 \\
-% Fonte da ilustração     & |\source|               & 455 \\
+% Fonte da ilustração     & |\source|               & 457 \\
 % Quadro                       & |quadro|                & 492 \\
-% Bibliografia                 & |\printbibliography|    & 945 \\
-% Código no texto            & |\pythoninline|         & 1093 \\
-% Código Java no texto       & |\javainline|           & 1130 \\
-% Sigla declarada              & |\defineacronym|             & 1466 \\
-% Sigla usada                  & |\useacronym|                & 1469 \\
-% Abreviatura                  & |\abbrev|               & 1463 \\
-% Parte pós-textual          & |\backmatter|           & 1475 \\
-% Apêndices                  & |\appendix|             & 1491 \\
-% Anexos                       & |\annex|                & 1503 \\
+% Bibliografia                 & |\printbibliography|    & 947 \\
+% Código no texto            & |\pythoninline|         & 1095 \\
+% Código Java no texto       & |\javainline|           & 1132 \\
+% Sigla declarada              & |\defineacronym|             & 1468 \\
+% Sigla usada                  & |\useacronym|                & 1471 \\
+% Abreviatura                  & |\abbrev|               & 1465 \\
+% Parte pós-textual          & |\backmatter|           & 1477 \\
+% Apêndices                  & |\appendix|             & 1493 \\
+% Anexos                       & |\annex|                & 1505 \\
 % Glossário automático        & |\makeglossarylist|     & 71 \\
 % Termo do glossário          & |\glossaryterm|         & 67 \\
 % Glossário                    & |\printglossarylist|    & 68 \\
-% Entrada do índice            & |\index|                & 407 \\
-% Índice                       & |\printindex|           & 1369 \\
-% Colófon                    & |\ufrjfinalpage|    & 1522 \\
+% Entrada do índice            & |\index|                & 409 \\
+% Índice                       & |\printindex|           & 1371 \\
+% Colófon                    & |\ufrjfinalpage|    & 1524 \\
 % \end{tabular}
 % \end{center}
 %
@@ -3684,7 +3698,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,allbordercolors=white]{hyperref}
 
-\newcommand\ufrjversion{v5.0.1}
+\newcommand\ufrjversion{v5.0.2}
 
 % Colunas: comando, exemplo, onde, o que faz.
 \newcolumntype{C}{>{\ttfamily\raggedright\arraybackslash}p{0.20\textwidth}}
@@ -3961,7 +3975,7 @@ Problems: \url{https://github.com/COPPE-UFRJ/CoppeTeX/issues}
 %    \begin{macrocode}
 %<*class>
 \def\filename{ufrj.dtx}
-\def\fileversion{v5.0.1}
+\def\fileversion{v5.0.2}
 \def\filedate{2026/12/08}
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
 \ProvidesClass{ufrj}[\filedate\ \fileversion\ UFRJ Dissertations and Theses]
@@ -9219,7 +9233,7 @@ postamble
 %
 %    \begin{macrocode}
 %<*dbx>
-\ProvidesFile{ufrj.dbx}[2026/12/08 v5.0.1 CoppeTeX ABNT datamodel]
+\ProvidesFile{ufrj.dbx}[2026/12/08 v5.0.2 CoppeTeX ABNT datamodel]
 % Custom entry types beyond biblatex's standard datamodel (games, TV, maps).
 % map = cartographic document (NBR 6023 4.2.12); biblatex has no native @map.
 % The remaining ABNT "exotic" types (legislation, jurisdiction, legal, patent,
@@ -9261,7 +9275,7 @@ postamble
 \DeclareDatamodelEntryfields[patent]{filingdate,grantdate,attorney}
 %</dbx>
 %<*bbx>
-\ProvidesFile{ufrj.bbx}[2026/12/08 v5.0.1 CoppeTeX ABNT bibliography style]
+\ProvidesFile{ufrj.bbx}[2026/12/08 v5.0.2 CoppeTeX ABNT bibliography style]
 % The reference list is single-spaced (ABNT 2.4) via \singlespacing in
 % \AtBeginBibliography. ufrj.cls already loads setspace, but the style must work
 % standalone too (e.g. \usepackage[bibstyle=ufrj]{biblatex} in a plain article),
@@ -10450,7 +10464,7 @@ postamble
 
 %</bbx>
 %<*cbx>
-\ProvidesFile{ufrj.cbx}[2026/12/08 v5.0.1 CoppeTeX ABNT author-date citations]
+\ProvidesFile{ufrj.cbx}[2026/12/08 v5.0.2 CoppeTeX ABNT author-date citations]
 % Author-date is the CoppeTeX 4.1 default. authoryear-comp gives compressed
 % author-year cites with normal-caps names (post-2020 rule) out of the box.
 \RequireCitationStyle{authoryear-comp}
@@ -10619,7 +10633,7 @@ postamble
     \ifblank{#1}{}{\addcomma\space\mkpageprefix[pagination]{#1}}}}
 %</cbx>
 %<*lbxbr>
-\ProvidesFile{brazilian-ufrj.lbx}[2026/12/08 v5.0.1 CoppeTeX brazilian strings]
+\ProvidesFile{brazilian-ufrj.lbx}[2026/12/08 v5.0.2 CoppeTeX brazilian strings]
 \InheritBibliographyExtras{brazilian}
 \NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
   ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
@@ -10661,7 +10675,7 @@ postamble
 }
 %</lbxbr>
 %<*lbxen>
-\ProvidesFile{english-ufrj.lbx}[2026/12/08 v5.0.1 CoppeTeX english strings]
+\ProvidesFile{english-ufrj.lbx}[2026/12/08 v5.0.2 CoppeTeX english strings]
 \InheritBibliographyExtras{english}
 \NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
   ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
@@ -10695,7 +10709,7 @@ postamble
 }
 %</lbxen>
 %<*lbxes>
-\ProvidesFile{spanish-ufrj.lbx}[2026/12/08 v5.0.1 CoppeTeX spanish strings]
+\ProvidesFile{spanish-ufrj.lbx}[2026/12/08 v5.0.2 CoppeTeX spanish strings]
 \InheritBibliographyExtras{spanish}
 \NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
   ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
@@ -10729,7 +10743,7 @@ postamble
 }
 %</lbxes>
 %<*lbxfr>
-\ProvidesFile{french-ufrj.lbx}[2026/12/08 v5.0.1 CoppeTeX french strings]
+\ProvidesFile{french-ufrj.lbx}[2026/12/08 v5.0.2 CoppeTeX french strings]
 \InheritBibliographyExtras{french}
 \NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
   ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
@@ -10763,7 +10777,7 @@ postamble
 }
 %</lbxfr>
 %<*lbxit>
-\ProvidesFile{italian-ufrj.lbx}[2026/12/08 v5.0.1 CoppeTeX italian strings]
+\ProvidesFile{italian-ufrj.lbx}[2026/12/08 v5.0.2 CoppeTeX italian strings]
 \InheritBibliographyExtras{italian}
 \NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
   ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
@@ -10798,7 +10812,7 @@ postamble
 %% Nothing institutional lives here: the names of the university, the unit and
 %% the Programa do not translate, and a unit style declares its own texts with
 %% \ufrjdefunitstring, which takes precedence over this table.
-\ProvidesFile{ufrj-lang-spanish.def}[2026/12/08 v5.0.1 CoppeTeX spanish class strings]
+\ProvidesFile{ufrj-lang-spanish.def}[2026/12/08 v5.0.2 CoppeTeX spanish class strings]
 %% --- A folha de resumo ------------------------------------------------------
 %% Tudo o que a classe escreve numa folha de resumo sai no idioma daquela folha.
 %% A frase de abertura e montada de pedacos porque a concordancia muda de idioma
@@ -10879,7 +10893,7 @@ postamble
 %% ufrj-lang-french.def -- CoppeTeX 4.x French class-string pack.
 %% See ufrj-lang-spanish.def for the structure. Nothing institutional lives
 %% here; only document-content strings translate.
-\ProvidesFile{ufrj-lang-french.def}[2026/12/08 v5.0.1 CoppeTeX french class strings]
+\ProvidesFile{ufrj-lang-french.def}[2026/12/08 v5.0.2 CoppeTeX french class strings]
 %% --- A folha de resumo ------------------------------------------------------
 %% Tudo o que a classe escreve numa folha de resumo sai no idioma daquela folha.
 %% A frase de abertura e montada de pedacos porque a concordancia muda de idioma
@@ -10959,7 +10973,7 @@ postamble
 %% language option for Italian is spelled "italiano" -- that's the
 %% spelling algorithm2e ships, even though babel calls the language
 %% "italian".
-\ProvidesFile{ufrj-lang-italian.def}[2026/12/08 v5.0.1 CoppeTeX italian class strings]
+\ProvidesFile{ufrj-lang-italian.def}[2026/12/08 v5.0.2 CoppeTeX italian class strings]
 %% --- A folha de resumo ------------------------------------------------------
 %% Tudo o que a classe escreve numa folha de resumo sai no idioma daquela folha.
 %% A frase de abertura e montada de pedacos porque a concordancia muda de idioma
@@ -11034,7 +11048,7 @@ postamble
 \AtBeginDocument{\DeclareLanguageMapping{italian}{italian-ufrj}}
 %</langit>
 %<*numbbx>
-\ProvidesFile{ufrj-numeric.bbx}[2026/12/08 v5.0.1 CoppeTeX ABNT numeric bibliography]
+\ProvidesFile{ufrj-numeric.bbx}[2026/12/08 v5.0.2 CoppeTeX ABNT numeric bibliography]
 % Numeric reference list for the ABNT numeric system (NBR 10520). It reuses the
 % full ufrj ABNT style (drivers, CAPS surnames, bold titles, "In:", p./f.,
 % the PT->EN source map and the language mappings) and only adds the [n] list
@@ -11071,7 +11085,7 @@ postamble
 
 %</numbbx>
 %<*numcbx>
-\ProvidesFile{ufrj-numeric.cbx}[2026/12/08 v5.0.1 CoppeTeX ABNT numeric citations]
+\ProvidesFile{ufrj-numeric.cbx}[2026/12/08 v5.0.2 CoppeTeX ABNT numeric citations]
 % Numeric citation system (ABNT NBR 10520): in-text references are numbers in
 % PARENTHESES (1), compressed and sorted within a single cite group -- see the
 % definitions below, which replace numeric-comp's brackets (#140). This is the
