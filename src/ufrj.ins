@@ -100,9 +100,19 @@ Author(s): Vicente Helano F. Batista
 % end of `ufrj' customized files
 \endpostamble
 
+\declarepreamble\modelopreamble
+
+Parte do modelo de trabalho do CoppeTeX (o projeto da classe `ufrj'):
+um capitulo de exemplo, para trocar pelo seu. Pode editar a vontade:
+este arquivo e seu. A copia original sai de ufrj.dtx pelo docstrip.
+GNU General Public License versao 3 (veja o COPYING.txt).
+
+\endpreamble
+
 \usedir{tex/latex/ufrj}
 \generate{%
-% A classe nao gera documento nenhum e nao conhece unidade nenhuma. O estilo da
+% A classe nao gera documento completo nenhum e nao conhece unidade nenhuma --
+% os capitulos do modelo, no fim, sao pedacos que toda unidade inclui. O estilo da
 % COPPE, a classe coppe de compatibilidade e os exemplos saem do ufrj-coppe.dtx,
 % pelo ufrj-coppe.ins.
   \usepreamble\glossarypreamble
@@ -148,5 +158,20 @@ Author(s): Vicente Helano F. Batista
   \file{exemplo.bib}{\from{ufrj.dtx}{examplebib,tiposbib}}%
   \file{manual.bib}{\from{ufrj.dtx}{examplebib}}%
   \file{ufrj.bib}{\from{ufrj.dtx}{ufrjbib}}%
+  \file{referencias.bib}{\from{ufrj.dtx}{modelobib}}%
+% O modelo de trabalho (2026-12-08): os capitulos, o apendice e o anexo que o
+% iniciomsc.tex, o iniciodsc.tex e o iniciottc.tex incluem. Saem soltos, ao lado
+% do resto, porque o TeX nao cria pasta; o tools/distribuicoes.py os poe em
+% capitulos/ em cada distribuicao. O documento principal e da unidade, e sai do
+% .dtx dela.
+  \usepreamble\modelopreamble
+  \usepostamble\defaultpostamble
+  \file{introducao.tex}{\from{ufrj.dtx}{modelocap1}}%
+  \file{fundamentacao.tex}{\from{ufrj.dtx}{modelocap2}}%
+  \file{proposta.tex}{\from{ufrj.dtx}{modelocap3}}%
+  \file{avaliacao.tex}{\from{ufrj.dtx}{modelocap4}}%
+  \file{conclusao.tex}{\from{ufrj.dtx}{modelocap5}}%
+  \file{apendice.tex}{\from{ufrj.dtx}{modeloapendice}}%
+  \file{anexo.tex}{\from{ufrj.dtx}{modeloanexo}}%
 }
 \endbatchfile
