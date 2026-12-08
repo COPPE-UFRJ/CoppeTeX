@@ -17,11 +17,17 @@ ignore o resto do repositório.
 
 ## Em 30 segundos
 
-1. Copie **os arquivos da raiz desta pasta e a pasta `coppetex/`** para a
-   pasta do seu trabalho.
-2. Abra o `poli-min-exemplo.tex` e troque o conteúdo pelo seu.
-3. Compile com `latexmk -pdf poli-min-exemplo` (ou pdflatex → biber → pdflatex
-   → pdflatex).
+1. Copie **os arquivos da raiz desta pasta e as pastas `coppetex/`,
+   `capitulos/` e `imagens/`** para a pasta do seu trabalho.
+2. **Comece pelo arquivo `inicio`**: o `iniciottc.tex`. É um Projeto de
+   Graduação completo — os capítulos estão em `capitulos/`, a figura em
+   `imagens/` e as referências em `referencias.bib`. Compile-o como está,
+   troque os dados pelos seus e escreva por cima dos capítulos.
+3. Compile com `latexmk -pdf iniciottc` (ou pdflatex → biber → pdflatex →
+   pdflatex).
+
+Dúvidas comuns — como mudar o que parece fixo no documento — estão nas
+**[perguntas frequentes](https://coppe-ufrj.github.io/CoppeTeX/faq.html)** do site.
 
 As primeiras linhas de todo Projeto de Graduação da Escola são:
 
@@ -50,7 +56,9 @@ jeito: `pdflatex` à mão, o botão do seu editor, `latexmk` ou Overleaf.
 
 | Pasta | O que é | O que fazer |
 |---|---|---|
-| **raiz** | Classe, estilo da Escola, exemplos, base de referências | Copie para a pasta do trabalho. |
+| **raiz** | Classe, estilo da Escola, o seu `iniciottc.tex`, exemplos, bases de referências | Copie para a pasta do trabalho. |
+| `capitulos/` | Os capítulos, o apêndice e o anexo que o `iniciottc.tex` inclui | Escreva o seu trabalho aqui. |
+| `imagens/` | As figuras do trabalho | Ponha as suas aqui. |
 | `coppetex/` | Estilos de bibliografia, os arquivos de **todo** idioma e os logotipos | Copie junto, sem abrir. |
 | `manuais/` | Os PDFs para ler | Nada. |
 
@@ -62,7 +70,9 @@ jeito: `pdflatex` à mão, o botão do seu editor, `latexmk` ou Overleaf.
 | `ufrj-poli.sty` | O estilo da Escola Politécnica. |
 | `ufrj.ist` | Ordenação das listas de siglas, abreviaturas e símbolos. Fica na raiz porque quem o lê é o `makeindex`, e não o LaTeX. |
 | `latexmkrc` | Receita de compilação para `latexmk` e Overleaf: monta as listas sozinho. |
-| `poli-min-exemplo.tex` | **Ponto de partida**: só o que a norma exige. |
+| `iniciottc.tex` | **Comece por aqui**: o documento principal do Projeto de Graduação, já arrumado em `capitulos/` e `imagens/`. |
+| `referencias.bib` | A base de referências do `iniciottc.tex`: troque pelas suas. |
+| `poli-min-exemplo.tex` | Só o que a norma exige, num arquivo só. |
 | `poli-max-exemplo.tex` | Tudo o que a classe oferece, comentado. |
 | `exemplo.bib` | Base de referências dos exemplos, com uma entrada de cada tipo do Manual. |
 | `COPYING.txt` | Licença GNU GPL v3. |
