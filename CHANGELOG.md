@@ -20,6 +20,10 @@ palavras, posições e fontes idênticas.
   (10 ou 11 pt, uniforme em notas, legendas, citação longa e fólio), recuo da
   citação longa, limite do *et al.*, alinhamento das ilustrações e referências
   por apêndice. `\estilodocapitulo` é o atalho da forma do capítulo.
+- **Sumário**: por padrão cada linha segue a grafia do título no corpo (2.6
+  do Manual); `sumario/negrito`, `sumario/italico`, `sumario/caixa` e
+  `sumario/familia` = `nao` desligam cada aspecto só no sumário, com aviso,
+  porque a NBR 6027:2012 (6.2) apenas recomenda.
 - **Citações (NBR 10520:2023)**: ambiente `citacaolonga`; `\grifonosso`,
   `\grifodoautor`, `\traducaonossa`, `\supressao`, `\interpolacao`, `\sic` e
   `\passim`, no idioma do trabalho; **notas de referência** com `\citenota`
