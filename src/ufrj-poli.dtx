@@ -468,6 +468,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % sem ela, dao o curso, Engenharia Civil. O titulo conferido e o mesmo.
 \usepackage{ufrj-poli}
 \addbibresource{exemplo.bib}
+% A aparencia que o Manual deixa livre (forma do titulo do capitulo, familia
+% de letra...) muda com \ufrjsetup; veja o poli-max-exemplo.tex.
 
 \begin{document}
   \title{Título do Projeto de Graduação}
@@ -559,6 +561,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %%   numbers ............. citações numéricas em vez de autor-data
 %%   folhaadicionalnofim . a folha adicional (ficha catalográfica) no fim
 %%   semfolhaadicional ... sem a folha adicional
+%% A aparência que o Manual deixa livre muda com \ufrjsetup, no preâmbulo:
+%%   \ufrjsetup{capitulo/forma=filete}  % numeroacima, numerofilete
 %% A lista completa está no manual da classe (manuais/ufrj.pdf).
 \documentclass[grad]{ufrj}
 \usepackage{ufrj-poli}
@@ -659,6 +663,16 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % CORPO e 12 nos tres casos, que e o que o Manual fixa (2.2b).
 \documentclass[grad]{ufrj}
 \usepackage[times]{ufrj-poli}
+
+% O que o Manual deixa livre muda com \ufrjsetup (5.1). Os valores abaixo sao
+% os padroes; a lista completa esta no coppe-max-exemplo.tex e no manual.
+%\ufrjsetup{
+%  capitulo/forma    = linha,     % numeroacima, filete, numerofilete
+%  secao/destaque    = normal,    % negrito, italico, negritoitalico, versalete
+%  remissao          = capitulo,  % secao: "Secao 3" no \autoref
+%  fonte/menor       = 10pt,      % 11pt
+%  ilustracoes/alinhamento = livre, % centro, esquerda
+%}
 
 \usepackage{graphicx}
 % O indice remissivo (3.1.4.5) e do makeidx, e nao da classe.
@@ -804,6 +818,22 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
       \hline
     \end{tabular}
     \source{IBGE (2026).}
+  \end{table}
+
+  A mesma tabela no padrao do IBGE, com o ambiente tabelaibge (5.1): filete
+  no alto, depois do cabecalho e no fim. A fonte \verb|\fonteautor| e a nota
+  \verb|\nota| saem no mesmo corpo da legenda.
+
+  \begin{table}[htbp]
+    \caption{Tabela no padrao do IBGE}
+    \centering
+    \begin{tabelaibge}{lr}
+      Curso & Alunos \\ \ibgemeio
+      Engenharia de Computacao e Informacao & 100 \\
+      Engenharia Civil & 200 \\
+    \end{tabelaibge}
+    \fonteautor
+    \nota{Numeros ficticios.}
   \end{table}
 
   \chapter{Listagem de programa}
@@ -1109,6 +1139,44 @@ pdftoppm -png -r 300 -singlefile ficha.pdf ficha
 \documentclass[grad,folhaadicionalnofim]{ufrj}
 \end{verbatim}
 
+  \chapter{Mudar a aparência sem mudar as regras}
+
+  O Manual fixa as margens, o espaçamento, a ordem das folhas e a numeração,
+  mas deixa outras coisas livres: a forma do título do capítulo, o destaque de
+  cada nível de seção, a família de letra, o recuo da citação longa. Elas
+  mudam com \verb|\ufrjsetup|, no preâmbulo, logo depois do
+  \verb|\usepackage{ufrj-poli}|:
+
+\begin{verbatim}
+\ufrjsetup{
+  capitulo/forma = filete,   % linha, numeroacima, numerofilete
+  fonte/texto    = lmodern,  % com serifa
+}
+\end{verbatim}
+
+  Cada chave tem um padrão, e o padrão é a aparência de sempre: sem o
+  \verb|\ufrjsetup|, nada muda. As chaves mais usadas estão comentadas no
+  preâmbulo do \texttt{poli-max-exemplo.tex}; a lista inteira, no manual da
+  classe.
+
+  \section{Recursos da norma que você pode usar}
+
+  \begin{description}
+  \item[Errata] o ambiente \verb|errata|, logo depois do \verb|\maketitle|,
+    com uma linha \verb|\erro{folha}{linha}{onde se lê}{leia-se}| por erro.
+  \item[Citações] \verb|citacaolonga| é a citação longa;
+    \verb|\citep[p.~5, \grifonosso]{chave}| escreve ``grifo nosso'' na
+    chamada; \verb|\citenota[p.~10]{chave}| põe a referência em nota de
+    rodapé, com \emph{Ibid.} e \emph{op.~cit.} quando cabem.
+  \item[Ilustrações] \verb|\fonteautor| é ``Fonte: Elaboração própria.'';
+    \verb|\fonteadaptada[p.~3]{chave}|, ``Fonte: Adaptado de \ldots'';
+    \verb|\nota{...}|, a nota abaixo da fonte; \verb|tabelaibge|, a tabela no
+    padrão do IBGE.
+  \item[Pós-textuais] \verb|\folhadeapendices| e \verb|\folhadeanexos| são as
+    folhas separadoras; \verb|\lombada[3cm]|, no preâmbulo, gera à parte a
+    lombada para a encadernação.
+  \end{description}
+
   \chapter{Pré-textual, textual e pós-textual}
 
   O trabalho tem três partes, na ordem da 3.1.2 do Manual, e a classe confere a
@@ -1292,7 +1360,8 @@ The folha adicional goes after the title page; the class options
 (\texttt{endcapesform}, \texttt{nocapesform}) move it to the end or leave it
 out. Worked examples: \texttt{poli-min-exemplo.tex}, only what is mandatory,
 and \texttt{poli-max-exemplo.tex}, everything the class composes.\quad
-Problems: \url{https://github.com/COPPE-UFRJ/CoppeTeX/issues}
+Problems: \url{https://github.com/COPPE-UFRJ/CoppeTeX/issues}\par\medskip
+Look without changing the rules (5.1): \texttt{\textbackslash ufrjsetup\{capitulo/forma=filete\}} changes what the Manual leaves free --- chapter heading, heading emphasis, font family, smaller size --- and every default is the usual look. The keys are listed, commented, in the preamble of \texttt{poli-max-exemplo.tex}; the errata, citation phrases, reference notes and illustration shortcuts are on the class sheet, \texttt{ufrj-quickref.pdf}.
 \end{minipage}
 \end{center}
 
