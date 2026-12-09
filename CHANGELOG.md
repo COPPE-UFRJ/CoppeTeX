@@ -4,6 +4,44 @@ Project changes worth noting, newest first. Follows
 [Keep a Changelog](https://keepachangelog.com/) loosely; dates are
 ISO-8601.
 
+## [Não lançado] — branch `ideando` — Aparência sem mudar as regras, e o que a norma ainda pedia
+
+Será a 5.1.0 quando o branch for fundido. Todo padrão é o comportamento da
+5.0.2: o teste `rtu22` compila os mesmos documentos com a 5.0.2 congelada
+(`tests/regressivo/referencia-5.0.2/`) e com a classe nova e exige páginas,
+palavras, posições e fontes idênticas.
+
+- **`\ufrjsetup{chave=valor}`** (`\ufrjconfigura`), no preâmbulo, muda o que o
+  Manual deixa livre: forma do título do capítulo (`linha`, `numeroacima`,
+  `filete`, `numerofilete`) e o espaço acima dele, destaque de cada nível de
+  seção (com aviso quando dois níveis vizinhos ficam iguais), família dos
+  títulos, remissão por “Seção” no `\autoref` (NBR 14724:2024), família do
+  texto e do código (lista fechada de fontes vetoriais), tamanho da fonte menor
+  (10 ou 11 pt, uniforme em notas, legendas, citação longa e fólio), recuo da
+  citação longa, limite do *et al.*, alinhamento das ilustrações e referências
+  por apêndice. `\estilodocapitulo` é o atalho da forma do capítulo.
+- **Citações (NBR 10520:2023)**: ambiente `citacaolonga`; `\grifonosso`,
+  `\grifodoautor`, `\traducaonossa`, `\supressao`, `\interpolacao`, `\sic` e
+  `\passim`, no idioma do trabalho; **notas de referência** com `\citenota`
+  (`\referencenote`): referência completa na primeira vez, depois *Ibid.*,
+  *Id.*, *op. cit.*, *loc. cit.* ou a forma curta (4.1.2.2 do Manual).
+- **Ilustrações**: `\fonteautor`, `\fonteadaptada`, `\nota` e o ambiente
+  `tabelaibge`; o `\source` não muda.
+- **Errata** (ambiente `errata`, `\erro`), **folhas separadoras**
+  (`\folhadeapendices`, `\folhadeanexos`), **referências do apêndice**
+  (`\referenciasdoapendice`) e **lombada** (`\lombada`, NBR 12225, num arquivo à
+  parte).
+- **Tipos novos**: `mscprojeto` e `dscprojeto` (projeto de pesquisa, NBR 15287)
+  e `relatorio` (relatório técnico, NBR 10719, com `\reportnumber`), sem folha
+  de aprovação.
+- Textos novos nos cinco idiomas; manual da classe, referências rápidas, guias,
+  `manual.tex`, READMEs, FAQ e exemplos atualizados — o `coppe-max-exemplo`
+  ganhou o bloco `\ufrjsetup` comentado e um capítulo com os recursos ligados.
+- Testes `rtu22` a `rtu28`.
+- Não entrou: o tipo `artigo` (NBR 6022), que o plano marcava como de baixa
+  prioridade — um artigo não tem capa nem folhas pré-textuais, e pede outro
+  `\maketitle`; fica para depois, com a norma em mãos.
+
 ## [5.0.2] — 2026-12-08 — Capítulos com `\include` e a ficha catalográfica no PDF/A
 
 - **O arquivo `inicio` traz os capítulos, o apêndice e o anexo com `\include`**,
