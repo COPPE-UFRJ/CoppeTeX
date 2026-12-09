@@ -1642,6 +1642,25 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % |\useufrjlanguage| & |\usaidiomaufrj| \\
 % |\ufrjfinalpage| & |\ufrjpaginafinal| \\
 % \hline
+% \multicolumn{2}{@{}l@{}}{\itshape Os da 5.1 (seção~\ref{sec:ufrjsetup})} \\
+% |\ufrjsetup| & |\ufrjconfigura| \\
+% |\chapterform| & |\estilodocapitulo| \\
+% |\emphasisadded| & |\grifonosso| \\
+% |\authorsemphasis| & |\grifodoautor| \\
+% |\ourtranslation| & |\traducaonossa| \\
+% |\suppression| & |\supressao| \\
+% |\interpolation| & |\interpolacao| \\
+% |\notecite| & |\citenota| \\
+% |\sourceauthor|, |\cpsourceauthor| & |\fonteautor|, |\cpfonteautor| \\
+% |\sourceadapted|, |\cpsourceadapted| & |\fonteadaptada|, |\cpfonteadaptada| \\
+% |\cpnote| & |\nota|, |\cpnota| \\
+% |\ibgemidrule| & |\ibgemeio| \\
+% |\erratum| & |\erro| \\
+% |\appendicessheet| & |\folhadeapendices| \\
+% |\annexessheet| & |\folhadeanexos| \\
+% |\appendixreferences| & |\referenciasdoapendice| \\
+% |\spine| & |\lombada| \\
+% \hline
 % \multicolumn{2}{@{}l@{}}{\itshape Os três em que o código está no nome em português} \\
 % |\listofframes| & |\listofquadros| \\
 % |\listofprograms| & |\listofprogramas| \\
@@ -4329,11 +4348,50 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 % faz o destaque gradativo com negrito, italico, caixa alta e versal -- nao com
 % corpo. Ate a v4.1 o capitulo e os titulos sem indicativo saiam em \Large
 % (17,28 pt) e a secao em \large (14,4 pt) (#113).
-\titleformat{\chapter}[hang]
-  {\normalfont\normalsize\bfseries}
-  {\if@ufrjappendix\MakeUppercase{\appendixname}\ \thechapter\ \textemdash\else\thechapter\fi}
-  {1ex}{\MakeUppercase}
-\titlespacing*{\chapter}{0pt}{10pt}{1.5\baselineskip}
+% A APARENCIA dos titulos e parametrizada (5.1, \ufrjsetup): cada nivel le o
+% destaque de uma macro \ufrj@f@<nivel>, e o capitulo le tambem a forma e o
+% espaco antes. Os valores iniciais sao EXATAMENTE os tokens que a 5.0.2
+% escrevia aqui -- \bfseries no capitulo, nada na secao, \bfseries na
+% subsecao, \bfseries\itshape na subsubsecao, \itshape na quinaria, 10pt antes
+% do capitulo --, e o teste rtu22 confere que a saida nao mudou. O sumario le as
+% MESMAS macros de destaque (a 2.6 manda grafa-lo como o corpo), mas nao a forma
+% do capitulo nem o espaco, que sao so diagramacao do corpo.
+%
+% \ufrj@fam@titulos e a familia de letra dos titulos (fonte/titulos); vazia, os
+% titulos usam a do texto, como sempre.
+\newcommand*\ufrj@f@capitulo{\bfseries}
+\newcommand*\ufrj@f@secao{}
+\newcommand*\ufrj@f@subsecao{\bfseries}
+\newcommand*\ufrj@f@subsubsecao{\bfseries\itshape}
+\newcommand*\ufrj@f@quinaria{\itshape}
+\newcommand*\ufrj@fam@titulos{}
+\newcommand*\ufrj@cap@forma{linha}
+\newcommand*\ufrj@cap@antes{10pt}
+% O rotulo do capitulo numerado: o numero, ou APENDICE A -- no apendice.
+\newcommand\ufrj@cap@rotulo{%
+  \if@ufrjappendix\MakeUppercase{\appendixname}\ \thechapter\ \textemdash\else\thechapter\fi}
+% As quatro formas. `linha' e a de sempre: numero e titulo na mesma linha
+% ([hang]). `numeroacima' poe o numero numa linha e o titulo na de baixo
+% ([display], sem espaco entre as duas). `filete' e `numerofilete' acrescentam
+% um filete fino (\titlerule, 0,4 pt, preto) abaixo do titulo. Tudo no corpo do
+% texto: a 2.2(b) nao deixa o titulo crescer.
+\newcommand\ufrj@titulocapitulo{%
+  \ifthenelse{\equal{\ufrj@cap@forma}{numeroacima}\OR
+               \equal{\ufrj@cap@forma}{numerofilete}}%
+    {\titleformat{\chapter}[display]
+       {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo}
+       {\ufrj@cap@rotulo}{0pt}{\MakeUppercase}%
+       [\ifthenelse{\equal{\ufrj@cap@forma}{numerofilete}}%
+          {\vspace{.5ex}\titlerule}{}]}%
+    {\ifthenelse{\equal{\ufrj@cap@forma}{filete}}%
+       {\titleformat{\chapter}[hang]
+          {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo}
+          {\ufrj@cap@rotulo}{1ex}{\MakeUppercase}[\vspace{.5ex}\titlerule]}%
+       {\titleformat{\chapter}[hang]
+          {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo}
+          {\ufrj@cap@rotulo}{1ex}{\MakeUppercase}}}%
+  \titlespacing*{\chapter}{0pt}{\ufrj@cap@antes}{1.5\baselineskip}}
+\ufrj@titulocapitulo
 % 2.6 says the numeric indicative of a section precedes its title flush left,
 % and that titles WITHOUT a numeric indicative are centred -- and then lists
 % them, "apendice(s)" and "anexo(s)" among them. A letter is not a numeric
@@ -4385,10 +4443,10 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
   \fi\fi}
 \newcommand\ufrj@appendixheadings{%
   \titleformat{\chapter}[block]
-    {\normalfont\normalsize\bfseries\filcenter}
+    {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo\filcenter}
     {\MakeUppercase{\appendixname}\ \thechapter\ \textemdash}
     {1ex}{\MakeUppercase}%
-  \titlespacing*{\chapter}{0pt}{10pt}{1.5\baselineskip}}
+  \titlespacing*{\chapter}{0pt}{\ufrj@cap@antes}{1.5\baselineskip}}
 \let\ufrj@orig@appendix\appendix
 \renewcommand\appendix{%
   \ufrj@orig@appendix\@ufrjappendixtrue\ufrj@appendixheadings}
@@ -4416,6 +4474,9 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
       \refstepcounter{chapter}%
       \typeout{\@chapapp\space\thechapter.}%
       \if@ufrjappendix
+% Com apendices/referencias=separadas (5.1), cada apendice e cada anexo abre o
+% seu segmento de referencias, que o \referenciasdoapendice lista.
+        \if@ufrjrefapendice\newrefsegment\fi
         \if@ufrjannex
           \addcontentsline{toc}{chapter}{\protect\numberline{}\protect\ufrj@tocanx{\thechapter}#1}%
         \else
@@ -4441,22 +4502,28 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
   \fi}
 % chapter (unnumbered): centred ALL CAPS bold (errata, lists, resumo, sumario,
 % referencias, glossario, ... -- unnumbered headings are centred, P29-P30).
-\titleformat{name=\chapter,numberless}[hang]
-  {\normalfont\normalsize\bfseries\filcenter}{}{0pt}{\MakeUppercase}
-\titlespacing*{name=\chapter,numberless}{0pt}{10pt}{1.5\baselineskip}
+\newcommand\ufrj@titulossemnumero{%
+  \titleformat{name=\chapter,numberless}[hang]
+    {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo\filcenter}{}{0pt}{\MakeUppercase}%
+  \titlespacing*{name=\chapter,numberless}{0pt}{\ufrj@cap@antes}{1.5\baselineskip}}
+\ufrj@titulossemnumero
 % section: ALL CAPS, normal weight -- the \bfseries here contradicted this very
 % comment until v4.1, and made the secondary level as heavy as the primary one,
 % defeating the "destaque gradativo" of 2.6. The gradation is now
 % chapter = ALL CAPS bold, section = ALL CAPS regular, subsection = Title Case
 % bold, subsubsection = Title Case bold italic, as read from the manual.
-\titleformat{\section}
-  {\normalfont\normalsize}{\thesection}{1ex}{\MakeUppercase}
+\newcommand\ufrj@titulossecao{%
+  \titleformat{\section}
+    {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@secao}{\thesection}{1ex}{\MakeUppercase}%
 % subsection: bold (author writes Title Case).
-\titleformat{\subsection}
-  {\normalfont\bfseries}{\thesubsection}{1ex}{}
+  \titleformat{\subsection}
+    {\normalfont\ufrj@fam@titulos\ufrj@f@subsecao}{\thesubsection}{1ex}{}%
 % subsubsection: bold italic.
-\titleformat{\subsubsection}
-  {\normalfont\bfseries\itshape}{\thesubsubsection}{1ex}{}
+  \titleformat{\subsubsection}
+    {\normalfont\ufrj@fam@titulos\ufrj@f@subsubsecao}{\thesubsubsection}{1ex}{}%
+  \titleformat{\paragraph}[hang]
+    {\normalfont\ufrj@fam@titulos\ufrj@f@quinaria}{\theparagraph}{1ex}{}}
+\ufrj@titulossecao
 % A 2.4 separa os titulos das secoes do texto que os precede e do que os sucede
 % por um espaco de 1,5 -- uma linha em branco na entrelinha do texto. O padrao do
 % titlesec deixava 3,5 ex antes e 2,3 ex depois, e 2,3 ex sao uns dois tercos de
@@ -4475,8 +4542,6 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 % book makes \paragraph a RUN-IN heading, so the text continued on the same
 % line -- 2.6 requires "o texto deve ser iniciado em outra linha". The positive
 % "after" spacing in \titlespacing turns it into a displayed heading.
-\titleformat{\paragraph}[hang]
-  {\normalfont\itshape}{\theparagraph}{1ex}{}
 \titlespacing*{\paragraph}{0pt}{\baselineskip}{\baselineskip}
 % book defaults secnumdepth to 2, so \subsubsection and \paragraph came out
 % UNNUMBERED however carefully \titleformat named \thesubsubsection. 2.6 has
@@ -4586,18 +4651,22 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 % tem espacamento uniforme, sem folga extra antes da secao primaria. As
 % penalidades ficam, para que uma entrada de capitulo nao seja abandonada
 % sozinha no pe da folha.
+% O destaque de cada nivel vem das MESMAS macros dos titulos do corpo (5.1): a
+% 2.6 manda grafar o sumario como o corpo, e uma mudanca pelo \ufrjsetup chega
+% aqui sozinha. A forma do capitulo e o espaco antes dele nao chegam: sao
+% diagramacao do corpo, e o sumario tem a sua (3.1.2.1.6).
 \renewcommand*\l@chapter[2]{%
   \addpenalty{-\@highpenalty}%
-  \ufrj@tocline{0}{\bfseries}{\MakeUppercase{#1}}{#2}%
+  \ufrj@tocline{0}{\ufrj@fam@titulos\ufrj@f@capitulo}{\MakeUppercase{#1}}{#2}%
   \penalty\@highpenalty}
 \renewcommand*\l@section[2]{%
-  \ufrj@tocline{1}{\normalfont}{\MakeUppercase{#1}}{#2}}
+  \ufrj@tocline{1}{\normalfont\ufrj@fam@titulos\ufrj@f@secao}{\MakeUppercase{#1}}{#2}}
 \renewcommand*\l@subsection[2]{%
-  \ufrj@tocline{2}{\normalfont\bfseries}{#1}{#2}}
+  \ufrj@tocline{2}{\normalfont\ufrj@fam@titulos\ufrj@f@subsecao}{#1}{#2}}
 \renewcommand*\l@subsubsection[2]{%
-  \ufrj@tocline{3}{\normalfont\bfseries\itshape}{#1}{#2}}
+  \ufrj@tocline{3}{\normalfont\ufrj@fam@titulos\ufrj@f@subsubsecao}{#1}{#2}}
 \renewcommand*\l@paragraph[2]{%
-  \ufrj@tocline{4}{\normalfont\itshape}{#1}{#2}}
+  \ufrj@tocline{4}{\normalfont\ufrj@fam@titulos\ufrj@f@quinaria}{#1}{#2}}
 % --- Captions (manual2024 2.10-2.11 / proposta P6): smaller font, ABNT
 %     "Figura 1 -- titulo" travessao separator (sources handled by \source). ---
 %    \end{macrocode}
@@ -4634,7 +4703,13 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 % meia-risca em quase tudo e o travessao no driver de tese (#150). O caption nao
 % traz separador de travessao; este e o endash dele com o outro sinal.
 \DeclareCaptionLabelSeparator{emdash}{\space\textemdash\space}
-\captionsetup{font=footnotesize,labelsep=emdash,justification=raggedright,
+% A "fonte menor e uniforme" da 2.2(b) (5.1): um tamanho so para legenda,
+% fonte e nota da ilustracao, citacao longa, folio e notas de rodape.
+% \footnotesize e o de sempre; a chave fonte/menor do \ufrjsetup a troca.
+\newcommand*\ufrj@menor{\footnotesize}
+\newcommand*\ufrj@fnfonte{}
+\DeclareCaptionFont{ufrjmenor}{\ufrj@menor}
+\captionsetup{font=ufrjmenor,labelsep=emdash,justification=raggedright,
   singlelinecheck=false}
 % subcaption (NÃO subfig/subfigure) for subfigures / subtables; load right after
 % caption so it picks up the ABNT captionsetup above.
@@ -4685,15 +4760,20 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 \newcommand*\ufrj@ilwidth{}
 \newcommand\illustrationwidth[1]{%
   \captionsetup{width=#1}\def\ufrj@ilwidth{#1}}
-\newcommand{\cpsource}[1]{%
-  \par\addvspace{\smallskipamount}%
+% A linha que vai abaixo da ilustracao -- a fonte, e desde a 5.1 tambem a
+% nota --: #1 o espaco antes, #2 o rotulo, #3 o texto. Corpo menor, espaco
+% simples, na largura da ilustracao quando o \illustrationwidth a deu.
+\newcommand\ufrj@linhailustracao[3]{%
+  \par#1%
   \ifx\ufrj@ilwidth\@empty
-    {\footnotesize\singlespacing\raggedright\cpsourcename: #1\par}%
+    {\ufrj@menor\singlespacing\raggedright#2: #3\par}%
   \else
     {\centering
       \parbox{\ufrj@ilwidth}{%
-        \footnotesize\singlespacing\raggedright\cpsourcename: #1\par}\par}%
+        \ufrj@menor\singlespacing\raggedright#2: #3\par}\par}%
   \fi}
+\newcommand{\cpsource}[1]{%
+  \ufrj@linhailustracao{\addvspace{\smallskipamount}}{\cpsourcename}{#1}}
 % \newufrjfloat{env}{caption name}{list title}: declare an extra caption-on-top
 % float (e.g. "picture") that supports \source and gains a \listof<env>s command.
 % \floatstyle is NOT wrapped in a group here: \newfloat defines the environment
@@ -4757,6 +4837,7 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 % expoente, e nao de paragrafo.
 \renewcommand\@makefntext[1]{%
   \ufrj@numfnwarn
+  \ufrj@fnfonte
   \setbox\@tempboxa\hbox{\@makefnmark}%
   \noindent\hangindent\wd\@tempboxa\hangafter\@ne
   \box\@tempboxa #1}
@@ -4950,7 +5031,7 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 % post-textual Glossario, which shares the same environment but must appear in
 % the sumario.
 \newif\if@ufrjglosspre \@ufrjglossprefalse
-\newcommand\ufrj@folio{{\footnotesize\thepage}}
+\newcommand\ufrj@folio{{\ufrj@menor\thepage}}
 % Onde o folio e impresso. O \fancyhead recebe a fatia da pagina em que escreve:
 % `RO,LE' e "direita nas impares, esquerda nas pares", que e o que uma tese
 % impressa frente e verso pede.
@@ -5011,6 +5092,11 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % (3.1.2.1.2), e o trabalho e apresentado a um Curso, e nao a um Programa de
 % Pos-Graduacao. E o que este booleano governa.
 \newif\if@ufrjgrad \@ufrjgradfalse
+% Os tipos da 5.1 que nao tem banca (relatorio tecnico, projeto de pesquisa):
+% nenhuma folha de aprovacao no \frontmatter. O relatorio, alem disso, nao
+% confere grau, e a natureza e o alto do resumo dizem outra coisa.
+\newif\if@ufrjsemaprovacao \@ufrjsemaprovacaofalse
+\newif\if@ufrjrelatorio \@ufrjrelatoriofalse
 %
 % Class options.
 % Multilingual model (CoppeTeX 4.x, branch nlinguas). The class holds three
@@ -5137,6 +5223,45 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \setboolean{maledoc}{true}\@ufrjgradtrue
   \newcommand\local@doctype{\ufrj@unitstr{brazilian}{doctypegrad}}
   \newcommand\foreign@doctype{\ufrj@unitstr{english}{doctypegrad}}
+}
+% O projeto de pesquisa (NBR 15287) de mestrado e de doutorado (5.1). Como o
+% exame, nao vai a deposito (\@ufrjexametrue: sem folha adicional, sem ficha,
+% sem a referencia no alto do resumo); diferente do exame, nao tem banca, e o
+% \frontmatter nao compoe folha de aprovacao.
+\DeclareOption{mscprojeto}{%
+  \def\ufrj@doctypekey{proj}\def\ufrj@degkey{msc}
+  \newcommand{\@degree}{M.Sc.}
+  \newcommand{\@degreename}{Mestrado}
+  \newcommand{\local@degname}{Mestre}
+  \newcommand{\foreign@degname}{Master}
+  \setboolean{maledoc}{true}\@ufrjexametrue\@ufrjsemaprovacaotrue
+  \newcommand\local@doctype{Projeto de Pesquisa}
+  \newcommand\foreign@doctype{Research Proposal}
+}
+\DeclareOption{dscprojeto}{%
+  \def\ufrj@doctypekey{proj}\def\ufrj@degkey{dsc}
+  \newcommand{\@degree}{D.Sc.}
+  \newcommand{\@degreename}{Doutorado}
+  \newcommand{\local@degname}{Doutor}
+  \newcommand{\foreign@degname}{Doctor}
+  \setboolean{maledoc}{true}\@ufrjexametrue\@ufrjsemaprovacaotrue
+  \newcommand\local@doctype{Projeto de Pesquisa}
+  \newcommand\foreign@doctype{Research Proposal}
+}
+% O relatorio tecnico (NBR 10719; 5.1). Nao confere grau: a natureza diz de
+% que Programa e o relatorio e qual o numero dele na serie (\reportnumber), e
+% o alto do resumo termina em "apresentado a UFRJ". Nao vai a deposito pela
+% biblioteca de teses, nao tem banca.
+\DeclareOption{relatorio}{%
+  \def\ufrj@doctypekey{rel}\def\ufrj@degkey{rel}
+  \def\@degree{}
+  \newcommand{\@degreename}{}
+  \newcommand{\local@degname}{}
+  \newcommand{\foreign@degname}{}
+  \setboolean{maledoc}{true}\@ufrjexametrue\@ufrjsemaprovacaotrue
+  \@ufrjrelatoriotrue
+  \newcommand\local@doctype{Relatório Técnico}
+  \newcommand\foreign@doctype{Technical Report}
 }
 \DeclareOption{dsc}{%
   \def\ufrj@doctypekey{dsc}\def\ufrj@degkey{dsc}
@@ -5453,7 +5578,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \ClassError{ufrj}{Falta dizer o tipo do trabalho}{%
     A classe ufrj precisa de exatamente uma opcao de tipo: msc, dsc,
     mscexam,\MessageBreak
-    dscexam, mscsem ou grad. Escreva, por exemplo,
+    dscexam, mscsem, grad, mscprojeto, dscprojeto ou relatorio. Escreva, por exemplo,
     \string\documentclass[dsc]\string{ufrj\string}.}%
 % Em nonstopmode o LaTeX SEGUE depois de um \ClassError, e sem os remendos
 % abaixo ele seguiria por umas quarenta linhas de "Undefined control sequence"
@@ -5610,6 +5735,38 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \ufrjdefstring{english}  {annex}   {Annex}
 \ufrjdefstring{brazilian}{frame}        {Quadro}
 \ufrjdefstring{english}  {frame}        {Frame}
+% Os textos dos recursos da 5.1: remissao por secao, expressoes da
+% citacao, fonte e nota de ilustracao, errata e folhas separadoras.
+\ufrjdefstring{brazilian}{sectionref}{Seção}
+\ufrjdefstring{brazilian}{emphasisadded}{grifo nosso}
+\ufrjdefstring{brazilian}{authorsemphasis}{grifo do autor}
+\ufrjdefstring{brazilian}{ourtranslation}{tradução nossa}
+\ufrjdefstring{brazilian}{selfmade}{Elaboração própria.}
+\ufrjdefstring{brazilian}{adaptedfrom}{Adaptado de}
+\ufrjdefstring{brazilian}{note}{Nota}
+\ufrjdefstring{brazilian}{errata}{Errata}
+\ufrjdefstring{brazilian}{erratasheet}{Folha}
+\ufrjdefstring{brazilian}{erratline}{Linha}
+\ufrjdefstring{brazilian}{erratwhere}{Onde se lê}
+\ufrjdefstring{brazilian}{erratread}{Leia-se}
+\ufrjdefstring{brazilian}{appendices}{Apêndices}
+\ufrjdefstring{brazilian}{annexes}{Anexos}
+% Os textos dos recursos da 5.1: remissao por secao, expressoes da
+% citacao, fonte e nota de ilustracao, errata e folhas separadoras.
+\ufrjdefstring{english}  {sectionref}{Section}
+\ufrjdefstring{english}  {emphasisadded}{emphasis added}
+\ufrjdefstring{english}  {authorsemphasis}{author's emphasis}
+\ufrjdefstring{english}  {ourtranslation}{our translation}
+\ufrjdefstring{english}  {selfmade}{Prepared by the author.}
+\ufrjdefstring{english}  {adaptedfrom}{Adapted from}
+\ufrjdefstring{english}  {note}{Note}
+\ufrjdefstring{english}  {errata}{Errata}
+\ufrjdefstring{english}  {erratasheet}{Page}
+\ufrjdefstring{english}  {erratline}{Line}
+\ufrjdefstring{english}  {erratwhere}{Where it reads}
+\ufrjdefstring{english}  {erratread}{Read}
+\ufrjdefstring{english}  {appendices}{Appendices}
+\ufrjdefstring{english}  {annexes}{Annexes}
 \ufrjdefstring{brazilian}{listframe}    {Lista de Quadros}
 \ufrjdefstring{english}  {listframe}    {List of Frames}
 \ufrjdefstring{brazilian}{source}       {Fonte}
@@ -5699,6 +5856,12 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \ufrjdefstring{english}  {doctypesem}  {Seminar}
 \ufrjdefstring{brazilian}{doctypegrad} {Trabalho de Conclusão de Curso}
 \ufrjdefstring{english}  {doctypegrad} {Undergraduate Thesis}
+\ufrjdefstring{brazilian}{doctypeproj} {Projeto de Pesquisa}
+\ufrjdefstring{english}  {doctypeproj} {Research Proposal}
+\ufrjdefstring{brazilian}{doctyperel}  {Relatório Técnico}
+\ufrjdefstring{english}  {doctyperel}  {Technical Report}
+\ufrjdefstring{brazilian}{degnamerel}  {}
+\ufrjdefstring{english}  {degnamerel}  {}
 \ufrjdefstring{brazilian}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{english}  {degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{brazilian}{degnamemsc}  {Mestre}
@@ -5983,8 +6146,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % O \algorithmcfname ja segue o idioma, e vale no inicio do documento, depois
 % do hyperref.
 \AtBeginDocument{\def\algorithmautorefname{\algorithmcfname}}
-\SetAlCapFnt{\footnotesize}
-\SetAlCapNameFnt{\footnotesize}
+\SetAlCapFnt{\ufrj@menor}
+\SetAlCapNameFnt{\ufrj@menor}
 \SetAlCapSty{textnormal}
 \SetAlCapNameSty{textnormal}
 \SetKwFor{Para}{para}{faça}{fim do para}
@@ -6240,7 +6403,12 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % universidade fica, embora o modelo a omita: a 3.1.2.1.1(e) pede "o nome da
 % instituicao a que e submetido o trabalho", o Anexo B a traz, e sem os
 % logotipos (#130) a folha de rosto nao a teria em lugar nenhum.
-\if@ufrjgrad
+\if@ufrjrelatorio
+\ufrjdefstring{brazilian}{natureza}{\local@doctype\
+  \ifx\ufrj@reportnumber\@empty\else\ufrj@reportnumber\space\fi
+  do Programa de Pós-Graduação em \local@deptname,\ufrj@unitnamesep
+  \local@universityname.}
+\else\if@ufrjgrad
 \ufrjdefstring{brazilian}{natureza}{\local@doctype\
   \ifthenelse{\boolean{maledoc}}{apresentado}{apresentada}
   ao Curso de \local@deptname,\ufrj@unitnamesep
@@ -6252,7 +6420,10 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   ao Programa de Pós-Graduação em \local@deptname,\ufrj@unitnamesep
   \local@universityname, como requisito parcial à obtenção do título de
   \local@degname\ em \local@deptname.}
-\fi
+\fi\fi
+% O numero do relatorio tecnico na serie do Programa (5.1).
+\newcommand*\ufrj@reportnumber{}
+\newcommand\reportnumber[1]{\gdef\ufrj@reportnumber{#1}}
 %    \end{macrocode}
 %
 % \subsubsection{Identificação do trabalho}
@@ -6857,12 +7028,16 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % estilo corrente e saia com folio, na parte pre-textual, onde a 2.7 nao
 % admite. O grupo com \pagestyle{empty} cobre quantas paginas forem, e o
 % \endgroup devolve o estilo anterior.
+% Os tipos sem banca (mscprojeto, dscprojeto, relatorio; 5.1) nao tem folha de
+% aprovacao.
+  \if@ufrjsemaprovacao\else
   \begingroup
     \pagestyle{empty}\thispagestyle{empty}
     \singlespacing
     \makefrontpage
     \clearpage
   \endgroup
+  \fi
   \if@ufrjroman
     \fancypagestyle{plain}{\fancyhf{}\ufrj@foliohead
       \renewcommand{\headrulewidth}{0pt}}%
@@ -6992,10 +7167,14 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \else
     \ifx\ufrj@temp\ufrj@lmssname
       Latin Modern Sans (\texttt{\ufrj@temp}/\texttt{\encodingdefault})%
+    \else\ifx\ufrj@temp\ufrj@qhvname
+      TeX Gyre Heros (\texttt{\ufrj@temp}/\texttt{\encodingdefault})%
+    \else\ifx\ufrj@temp\ufrj@qtmname
+      TeX Gyre Termes (\texttt{\ufrj@temp}/\texttt{\encodingdefault})%
     \else
       da família \texttt{\ufrj@temp}, codificação
       \texttt{\encodingdefault}%
-    \fi
+    \fi\fi\fi
   \fi}
 % O sistema e a maquina. Sob LuaTeX pergunta-se ao sistema; sob os outros
 % motores da-se para descobrir apenas se e Windows, porque o dispositivo nulo
@@ -8571,7 +8750,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 			\setlength{\topsep}{\baselineskip}%
 		}%
 		\item\relax
-		\footnotesize
+		\ufrj@menor
 		\singlespacing
 		\ifthenelse{\not\equal{#1}{default}}%
 		{\itshape\selectlanguage{#1}}%
@@ -8752,9 +8931,13 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \ifthenelse{\boolean{maledoc}}%
     {\@nameuse{ufrj@str@#1@presentedmale}}%
     {\@nameuse{ufrj@str@#1@presentedfemale}}
+  \if@ufrjrelatorio
+    \sloppy\nohyphens{\ufrj@unitstr{#1}{tounit}}%
+  \else
   \sloppy\nohyphens{\ufrj@unitstr{#1}{tounit} \@nameuse{ufrj@str@#1@abstracttail}\
   \@nameuse{ufrj@str@#1@degname\ufrj@degkey}%
   \ifx\@degree\@empty\else\ufrj@unitstrsp{#1}{sciencename} (\@degree)\fi}%
+  \fi
 }
 % As demais pecas que a classe escreve na folha. Sao macros, e nao texto solto
 % dentro do ambiente, porque as tres folhas de resumo usam as mesmas seis e a
@@ -9034,6 +9217,427 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \newcommand\productiontype[1]{\ufrj@valorpt\tipoproducao
   {bibliographic/bibliografica,artistic/artistica,technological/tecnologica,technical/tecnica}{#1}}
 \newcommand\linkedproject[1]{\ufrj@valorpt\projetovinculado{yes/sim,no/nao}{#1}}
+% ===========================================================================
+% RECURSOS DA 5.1 (branch ideando): \ufrjsetup e o que ele configura, a
+% errata, as expressoes da citacao, as notas de referencia, os atalhos das
+% ilustracoes, as folhas separadoras, as referencias do apendice e a lombada.
+%
+% Regra de tudo o que esta aqui: o valor PADRAO de cada chave e o
+% comportamento da 5.0.2. Um documento que nao chama nada disto sai identico
+% (teste rtu22). As chaves so mudam o que o Manual deixa livre; o que ele
+% fixa fica com a classe, e um valor fora do permitido vira aviso e e
+% ignorado.
+% ---------------------------------------------------------------------------
+%
+% --- A porta de entrada ------------------------------------------------------
+% \ufrjsetup{chave=valor, ...}, so no preambulo. Implementado com l3keys: cada
+% chave tem um codigo que confere o valor (\ufrj@escolha) e grava o estado; os
+% efeitos que dependem de varias chaves (os titulos) sao reaplicados no fim de
+% cada \ufrjsetup.
+\newcommand\ufrj@avisochave[3]{%
+  \ClassWarning{ufrj}{\string\ufrjsetup: valor `#2' invalido para a chave
+    `#1'.\MessageBreak Valores aceitos: #3.\MessageBreak Fica o valor de
+    antes}}
+% \ufrj@escolha{chave}{valor}{lista separada por virgulas}{codigo com ##1}
+\newcommand\ufrj@escolha[4]{%
+  \def\ufrj@tmpok{0}%
+  \@for\ufrj@tmpv:=#3\do{%
+    \edef\ufrj@tmpa{\ufrj@tmpv}\edef\ufrj@tmpb{#2}%
+    \ifx\ufrj@tmpa\ufrj@tmpb\def\ufrj@tmpok{1}\fi}%
+  \ifnum\ufrj@tmpok=1 #4\else\ufrj@avisochave{#1}{#2}{#3}\fi}
+% O destaque, pelo nome.
+\newcommand\ufrj@destaque[2]{% #1 macro de estado, #2 nome
+  \ifthenelse{\equal{#2}{normal}}{\def#1{}}{}%
+  \ifthenelse{\equal{#2}{negrito}}{\def#1{\bfseries}}{}%
+  \ifthenelse{\equal{#2}{italico}}{\def#1{\itshape}}{}%
+  \ifthenelse{\equal{#2}{negritoitalico}}{\def#1{\bfseries\itshape}}{}%
+  \ifthenelse{\equal{#2}{versalete}}{\def#1{\scshape}}{}}
+\def\ufrj@nomesdestaque{normal,negrito,italico,negritoitalico,versalete}
+% Comprimento entre dois limites: \ufrj@entre{chave}{valor}{min}{max}{codigo}
+\newcommand\ufrj@entre[5]{%
+  \setlength\@tempdima{#2}%
+  \ifdim\@tempdima<#3\relax
+    \ufrj@avisochave{#1}{#2}{de #3 a #4}%
+  \else\ifdim\@tempdima>#4\relax
+    \ufrj@avisochave{#1}{#2}{de #3 a #4}%
+  \else #5\fi\fi}
+% O nome de cada nivel do destaque, para o aviso de gradacao.
+\def\ufrj@n@secao{normal}
+\def\ufrj@n@subsecao{negrito}
+\def\ufrj@n@subsubsecao{negritoitalico}
+\def\ufrj@n@quinaria{italico}
+\def\ufrj@n@capitulo{negrito}
+\ExplSyntaxOn
+\keys_define:nn { ufrj }
+  {
+    % --- titulos (grupo A) ---
+    capitulo/forma .code:n =
+      { \ufrj@escolha{capitulo/forma}{#1}{linha,numeroacima,filete,numerofilete}
+          { \tl_gset:Nn \ufrj@cap@forma {#1} } },
+    capitulo/destaque .code:n =
+      { \ufrj@escolha{capitulo/destaque}{#1}{negrito,normal}
+          { \ufrj@destaque\ufrj@f@capitulo{#1} \tl_gset:Nn \ufrj@n@capitulo {#1} } },
+    capitulo/antes .code:n =
+      { \ufrj@entre{capitulo/antes}{#1}{0pt}{2cm}
+          { \tl_gset:Nn \ufrj@cap@antes {#1} } },
+    secao/destaque .code:n =
+      { \ufrj@escolha{secao/destaque}{#1}{\ufrj@nomesdestaque}
+          { \ufrj@destaque\ufrj@f@secao{#1} \tl_gset:Nn \ufrj@n@secao {#1} } },
+    subsecao/destaque .code:n =
+      { \ufrj@escolha{subsecao/destaque}{#1}{\ufrj@nomesdestaque}
+          { \ufrj@destaque\ufrj@f@subsecao{#1} \tl_gset:Nn \ufrj@n@subsecao {#1} } },
+    subsubsecao/destaque .code:n =
+      { \ufrj@escolha{subsubsecao/destaque}{#1}{\ufrj@nomesdestaque}
+          { \ufrj@destaque\ufrj@f@subsubsecao{#1} \tl_gset:Nn \ufrj@n@subsubsecao {#1} } },
+    quinaria/destaque .code:n =
+      { \ufrj@escolha{quinaria/destaque}{#1}{\ufrj@nomesdestaque}
+          { \ufrj@destaque\ufrj@f@quinaria{#1} \tl_gset:Nn \ufrj@n@quinaria {#1} } },
+    remissao .code:n =
+      { \ufrj@escolha{remissao}{#1}{capitulo,secao}
+          { \tl_gset:Nn \ufrj@remissao {#1} } },
+    % --- familias de letra (grupo B) ---
+    fonte/texto .code:n =
+      { \ufrj@escolha{fonte/texto}{#1}{lmsans,lmodern,tgheros,tgtermes,libertinus}
+          { \ufrj@fontetexto{#1} } },
+    fonte/titulos .code:n =
+      { \ufrj@escolha{fonte/titulos}{#1}{texto,lmsans,lmodern,tgheros,tgtermes}
+          { \ufrj@fontetitulos{#1} } },
+    fonte/codigo .code:n =
+      { \ufrj@escolha{fonte/codigo}{#1}{lmtt,inconsolata,sourcecodepro}
+          { \ufrj@fontecodigo{#1} } },
+    fonte/menor .code:n =
+      { \ufrj@escolha{fonte/menor}{#1}{10pt,11pt}
+          { \ufrj@fontemenor{#1} } },
+    % --- citacoes (grupo C) ---
+    citacao/recuo .code:n =
+      { \ufrj@entre{citacao/recuo}{#1}{1cm}{4cm}
+          { \setlength\recuolongquote{#1} } },
+    citacao/etal .code:n =
+      { \ufrj@escolha{citacao/etal}{#1}{2,3,4,5,6,7,8,9,10,nunca}
+          { \ufrj@etal{#1} } },
+    notas/expressoes .code:n =
+      { \ufrj@escolha{notas/expressoes}{#1}{sim,nao}
+          { \str_if_eq:nnTF {#1} {sim}
+              { \global\@ufrjnotaexprtrue } { \global\@ufrjnotaexprfalse } } },
+    % --- ilustracoes (grupo D) ---
+    ilustracoes/fonteautor .code:n =
+      { \tl_gset:Nn \ufrj@ilustr@autor {#1} },
+    ilustracoes/alinhamento .code:n =
+      { \ufrj@escolha{ilustracoes/alinhamento}{#1}{livre,centro,esquerda}
+          { \ufrj@ilustralinha{#1} } },
+    % --- pos-textuais (grupo E) ---
+    apendices/referencias .code:n =
+      { \ufrj@escolha{apendices/referencias}{#1}{juntas,separadas}
+          { \str_if_eq:nnTF {#1} {separadas}
+              { \global\@ufrjrefapendicetrue \ufrj@refapendicegeral }
+              { \global\@ufrjrefapendicefalse } } },
+    apendices/separadoranosumario .code:n =
+      { \ufrj@escolha{apendices/separadoranosumario}{#1}{sim,nao}
+          { \str_if_eq:nnTF {#1} {sim}
+              { \global\@ufrjsepsumariotrue } { \global\@ufrjsepsumariofalse } } },
+    unknown .code:n =
+      { \ClassError{ufrj}{\string\ufrjsetup:~chave~desconhecida~`\l_keys_key_str'}
+          {As~chaves~sao:~capitulo/forma,~capitulo/destaque,~capitulo/antes,
+           ~secao/destaque,~subsecao/destaque,~subsubsecao/destaque,
+           ~quinaria/destaque,~remissao,~fonte/texto,~fonte/titulos,
+           ~fonte/codigo,~fonte/menor,~citacao/recuo,~citacao/etal,
+           ~notas/expressoes,~ilustracoes/fonteautor,~ilustracoes/alinhamento,
+           ~apendices/referencias,~apendices/separadoranosumario.} },
+  }
+\NewDocumentCommand \ufrjsetup { m }
+  {
+    \keys_set:nn { ufrj } { #1 }
+    \ufrj@titulocapitulo
+    \ufrj@titulossemnumero
+    \ufrj@titulossecao
+  }
+\ExplSyntaxOff
+\@onlypreamble\ufrjsetup
+\newcommand\chapterform[1]{\ufrjsetup{capitulo/forma={#1}}}
+\@onlypreamble\chapterform
+% A gradacao da 2.6: dois niveis vizinhos com o mesmo par (caixa, destaque)
+% nao se distinguem. O capitulo e a secao sao em caixa-alta; da subsecao para
+% baixo, em caixa de titulo. So avisa.
+\newcommand\ufrj@gradacao[3]{%
+  \ifthenelse{\equal{#1}{#2}}{%
+    \ClassWarningNoLine{ufrj}{#3 com o mesmo destaque (`#1'): a 2.6 do Manual
+      pede destaque gradativo entre os niveis}}{}}
+\AtBeginDocument{%
+  \ufrj@gradacao{\ufrj@n@capitulo}{\ufrj@n@secao}{Capitulo e secao}%
+  \ufrj@gradacao{\ufrj@n@subsecao}{\ufrj@n@subsubsecao}{Subsecao e subsubsecao}%
+  \ufrj@gradacao{\ufrj@n@subsubsecao}{\ufrj@n@quinaria}{Subsubsecao e quinaria}}
+%
+% --- Remissao: "Secao 3" ou "Capitulo 3" no \autoref (NBR 14724:2024) ---------
+% Padrao `capitulo': os nomes do hyperref/babel, como sempre. Com `secao', todo
+% nivel vira "Secao" (a NBR 6024 so tem secoes: primaria, secundaria...). O
+% babel refaz os nomes a cada troca de idioma; o gancho afterextras os refaz
+% de novo, depois dele.
+\newcommand*\ufrj@remissao{capitulo}
+\newcommand\ufrj@nomesremissao{%
+  \ifthenelse{\equal{\ufrj@remissao}{secao}}{%
+    \def\chapterautorefname{\ufrjstring{sectionref}}%
+    \def\sectionautorefname{\ufrjstring{sectionref}}%
+    \def\subsectionautorefname{\ufrjstring{sectionref}}%
+    \def\subsubsectionautorefname{\ufrjstring{sectionref}}%
+    \def\paragraphautorefname{\ufrjstring{sectionref}}}{}}
+\AtBeginDocument{%
+  \ifthenelse{\equal{\ufrj@remissao}{secao}}{%
+    \ufrj@nomesremissao
+    \AddBabelHook{ufrjremissao}{afterextras}{\ufrj@nomesremissao}}{}}
+%
+% --- Familias de letra (grupo B) --------------------------------------------
+% Lista FECHADA: so familias vetoriais, que o PDF/A embute e que o veraPDF
+% aprova. O padrao, lmsans, e o de hoje: Latin Modern carregada e
+% \familydefault=\sfdefault (opcao semserifa, que e o padrao). A matematica
+% continua na Latin Modern em todas.
+% Um pacote de fonte que nao esta instalado vira aviso, e o texto fica na
+% Latin Modern: a compilacao nao para por isso.
+\newcommand\ufrj@pacotefonte[3][]{% [opcoes] pacote, codigo se carregou
+  \IfFileExists{#2.sty}{\RequirePackage[#1]{#2}#3}{%
+    \ClassWarning{ufrj}{\string\ufrjsetup: o pacote `#2' nao esta
+      instalado.\MessageBreak A familia continua a Latin Modern}}}
+\newcommand\ufrj@fontetexto[1]{%
+  \ifthenelse{\equal{#1}{lmsans}}{\renewcommand\familydefault{\sfdefault}}{}%
+  \ifthenelse{\equal{#1}{lmodern}}{\renewcommand\familydefault{\rmdefault}}{}%
+  \ifthenelse{\equal{#1}{tgheros}}{\ufrj@pacotefonte{tgheros}%
+    {\renewcommand\familydefault{\sfdefault}}}{}%
+  \ifthenelse{\equal{#1}{tgtermes}}{\ufrj@pacotefonte{tgtermes}%
+    {\renewcommand\familydefault{\rmdefault}}}{}%
+  \ifthenelse{\equal{#1}{libertinus}}{\ufrj@pacotefonte{libertinus-type1}%
+    {\renewcommand\familydefault{\rmdefault}}}{}%
+  \normalfont}
+\newcommand\ufrj@fontetitulos[1]{%
+  \ifthenelse{\equal{#1}{texto}}{\gdef\ufrj@fam@titulos{}}{}%
+  \ifthenelse{\equal{#1}{lmsans}}{\gdef\ufrj@fam@titulos{\fontfamily{lmss}\selectfont}}{}%
+  \ifthenelse{\equal{#1}{lmodern}}{\gdef\ufrj@fam@titulos{\fontfamily{lmr}\selectfont}}{}%
+  \ifthenelse{\equal{#1}{tgheros}}{\gdef\ufrj@fam@titulos{\fontfamily{qhv}\selectfont}}{}%
+  \ifthenelse{\equal{#1}{tgtermes}}{\gdef\ufrj@fam@titulos{\fontfamily{qtm}\selectfont}}{}}
+\newcommand\ufrj@fontecodigo[1]{%
+  \ifthenelse{\equal{#1}{lmtt}}{\renewcommand\ttdefault{lmtt}}{}%
+  \ifthenelse{\equal{#1}{inconsolata}}{\ufrj@pacotefonte[varqu]{zi4}{}}{}%
+  \ifthenelse{\equal{#1}{sourcecodepro}}{\ufrj@pacotefonte[ttdefault=true]{sourcecodepro}{}}{}}
+% A "fonte menor e uniforme" da 2.2(b): citacao longa, notas de rodape, folio,
+% legendas e fontes das ilustracoes. \ufrj@menor e o tamanho de todos esses
+% lugares; \footnotesize (10 pt num documento de 12) e o de hoje. 11pt e o
+% \small. As notas de rodape recebem o tamanho pelo \ufrj@fnfonte, vazio por
+% padrao (o \footnotesize do LaTeX fica).
+\newcommand\ufrj@fontemenor[1]{%
+  \ifthenelse{\equal{#1}{10pt}}{\gdef\ufrj@menor{\footnotesize}\gdef\ufrj@fnfonte{}}{}%
+  \ifthenelse{\equal{#1}{11pt}}{\gdef\ufrj@menor{\small}\gdef\ufrj@fnfonte{\small}}{}}
+% Nomes das familias novas no colofao.
+\def\ufrj@qhvname{qhv}
+\def\ufrj@qtmname{qtm}
+%
+% --- Citacoes (grupo C) -------------------------------------------------------
+% O ambiente citacaolonga e o longquote com nome em portugues (o longquote
+% continua). Nao se chama `citacao' porque \citacao ja e o comando da citacao
+% CURTA, entre aspas. O recuo e o \recuolongquote, que a chave citacao/recuo
+% ajusta entre 1 e 4 cm.
+\newenvironment{citacaolonga}[1][default]%
+  {\begin{longquote}[#1]}{\end{longquote}}
+% As expressoes da 10520:2023, para o pos-nota da citacao:
+% \cite[p.~5, \emphasisadded]{x}. No idioma corrente.
+\newcommand\emphasisadded{\ufrjstring{emphasisadded}}
+\newcommand\authorsemphasis{\ufrjstring{authorsemphasis}}
+\newcommand\ourtranslation{\ufrjstring{ourtranslation}}
+% Supressao e interpolacao, entre colchetes; [sic] depois de um erro do
+% original (nota 7 do Manual).
+\newcommand\suppression{\textup{[\ldots]}}
+\newcommand\interpolation[1]{\textup{[}#1\textup{]}}
+\providecommand\sic{\textup{[}\textit{sic}\textup{]}}
+% Et al.: a chave citacao/etal=N poe et al. a partir de N autores; `nunca'
+% cita todos. O padrao do biblatex (maxcitenames=3) e o de hoje: et al. a
+% partir de 4. So nas chamadas; a lista de referencias continua com todos
+% (maxbibnames=99, 4.3.1.3).
+\newcommand\ufrj@etal[1]{%
+  \ifthenelse{\equal{#1}{nunca}}%
+    {\ExecuteBibliographyOptions{maxcitenames=99}}%
+    {\@tempcnta=#1\relax\advance\@tempcnta\m@ne
+     \edef\ufrj@tmpa{\noexpand\ExecuteBibliographyOptions{%
+       maxcitenames=\the\@tempcnta,mincitenames=1}}%
+     \ufrj@tmpa}}
+%
+% Notas de referencia (4.1.2.1 e 4.1.2.2 do Manual). \citenota poe a citacao
+% numa nota de rodape: na primeira vez, a referencia completa; depois, a forma
+% curta (SOBRENOME, ano, p.) ou, com notas/expressoes=sim (o padrao), as
+% expressoes latinas, em italico: Ibid. (mesma obra, logo antes), Id. (mesmo
+% autor, outra obra), op. cit. (obra ja citada, nao logo antes) e loc. cit.
+% (mesmo trecho). A Obs. 8 do Manual so admite essas expressoes na mesma
+% folha: os rastreadores do biblatex sao por pagina (pagetracker).
+\newif\if@ufrjnotaexpr \@ufrjnotaexprtrue
+\ExecuteBibliographyOptions{citetracker=true,pagetracker=true,
+  ibidtracker=constrict,idemtracker=constrict,opcittracker=context,
+  loccittracker=context}
+\DeclareNameFormat{ufrj:notasobrenome}{%
+  \usebibmacro{name:delim}{\namepartfamily}%
+  \MakeUppercase{\namepartfamily}%
+  \usebibmacro{name:andothers}}
+\newbibmacro{ufrj:nota:curta}{%
+  \printnames[ufrj:notasobrenome]{labelname}%
+  \setunit{\addcomma\space}%
+  \printfield{labelyear}\printfield{extradate}}
+\newbibmacro{ufrj:nota}{%
+  \ifboolexpr{bool {@ufrjnotaexpr} and test {\ifciteibid}}
+    {\printtext{\mkbibemph{Ibid\adddot}}}
+    {\ifboolexpr{bool {@ufrjnotaexpr} and test {\ifciteidem}}
+       {\printtext{\mkbibemph{Id\adddot}}%
+        \setunit{\addcomma\space}%
+        \printfield{labelyear}\printfield{extradate}}
+       {\ifciteseen
+          {\ifboolexpr{bool {@ufrjnotaexpr} and test {\ifloccit}}
+             {\printnames[ufrj:notasobrenome]{labelname}%
+              \setunit{\addcomma\space}%
+              \printtext{\mkbibemph{loc\adddot\space cit\adddot}}%
+              \global\toggletrue{ufrj@semposnota}}
+             {\ifboolexpr{bool {@ufrjnotaexpr} and test {\ifopcit}}
+                {\printnames[ufrj:notasobrenome]{labelname}%
+                 \setunit{\addcomma\space}%
+                 \printtext{\mkbibemph{op\adddot\space cit\adddot}}}
+                {\usebibmacro{ufrj:nota:curta}}}}
+% A primeira citacao da obra em nota e a referencia completa, com os nomes
+% em caixa alta como na lista (4.1.2.2.1).
+          {\usedriver
+             {\renewcommand*{\mkbibnamefamily}[1]{\ufrj@ucfamily{##1}}%
+              \renewcommand*{\mkbibnameprefix}[1]{\MakeUppercase{##1}}%
+              \let\mkbibdatelong\ufrj@abntdate
+              \let\mkbibdateshort\ufrj@abntdate}
+             {\thefield{entrytype}}}}}}
+\newtoggle{ufrj@semposnota}
+\DeclareCiteCommand{\notecite}[\mkbibfootnote]
+  {\global\togglefalse{ufrj@semposnota}\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}\usebibmacro{ufrj:nota}}
+  {\multicitedelim}
+  {\iftoggle{ufrj@semposnota}{}{\usebibmacro{postnote}}\addperiod}
+\providecommand\passim{\mkbibemph{passim}}
+%
+% --- Ilustracoes (grupo D) ------------------------------------------------------
+% Os atalhos chamam \cpsource por dentro: o \source nao e redefinido.
+\newcommand*\ufrj@ilustr@autor{\ufrjstring{selfmade}}
+\newcommand\cpsourceauthor{\cpsource{\ufrj@ilustr@autor}}
+\newcommand\cpsourceadapted[2][]{%
+  \cpsource{\ufrjstring{adaptedfrom}\space\textcite[#1]{#2}.}}
+% A nota da ilustracao: depois da fonte, no mesmo estilo, sem espaco a mais.
+\newcommand\cpnote[1]{\ufrj@linhailustracao{}{\ufrjstring{note}}{#1}}
+% Alinhamento unico (NBR 14724:2024). `livre' e o de hoje: cada flutuante
+% fica como o autor escreveu. `centro'/`esquerda' entram no comeco de TODO
+% flutuante, pelo \@floatboxreset do LaTeX.
+\newcommand*\ufrj@ilalign{}
+\g@addto@macro\@floatboxreset{\ufrj@ilalign}
+\newcommand\ufrj@ilustralinha[1]{%
+  \ifthenelse{\equal{#1}{livre}}{\gdef\ufrj@ilalign{}}{}%
+  \ifthenelse{\equal{#1}{centro}}{\gdef\ufrj@ilalign{\centering}}{}%
+  \ifthenelse{\equal{#1}{esquerda}}{\gdef\ufrj@ilalign{\raggedright}}{}}
+% A tabela das Normas de Apresentacao Tabular do IBGE, que a 2.11 do Manual
+% cita: filete no alto, filete depois do cabecalho (\ibgemidrule), filete no fim,
+% nenhum filete vertical, laterais abertas. Termine a ultima linha com \\.
+\newenvironment{tabelaibge}[1]%
+  {\begin{tabular}{@{}#1@{}}\toprule}%
+  {\bottomrule\end{tabular}}
+\newcommand\ibgemidrule{\midrule}
+%
+% --- Errata (grupo E) -------------------------------------------------------------
+% Elemento pre-textual opcional, entre a folha adicional e a folha de
+% aprovacao (3.1.2; posto 2 da conferencia de ordem). Titulo sem indicativo,
+% centrado; a referencia do trabalho no alto (a mesma da folha de resumo); o
+% corpo em quatro colunas. Nao entra no sumario.
+\newenvironment{errata}{%
+  \ufrj@ordem{2}{errata}{\string\begin{errata}}%
+  \chapter*{\ufrjstring{errata}}%
+  \thispagestyle{empty}%
+  {\@ufrjrefresumotrue\ufrj@refresumo}%
+  \par\noindent
+  \begin{tabular}{@{}p{.12\linewidth}p{.1\linewidth}p{.35\linewidth}p{.35\linewidth}@{}}
+  \toprule
+  \textbf{\ufrjstring{erratasheet}} & \textbf{\ufrjstring{erratline}} &
+  \textbf{\ufrjstring{erratwhere}} & \textbf{\ufrjstring{erratread}}\\
+  \midrule}%
+  {\bottomrule\end{tabular}\par}
+\newcommand\erratum[4]{#1 & #2 & #3 & #4\\}
+%
+% --- Folhas separadoras de apendices e anexos ------------------------------------
+\newif\if@ufrjsepsumario \@ufrjsepsumariotrue
+\newcommand\ufrj@folhaseparadora[1]{%
+  \cleardoublepage
+  \null\vfill
+  \begin{center}
+    \normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo\MakeUppercase{#1}%
+  \end{center}
+  \vfill\null
+  \if@ufrjsepsumario
+    \addcontentsline{toc}{chapter}{\protect\numberline{}#1}%
+  \fi
+  \clearpage}
+\newcommand\appendicessheet{\ufrj@folhaseparadora{\ufrjstring{appendices}}}
+\newcommand\annexessheet{\ufrj@folhaseparadora{\ufrjstring{annexes}}}
+%
+% --- Referencias dentro do apendice (NBR 14724:2024) -----------------------------
+% Com apendices/referencias=separadas, cada apendice e cada anexo abre um
+% segmento de referencias (\newrefsegment, no \@chapter), a lista geral passa a
+% mostrar so o que foi citado no texto principal (segmento 0) e
+% \referenciasdoapendice compoe, no fim do apendice, a lista do segmento dele.
+% Padrao `juntas': nada disso; uma lista so, como hoje.
+\newif\if@ufrjrefapendice \@ufrjrefapendicefalse
+\newcommand\ufrj@refapendicegeral{}
+\newcommand*\ufrj@printbib@geral{}
+\AtBeginDocument{%
+  \if@ufrjrefapendice
+% \let nao serve: o \printbibliography da classe tem argumento opcional, e o
+% \let copiaria so a casca, que chama o nome novo -- um laco sem fim.
+    \DeclareCommandCopy\ufrj@printbib@geral\printbibliography
+    \renewcommand\printbibliography[1][]{\ufrj@printbib@geral[segment=0,#1]}%
+  \fi}
+\defbibheading{ufrjapendice}{%
+  \section*{\ufrjstring{references}}}
+\newcommand\appendixreferences{%
+  \if@ufrjrefapendice
+% A lista do apendice nao marca o comeco e o fim da lista geral (bib:begin,
+% bib:end), que contam as folhas da ficha.
+    {\let\ufrj@bibBegin\relax
+     \ufrj@orig@printbibliography[segment=\therefsegment,heading=ufrjapendice]}%
+  \else
+    \ClassWarning{ufrj}{\string\referenciasdoapendice\space so tem efeito
+      com\MessageBreak \string\ufrjsetup{apendices/referencias=separadas}}%
+  \fi}
+%
+% --- Lombada (NBR 12225) ----------------------------------------------------------
+% \lombada[largura] no preambulo: no fim da compilacao a classe escreve
+% \jobname-lombada.tex, um documento a parte, do tamanho da lombada, com o
+% autor, o titulo, o volume (se houver mais de um) e o ano impressos no
+% sentido longitudinal, de cima para baixo. Compile-o a parte; ele nao entra
+% no PDF do deposito.
+\newif\if@ufrjlombada \@ufrjlombadafalse
+\newcommand*\ufrj@lombadalarg{2cm}
+\newcommand\spine[1][2cm]{\global\@ufrjlombadatrue\gdef\ufrj@lombadalarg{#1}}
+\@onlypreamble\spine
+\newwrite\ufrj@lomout
+\AtEndDocument{%
+  \if@ufrjlombada
+    \immediate\openout\ufrj@lomout=\jobname-lombada.tex
+    \immediate\write\ufrj@lomout{\@percentchar\space Lombada de \jobname.tex,
+      escrita pela classe ufrj (\string\lombada). Compile com pdflatex.}%
+    \immediate\write\ufrj@lomout{\string\documentclass{article}}%
+    \immediate\write\ufrj@lomout{\string\usepackage[paperwidth=\ufrj@lombadalarg,%
+      paperheight=297mm,margin=0pt]{geometry}}%
+    \immediate\write\ufrj@lomout{\string\usepackage[T1]{fontenc}%
+      \string\usepackage{lmodern}\string\usepackage{graphicx}}%
+    \immediate\write\ufrj@lomout{\string\pagestyle{empty}%
+      \string\renewcommand\string\familydefault{\string\sfdefault}}%
+    \immediate\write\ufrj@lomout{\string\begin{document}%
+      \string\vspace*{\string\fill}\string\noindent\string\hfill
+      \string\rotatebox{-90}{\string\parbox{25cm}{\string\centering
+      \string\bfseries\space
+      \unexpanded\expandafter{\@authname}\space
+      \unexpanded\expandafter{\@authsurn}%
+      \string\hspace{2em}\string\textbar\string\hspace{2em}%
+      \unexpanded\expandafter{\local@title}%
+      \ifnum\ufrj@nvolumes>1 \string\hspace{2em}\string\textbar
+        \string\hspace{2em}v.\space\ufrj@thisvolume\fi
+      \string\hspace{2em}\string\textbar\string\hspace{2em}%
+      \ufrj@docyear}}\string\hfill\string\vspace*{\string\fill}}%
+    \immediate\write\ufrj@lomout{\string\end{document}}%
+    \immediate\closeout\ufrj@lomout
+  \fi}
+% ===========================================================================
 %    \end{macrocode}
 %
 %    \begin{macrocode}
@@ -9179,6 +9783,30 @@ postamble
 \let\cpfonte\cpsource
 \@ifundefined{source}{\let\source\cpsource}{}%
 \@ifundefined{fonte}{\let\fonte\cpsource}{}%
+% Os atalhos de fonte e a nota da ilustracao (5.1), na mesma regra do \source
+\let\cpfonteautor\cpsourceauthor
+\@ifundefined{sourceauthor}{\let\sourceauthor\cpsourceauthor}{}%
+\@ifundefined{fonteautor}{\let\fonteautor\cpsourceauthor}{}%
+\let\cpfonteadaptada\cpsourceadapted
+\@ifundefined{sourceadapted}{\let\sourceadapted\cpsourceadapted}{}%
+\@ifundefined{fonteadaptada}{\let\fonteadaptada\cpsourceadapted}{}%
+\let\cpnota\cpnote
+\@ifundefined{nota}{\let\nota\cpnote}{}%
+\let\ibgemeio\ibgemidrule
+% A 5.1: titulos, citacoes, errata e pos-textuais
+\let\ufrjconfigura\ufrjsetup
+\let\estilodocapitulo\chapterform
+\let\grifonosso\emphasisadded
+\let\grifodoautor\authorsemphasis
+\let\traducaonossa\ourtranslation
+\let\supressao\suppression
+\let\interpolacao\interpolation
+\let\citenota\notecite
+\let\erro\erratum
+\let\folhadeapendices\appendicessheet
+\let\folhadeanexos\annexessheet
+\let\referenciasdoapendice\appendixreferences
+\let\lombada\spine
 % As listagens de programa
 \let\estilojava\javastyle
 \let\javaembutido\javainline
@@ -10841,6 +11469,9 @@ postamble
 \ufrjdefstring{spanish}{doctypedsc}  {Tesis}
 \ufrjdefstring{spanish}{doctypeexam} {Examen de Calificación}
 \ufrjdefstring{spanish}{doctypesem}  {Seminario}
+\ufrjdefstring{spanish}{doctypeproj} {Proyecto de Investigación}
+\ufrjdefstring{spanish}{doctyperel}  {Informe Técnico}
+\ufrjdefstring{spanish}{degnamerel}  {}
 \ufrjdefstring{spanish}{doctypegrad} {Trabajo de Conclusión de Curso}
 \ufrjdefstring{spanish}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{spanish}{degnamemsc}  {Maestro}
@@ -10850,6 +11481,22 @@ postamble
 \ufrjdefstring{spanish}{frame}           {Cuadro}
 \ufrjdefstring{spanish}{listframe}       {Lista de Cuadros}
 \ufrjdefstring{spanish}{source}          {Fuente}
+% Os textos dos recursos da 5.1: remissao por secao, expressoes da
+% citacao, fonte e nota de ilustracao, errata e folhas separadoras.
+\ufrjdefstring{spanish}{sectionref}{Sección}
+\ufrjdefstring{spanish}{emphasisadded}{énfasis nuestro}
+\ufrjdefstring{spanish}{authorsemphasis}{énfasis del autor}
+\ufrjdefstring{spanish}{ourtranslation}{traducción nuestra}
+\ufrjdefstring{spanish}{selfmade}{Elaboración propia.}
+\ufrjdefstring{spanish}{adaptedfrom}{Adaptado de}
+\ufrjdefstring{spanish}{note}{Nota}
+\ufrjdefstring{spanish}{errata}{Fe de erratas}
+\ufrjdefstring{spanish}{erratasheet}{Hoja}
+\ufrjdefstring{spanish}{erratline}{Línea}
+\ufrjdefstring{spanish}{erratwhere}{Donde dice}
+\ufrjdefstring{spanish}{erratread}{Debe decir}
+\ufrjdefstring{spanish}{appendices}{Apéndices}
+\ufrjdefstring{spanish}{annexes}{Anexos}
 \ufrjdefstring{spanish}{program}         {Programa}
 \ufrjdefstring{spanish}{listprogram}     {Lista de Programas}
 \ufrjdefstring{spanish}{references}      {Referencias}
@@ -10922,6 +11569,9 @@ postamble
 \ufrjdefstring{french}{doctypedsc}  {Thèse}
 \ufrjdefstring{french}{doctypeexam} {Examen de Qualification}
 \ufrjdefstring{french}{doctypesem}  {Séminaire}
+\ufrjdefstring{french}{doctypeproj} {Projet de recherche}
+\ufrjdefstring{french}{doctyperel}  {Rapport technique}
+\ufrjdefstring{french}{degnamerel}  {}
 \ufrjdefstring{french}{doctypegrad} {Mémoire de fin d'études}
 \ufrjdefstring{french}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{french}{degnamemsc}  {Maître}
@@ -10931,6 +11581,22 @@ postamble
 \ufrjdefstring{french}{frame}           {Encadré}
 \ufrjdefstring{french}{listframe}       {Liste des encadrés}
 \ufrjdefstring{french}{source}          {Source}
+% Os textos dos recursos da 5.1: remissao por secao, expressoes da
+% citacao, fonte e nota de ilustracao, errata e folhas separadoras.
+\ufrjdefstring{french}{sectionref}{Section}
+\ufrjdefstring{french}{emphasisadded}{nous soulignons}
+\ufrjdefstring{french}{authorsemphasis}{souligné par l'auteur}
+\ufrjdefstring{french}{ourtranslation}{notre traduction}
+\ufrjdefstring{french}{selfmade}{Élaboré par l'auteur.}
+\ufrjdefstring{french}{adaptedfrom}{Adapté de}
+\ufrjdefstring{french}{note}{Note}
+\ufrjdefstring{french}{errata}{Errata}
+\ufrjdefstring{french}{erratasheet}{Page}
+\ufrjdefstring{french}{erratline}{Ligne}
+\ufrjdefstring{french}{erratwhere}{Au lieu de}
+\ufrjdefstring{french}{erratread}{Lire}
+\ufrjdefstring{french}{appendices}{Appendices}
+\ufrjdefstring{french}{annexes}{Annexes}
 \ufrjdefstring{french}{program}         {Programme}
 \ufrjdefstring{french}{listprogram}     {Liste des programmes}
 \ufrjdefstring{french}{references}      {Références}
@@ -11002,6 +11668,9 @@ postamble
 \ufrjdefstring{italian}{doctypedsc}  {Tesi}
 \ufrjdefstring{italian}{doctypeexam} {Esame di Qualificazione}
 \ufrjdefstring{italian}{doctypesem}  {Seminario}
+\ufrjdefstring{italian}{doctypeproj} {Progetto di ricerca}
+\ufrjdefstring{italian}{doctyperel}  {Rapporto tecnico}
+\ufrjdefstring{italian}{degnamerel}  {}
 \ufrjdefstring{italian}{doctypegrad} {Tesi di Laurea}
 \ufrjdefstring{italian}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{italian}{degnamemsc}  {Magistrale}
@@ -11011,6 +11680,22 @@ postamble
 \ufrjdefstring{italian}{frame}           {Riquadro}
 \ufrjdefstring{italian}{listframe}       {Elenco dei riquadri}
 \ufrjdefstring{italian}{source}          {Fonte}
+% Os textos dos recursos da 5.1: remissao por secao, expressoes da
+% citacao, fonte e nota de ilustracao, errata e folhas separadoras.
+\ufrjdefstring{italian}{sectionref}{Sezione}
+\ufrjdefstring{italian}{emphasisadded}{corsivo nostro}
+\ufrjdefstring{italian}{authorsemphasis}{corsivo dell'autore}
+\ufrjdefstring{italian}{ourtranslation}{traduzione nostra}
+\ufrjdefstring{italian}{selfmade}{Elaborazione propria.}
+\ufrjdefstring{italian}{adaptedfrom}{Adattato da}
+\ufrjdefstring{italian}{note}{Nota}
+\ufrjdefstring{italian}{errata}{Errata corrige}
+\ufrjdefstring{italian}{erratasheet}{Pagina}
+\ufrjdefstring{italian}{erratline}{Riga}
+\ufrjdefstring{italian}{erratwhere}{Invece di}
+\ufrjdefstring{italian}{erratread}{Leggi}
+\ufrjdefstring{italian}{appendices}{Appendici}
+\ufrjdefstring{italian}{annexes}{Allegati}
 \ufrjdefstring{italian}{program}         {Programma}
 \ufrjdefstring{italian}{listprogram}     {Elenco dei programmi}
 \ufrjdefstring{italian}{references}      {Riferimenti}
