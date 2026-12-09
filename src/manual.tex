@@ -233,13 +233,19 @@
   O tipo é \verb|dsc| para tese de doutorado, \verb|msc| para dissertação de
   mestrado, \verb|dscexam| e \verb|mscexam| para os exames de qualificação, e
   \verb|mscsem| para o seminário de mestrado, que é requisito obrigatório de
-  alguns Programas e não se confunde com a qualificação.
+  alguns Programas e não se confunde com a qualificação. Para outros documentos
+  com a mesma aparência, \verb|mscprojeto| e \verb|dscprojeto| compõem o projeto
+  de pesquisa (NBR 15287) e \verb|relatorio| o relatório técnico (NBR 10719),
+  com o número dele na série dado por \verb|\reportnumber{ES-123/2026}|; os
+  três saem sem folha de aprovação.
 
   As opções mais usadas são \verb|numbers|, que troca as citações autor-data
   pelo sistema numérico; \verb|english| ou \verb|spanish|, para o idioma de
   redação; e \verb|comserifa|, para quem prefere a fonte serifada à sem serifa
   que a classe usa por padrão. O PDF/A que o depósito exige não precisa de
-  opção: é o padrão.
+  opção: é o padrão. O que a norma deixa livre --- a forma do título do
+  capítulo, o destaque das seções, a família de letra --- muda com
+  \verb|\ufrjsetup|, no preâmbulo (\autoref{sec:titulos}).
 
   A bibliografia usa BibLaTeX com o motor \texttt{biber}, e não BibTeX. Declare
   a base no preâmbulo com \verb|\addbibresource{arquivo.bib}| e imprima a lista
@@ -374,6 +380,21 @@
 
   A numeração progressiva segue a \mbox{NBR~6024}: algarismos arábicos separados
   por ponto, sem ponto no fim, e a recomendação é não passar do quinto nível.
+
+  O quadro é o \emph{padrão}. A caixa (maiúsculas no capítulo e na seção,
+  iniciais maiúsculas abaixo), o alinhamento e a numeração são da norma e não
+  mudam; o \emph{destaque} de cada nível e a forma do título do capítulo
+  --- com um filete, ou o número numa linha e o título na de baixo --- o
+  Manual deixa livres, e a classe os muda com \verb|\ufrjsetup|, no
+  preâmbulo:
+
+\begin{verbatim}
+\ufrjsetup{capitulo/forma=filete, secao/destaque=negrito,
+           subsecao/destaque=italico}
+\end{verbatim}
+
+  Dois níveis vizinhos com o mesmo destaque deixam de ser gradativos, e a
+  classe avisa. A lista inteira das chaves está no manual da classe.
 
   \chapter{Estrutura do trabalho}
 
@@ -576,6 +597,13 @@
     \source{COPPE/UFRJ.}
   \end{figure}
 
+  Três atalhos escrevem as fontes mais comuns: \verb|\fonteautor| (``Fonte:
+  Elaboração própria.'', texto que \verb|\ufrjsetup{ilustracoes/fonteautor=...}|
+  muda), \verb|\fonteadaptada[p.~3]{chave}| (``Fonte: Adaptado de
+  \ldots'') e \verb|\nota{...}|, a nota da ilustração, logo abaixo da fonte.
+  A NBR 14724:2024 pede um alinhamento só para todas as ilustrações;
+  \verb|\ufrjsetup{ilustracoes/alinhamento=centro}| o aplica a todas.
+
   Prefira formato vetorial --- PDF --- para desenho, gráfico e diagrama: ele não
   perde qualidade na ampliação e ocupa menos espaço. PNG e JPEG só para imagem
   que já nasceu em pixels, como fotografia ou captura de tela.
@@ -606,6 +634,10 @@
     \end{tabular}
     \source{Elaboração própria.}
   \end{table}
+
+  O ambiente \verb|tabelaibge| escreve essa forma sem que se pense nas
+  linhas: \verb|\begin{tabelaibge}{lcc}|, o cabeçalho, \verb|\ibgemeio| e os
+  dados; os filetes do alto e do fim saem sozinhos.
 
   O \textbf{quadro} é fechado por linhas em todas as bordas, e costuma trazer
   informação textual, não numérica. É o que mostra o \autoref{qua:exemplo} --- e
@@ -687,7 +719,12 @@
   \end{longquote}
 
   Repare que o recuo é de 4\,cm \emph{além} da margem. Como a margem esquerda é
-  de 3\,cm, o texto citado começa a 7\,cm da borda do papel.
+  de 3\,cm, o texto citado começa a 7\,cm da borda do papel. A NBR 10520:2023
+  admite outro recuo; \verb|\ufrjsetup{citacao/recuo=2cm}| o muda, de 1 a
+  4\,cm. O ambiente também tem nome em português, \verb|citacaolonga|.
+
+  Dentro da transcrição, a supressão é \verb|\supressao| (\supressao), o
+  acréscimo é \verb|\interpolacao{...}| e o erro do original, \verb|\sic|.
 
   \section{Citação de citação}
 
@@ -717,7 +754,21 @@
 \begin{verbatim}
 \cite[p.~45]{chave}
 \cite[p.~45, tradução nossa]{chave}
+\cite[p.~45, \traducaonossa]{chave}
+\cite[p.~45, \grifonosso]{chave}
 \end{verbatim}
+
+  Os comandos \verb|\traducaonossa|, \verb|\grifonosso| e \verb|\grifodoautor|
+  escrevem a expressão no idioma do trabalho.
+
+  \section{Notas de referência}
+
+  O sistema autor-data é o da \CoppeTeX, mas o Manual (4.1.2.1 e 4.1.2.2)
+  também admite as referências em nota de rodapé. \verb|\citenota[p.~10]{chave}|
+  põe a citação na nota: a primeira vez, com a referência completa; depois, com
+  as expressões latinas --- \emph{Ibid.}, \emph{Id.}, \emph{op.~cit.},
+  \emph{loc.~cit.} --- quando cabem, ou com o sobrenome em maiúsculas e o
+  ano.
 
   \chapter{Elaboração das referências}\label{cap:referencias}
 
