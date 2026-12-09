@@ -141,6 +141,19 @@ esquecido, biber não rodado) estão na tabela "Se der problema" do
 *No room for a new \write*, instale o pacote `morewrites` ou compile com
 `lualatex`.
 
+## Mudar a aparência sem mudar as regras
+
+Desde a 5.1 (branch `ideando`), `\ufrjsetup{...}`, no preâmbulo, muda o que o
+Manual deixa livre — forma do título do capítulo, destaque das seções, família
+de letra, fonte menor, recuo da citação, *et al.*, alinhamento das ilustrações —
+e cada chave tem como padrão a aparência da 5.0.2: quem não o usa não vê
+diferença nenhuma (o teste `rtu22` compara as duas versões). A mesma versão traz
+a errata, as expressões da NBR 10520:2023, as notas de referência com *Ibid.* e
+*op. cit.*, atalhos de fonte das ilustrações, a tabela do IBGE, folhas
+separadoras, referências por apêndice, a lombada e os tipos `mscprojeto`,
+`dscprojeto` e `relatorio`. As chaves estão comentadas no preâmbulo do
+`coppe-max-exemplo.tex`; tudo está no manual da classe (`ufrj.pdf`).
+
 ## Os manuais
 
 Cada distribuição traz, na pasta `manuais/` (e no projeto do Overleaf), os PDFs
