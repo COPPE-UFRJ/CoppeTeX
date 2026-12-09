@@ -101,6 +101,26 @@ A classe já carrega o biblatex com os estilos `ufrj` — não escreva
   `exemplo.bib`.
 - O backend é o **biber**, não o BibTeX.
 
+## Mudar a aparência sem mudar as regras
+
+O Manual fixa margens, espaçamento, ordem das folhas e numeração, mas deixa
+livres a forma do título do capítulo, o destaque de cada nível de seção, a
+família de letra e o recuo da citação longa. Mude-os com `\ufrjsetup`, no
+preâmbulo, logo depois do `\usepackage{ufrj-poli}`:
+
+```latex
+\ufrjsetup{capitulo/forma=filete, fonte/texto=lmodern}
+```
+
+Sem o `\ufrjsetup`, a aparência é a de sempre. As chaves mais usadas estão
+comentadas no preâmbulo do `poli-max-exemplo.tex`; a lista inteira, no manual da classe.
+
+A classe também traz a **errata** (ambiente `errata`), as expressões da citação
+(`\grifonosso`, `\traducaonossa`, `\supressao`), as **notas de referência**
+com *Ibid.* e *op. cit.* (`\citenota`), os atalhos de fonte das ilustrações
+(`\fonteautor`, `\fonteadaptada`, `\nota`), a tabela do IBGE (`tabelaibge`),
+as folhas separadoras de apêndices e anexos e a lombada (`\lombada`). Tudo está no manual da classe.
+
 ## Como compilar
 
 ```
