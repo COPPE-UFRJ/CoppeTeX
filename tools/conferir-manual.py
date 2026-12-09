@@ -80,6 +80,8 @@ PADRAO_LATEX = {
     # escreve
     "chapterautorefname", "sectionautorefname", "subsectionautorefname",
     "subsubsectionautorefname", "paragraphautorefname", "ttdefault", "string",
+    # os formatos do biblatex, trocados so dentro da nota de referencia
+    "mkbibdatelong", "mkbibdateshort", "mkbibnamefamily", "mkbibnameprefix",
 }
 
 # Ambientes internos do mecanismo de listas, nunca escritos a mao.
