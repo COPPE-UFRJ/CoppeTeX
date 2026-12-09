@@ -237,6 +237,11 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.0}{2026/10/29}{Equations follow the same option as the floats: numbered through the whole work by default, (1), (2), as in the only example, that of 5.7 of NBR 14724; within the chapter, (4.1), under numeracaoporcapitulo. The Manual (2.9) and the NBR ask only for the number in parentheses, on the right.}
 % \changes{v5.0}{2026/10/29}{Floats are numbered continuously through the whole work (Figura 1, 2, 3...), as 2.10 and 2.11 of the Manual and 5.8 of NBR 14724 ask: the number of order of occurrence in the text, and every example there is Figura 1, Quadro 1, Tabela 1. The new option numeracaoporcapitulo brings back the numbering within the chapter (Figura 4.1); numeracaocontinua names the default. It covers figure, table, quadro, the programs of listings, the algorithms of algorithm2e and the floats of newufrjfloat. Equations keep the chapter.}
 % \changes{v5.0}{2026/10/29}{The linha de pesquisa leaves the folha de rosto by default, and the new option linhanafolhaderosto brings it back. The body of the Manual does not list it among the elements of the folha de rosto; only the SiBI model carries it. researchline still records the value, and titlepageconcentrationarea and titlepagefield still fill the place without the option.}
+% \changes{v5.1.0}{2026/12/09}{New command ufrjsetup (ufrjconfigura) changes what the Manual leaves free: form of the chapter heading, emphasis of each heading level, heading family, cross-reference by section, text, heading and code font families, size of the smaller font, long-quote indent, et al. threshold, illustration alignment, appendix references. Every key defaults to the 5.0.2 behaviour (test rtu22).}
+% \changes{v5.1.0}{2026/12/09}{Citations (NBR 10520:2023): environment citacaolonga; grifonosso, grifodoautor, traducaonossa, supressao, interpolacao, sic, passim; citenota, reference notes with Ibid., Id., op. cit. and loc. cit. (4.1.2.2 of the Manual).}
+% \changes{v5.1.0}{2026/12/09}{Illustrations: fonteautor, fonteadaptada, nota (the note line below the source), environment tabelaibge; source unchanged.}
+% \changes{v5.1.0}{2026/12/09}{Errata (environment errata, erro), separator sheets for appendices and annexes, references per appendix (referenciasdoapendice) and the spine file (lombada, NBR 12225).}
+% \changes{v5.1.0}{2026/12/09}{New document types: mscprojeto and dscprojeto (research proposal, NBR 15287) and relatorio (technical report, NBR 10719, with reportnumber); none has an approval sheet.}
 % \changes{v5.0.2}{2026/12/08}{The manual tells how to convert the SiBI catalogue card, which does not embed its fonts, before including it: included as it comes, it breaks PDF/A-2b (ISO 19005-2, 6.2.11.4.1; \#172).}
 % \changes{v5.0.1}{2026/12/08}{The shared model of a work: ufrj.ins generates the five chapters (introducao, fundamentacao, proposta, avaliacao, conclusao), the appendix, the annex and referencias.bib that the units' starting documents (iniciomsc.tex, iniciodsc.tex, iniciottc.tex) include from capitulos/.}
 % \changes{v5.0.1}{2026/12/08}{The folha adicional gains a place: the new options folhaadicionalnofim (endcapesform) and semfolhaadicional (nocapesform) put it after the last page of the work or leave it out; folhaadicional (capesform), right after the folha de rosto, stays the default. A unit style can declare a closing sheet with the new ufrjdeclareendpage, typeset at end document after the folha adicional, without folio, in the last volume only and never in an exam.}
@@ -1177,14 +1182,25 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %     biblioteca, e por isso tem ficha e referência no alto dos resumos; a
 %     folha adicional traz só a ficha, porque os campos da Coleta CAPES são
 %     das teses e dissertações (3.1.2.1.2).
+%   \item[\texttt{mscprojeto}, \texttt{dscprojeto}] Projeto de pesquisa de
+%     mestrado ou de doutorado, na forma da NBR 15287 (5.1). Capa, folha de
+%     rosto com ``Projeto de Pesquisa de Mestrado apresentado ao Programa
+%     \ldots'', resumo, sumário, texto e referências. \textbf{Sem folha de
+%     aprovação}: o projeto não tem banca, e o |\frontmatter| não a compõe.
+%   \item[\texttt{relatorio}] Relatório técnico, na forma da NBR 10719 (5.1).
+%     Não confere grau: a natureza diz de que Programa ele é e, com
+%     |\reportnumber{ES-123/2026}| (ou |\numerorelatorio|), o número dele na
+%     série --- ``Relatório Técnico ES-123/2026 do Programa de Pós-Graduação em
+%     \ldots''; o alto do resumo termina em ``apresentado à UFRJ''. Sem folha de
+%     aprovação.
 % \end{description}
 %
-% \textbf{Os dois exames e o seminário não levam folha adicional da Coleta
+% \textbf{Os dois exames, o seminário, os dois projetos e o relatório não levam folha adicional da Coleta
 % CAPES, nem ficha catalográfica, nem a referência no alto dos resumos}: eles
 % não são depositados na biblioteca, e essas três coisas só cabem a
 % trabalho que entra no acervo.
 %
-% Os cinco funcionam em qualquer um dos idiomas da seção seguinte. O nome do
+% Todos funcionam em qualquer um dos idiomas da seção seguinte. O nome do
 % tipo de trabalho na capa, na folha de rosto e na folha de aprovação sai
 % sempre em português, qualquer que seja o idioma de redação --- é a
 % identidade institucional, fixada na seção~4 da Norma COPPE --- e a
@@ -1650,7 +1666,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % |\ourtranslation| & |\traducaonossa| \\
 % |\suppression| & |\supressao| \\
 % |\interpolation| & |\interpolacao| \\
-% |\notecite| & |\citenota| \\
+% |\referencenote| & |\citenota| \\
 % |\sourceauthor|, |\cpsourceauthor| & |\fonteautor|, |\cpfonteautor| \\
 % |\sourceadapted|, |\cpsourceadapted| & |\fonteadaptada|, |\cpfonteadaptada| \\
 % |\cpnote| & |\nota|, |\cpnota| \\
@@ -1660,6 +1676,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % |\annexessheet| & |\folhadeanexos| \\
 % |\appendixreferences| & |\referenciasdoapendice| \\
 % |\spine| & |\lombada| \\
+% |\reportnumber| & |\numerorelatorio| \\
 % \hline
 % \multicolumn{2}{@{}l@{}}{\itshape Os três em que o código está no nome em português} \\
 % |\listofframes| & |\listofquadros| \\
@@ -2432,6 +2449,239 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % da segunda compilação em qualquer editor; o |latexmk| e o Overleaf também o
 % rodam. A opção |semmakeindex| desliga isso.
 %
+% \section{Mudar a aparência sem mudar as regras: \texttt{\textbackslash ufrjsetup}}\label{sec:ufrjsetup}
+%
+% O Manual fixa muita coisa --- margens, espaçamento, a ordem das folhas, a
+% numeração progressiva, o sumário --- e deixa outras livres: a forma do título
+% do capítulo, o destaque de cada nível de seção, a família de letra, o recuo da
+% citação longa. Até a 5.0 mudar uma dessas obrigava a mexer no código da
+% classe. Desde a 5.1 há um comando só para isso.
+%
+% \DescribeMacro{\ufrjsetup}
+% \DescribeMacro{\ufrjconfigura}
+% \DescribeMacro{\chapterform}
+% \DescribeMacro{\estilodocapitulo}
+% |\ufrjsetup{chave=valor, ...}|, no preâmbulo, quantas vezes quiser. Cada chave
+% tem um valor \textbf{padrão}, e o padrão é sempre o que a classe fazia até a
+% 5.0.2: um trabalho que não chama |\ufrjsetup| sai idêntico, letra por letra (o
+% teste |rtu22| confere isso a cada mudança). Um valor fora da lista vira aviso,
+% e fica o valor de antes; uma chave que não existe é erro. |\chapterform{filete}|
+% (ou |\estilodocapitulo|) é o atalho de |\ufrjsetup{capitulo/forma=filete}|.
+%
+% \begin{center}
+% \small
+% \begin{tabular}{@{}lll@{}}
+% \textbf{Chave} & \textbf{Valores} & \textbf{Padrão} \\
+% \hline
+% |capitulo/forma| & |linha|, |numeroacima|, |filete|, |numerofilete| & |linha| \\
+% |capitulo/destaque| & |negrito|, |normal| & |negrito| \\
+% |capitulo/antes| & de 0 a 2\,cm & 10\,pt \\
+% |secao/destaque| & |normal|, |negrito|, |italico|, |negritoitalico|, |versalete| & |normal| \\
+% |subsecao/destaque| & os mesmos & |negrito| \\
+% |subsubsecao/destaque| & os mesmos & |negritoitalico| \\
+% |quinaria/destaque| & os mesmos & |italico| \\
+% |remissao| & |capitulo|, |secao| & |capitulo| \\
+% |fonte/texto| & |lmsans|, |lmodern|, |tgheros|, |tgtermes|, |libertinus| & |lmsans| \\
+% |fonte/titulos| & |texto|, |lmsans|, |lmodern|, |tgheros|, |tgtermes| & |texto| \\
+% |fonte/codigo| & |lmtt|, |inconsolata|, |sourcecodepro| & |lmtt| \\
+% |fonte/menor| & |10pt|, |11pt| & |10pt| \\
+% |citacao/recuo| & de 1 a 4\,cm & 4\,cm \\
+% |citacao/etal| & 2 a 10, ou |nunca| & 4 \\
+% |notas/expressoes| & |sim|, |nao| & |sim| \\
+% |ilustracoes/fonteautor| & um texto & ``Elaboração própria.'' \\
+% |ilustracoes/alinhamento| & |livre|, |centro|, |esquerda| & |livre| \\
+% |apendices/referencias| & |juntas|, |separadas| & |juntas| \\
+% |apendices/separadoranosumario| & |sim|, |nao| & |sim| \\
+% \hline
+% \end{tabular}
+% \end{center}
+%
+% \subsection{Títulos}
+%
+% \textbf{A forma do capítulo.} |linha| é o de sempre: o indicativo e o título na
+% mesma linha, em caixa alta. |numeroacima| põe o indicativo numa linha e o
+% título na de baixo; |filete| traça uma linha fina sob o título; |numerofilete|
+% faz os dois. |capitulo/antes| é o espaço acima do título. O que \textbf{não}
+% muda, em nenhuma forma: a caixa alta do capítulo e da seção, o alinhamento à
+% esquerda, o indicativo separado por um espaço, a página nova --- isso é da 2.6
+% do Manual e da NBR 6024.
+%
+% \textbf{O destaque de cada nível.} A 2.6 pede destaque \emph{gradativo}: o
+% leitor tem de distinguir um nível do seguinte pela aparência. Você escolhe o
+% destaque; a caixa continua a da norma. Se dois níveis vizinhos ficarem com o
+% mesmo destaque, a classe avisa --- não proíbe, porque capítulo e seção já se
+% distinguem pela página nova. O sumário acompanha: cada linha sai com o destaque
+% do seu nível, como a NBR 6027 manda.
+%
+% \textbf{Remissão.} A NBR 6024 só tem \emph{seções} --- primária, secundária
+% \ldots{} --- e a NBR 14724:2024 escreve ``Seção 3'' mesmo para um capítulo. Com
+% |remissao=secao| o |\autoref| escreve ``Seção'' em todos os níveis, no idioma
+% do trabalho. O padrão, |capitulo|, escreve ``Capítulo 3'' e ``Seção 3.1'', como
+% até aqui.
+%
+% \subsection{Família de letra e a fonte menor}
+%
+% A lista é \textbf{fechada}: só famílias vetoriais, que o PDF/A embute e que o
+% veraPDF aprova. |lmsans| é a de sempre (Latin Modern sem serifa); |lmodern| é a
+% com serifa, a mesma da opção |comserifa|; |tgheros| e |tgtermes| são as TeX
+% Gyre que imitam a Helvetica e a Times; |libertinus|, a Libertinus. A matemática
+% fica na Latin Modern em todas. Um pacote de fonte que não esteja instalado
+% vira aviso, e o texto continua na Latin Modern. |fonte/titulos| põe os títulos
+% numa família diferente da do texto; |fonte/codigo|, as listagens.
+%
+% |fonte/menor| é o tamanho da ``fonte menor e uniforme'' da 2.2(b) --- citação
+% longa, notas de rodapé, número da folha, legendas, fontes e notas das
+% ilustrações, legenda dos algoritmos. |10pt| é o de sempre; |11pt| sobe todos
+% esses lugares juntos, para que continuem uniformes.
+%
+% \subsection{Citações}\label{sec:citacoes51}
+%
+% \DescribeEnv{citacaolonga}
+% O ambiente |longquote| em português. Não se chama |citacao| porque |\citacao|
+% já é o comando da citação \emph{curta}, entre aspas. O recuo, de 4\,cm, muda
+% com |citacao/recuo| (de 1 a 4\,cm, como a NBR 10520:2023 permite).
+%
+% \DescribeMacro{\emphasisadded}
+% \DescribeMacro{\grifonosso}
+% \DescribeMacro{\authorsemphasis}
+% \DescribeMacro{\grifodoautor}
+% \DescribeMacro{\ourtranslation}
+% \DescribeMacro{\traducaonossa}
+% As expressões que a NBR 10520:2023 põe depois da chamada, para usar no
+% pós-nota: |\citep[p.~5, \grifonosso]{x}| dá ``(Silva, 2020, p.~5, grifo
+% nosso)''. Saem no idioma do trabalho.
+%
+% \DescribeMacro{\suppression}
+% \DescribeMacro{\supressao}
+% \DescribeMacro{\interpolation}
+% \DescribeMacro{\interpolacao}
+% \DescribeMacro{\sic}
+% \DescribeMacro{\passim}
+% Dentro da transcrição: |\supressao| escreve [\ldots], |\interpolacao{texto}|
+% põe o acréscimo entre colchetes, |\sic| marca o erro do original e |\passim|,
+% ``em vários trechos''.
+%
+% \textbf{Et al.} Com quatro autores ou mais, a chamada sai com o primeiro e
+% \emph{et al.} (o padrão). |citacao/etal=3| passa a abreviar a partir de três;
+% |nunca| cita todos. Só a chamada muda: a lista de referências continua com
+% todos os autores.
+%
+% \DescribeMacro{\referencenote}
+% \DescribeMacro{\citenota}
+% O sistema de \textbf{notas de referência} (4.1.2.1 e 4.1.2.2 do Manual):
+% |\citenota[p.~10]{x}| põe a citação numa nota de rodapé. Na primeira vez que a
+% obra aparece, a nota traz a referência completa; depois, a forma curta, com o
+% sobrenome em maiúsculas --- ``SILVA, 2020, p.~10.'' --- ou, com
+% |notas/expressoes=sim| (o padrão), as expressões latinas: \emph{Ibid.} (a mesma
+% obra da nota anterior), \emph{Id.} (o mesmo autor, outra obra), \emph{op.
+% cit.} (obra já citada, não logo antes) e \emph{loc. cit.} (o mesmo trecho). O
+% Manual só as admite na mesma folha da citação a que se referem, e a classe
+% segue isso. |notas/expressoes=nao| usa sempre a forma curta.
+%
+% \subsection{Ilustrações}
+%
+% \DescribeMacro{\sourceauthor}
+% \DescribeMacro{\fonteautor}
+% \DescribeMacro{\cpsourceauthor}
+% \DescribeMacro{\cpfonteautor}
+% A fonte da ilustração que você mesmo fez: ``Fonte: Elaboração própria.''. O
+% texto muda com |ilustracoes/fonteautor={Elaborado pelo autor.}|.
+%
+% \DescribeMacro{\sourceadapted}
+% \DescribeMacro{\fonteadaptada}
+% \DescribeMacro{\cpsourceadapted}
+% \DescribeMacro{\cpfonteadaptada}
+% |\fonteadaptada[p.~3]{chave}| escreve ``Fonte: Adaptado de Silva (2020, p.~3).''.
+%
+% \DescribeMacro{\cpnote}
+% \DescribeMacro{\cpnota}
+% \DescribeMacro{\nota}
+% A nota da ilustração, depois da fonte, no mesmo corpo: ``Nota: \ldots''.
+%
+% Os três chamam |\cpsource| por dentro, e |\source| e |\fonte| continuam como
+% eram. Como |\source| e |\fonte|, os nomes curtos só existem se nenhum pacote os
+% tiver tomado antes; os nomes com |cp| existem sempre.
+%
+% \textbf{Alinhamento.} A NBR 14724:2024 pede que as ilustrações tenham um
+% alinhamento só. |ilustracoes/alinhamento=centro| (ou |esquerda|) aplica o
+% mesmo a todos os flutuantes; o padrão, |livre|, deixa cada um como você
+% escreveu.
+%
+% \DescribeEnv{tabelaibge}
+% \DescribeMacro{\ibgemidrule}
+% \DescribeMacro{\ibgemeio}
+% A tabela das Normas de Apresentação Tabular do IBGE, que a 2.11 do Manual
+% manda seguir: um filete no alto, um depois do cabeçalho (|\ibgemeio|), um no
+% fim, nenhum filete vertical e as laterais abertas. O argumento é o das colunas,
+% como no |tabular|:
+%
+% \begin{verbatim}
+%   \begin{table}[ht]
+%     \caption{Uma tabela}
+%     \begin{tabelaibge}{lr}
+%       Item & Valor \\ \ibgemeio
+%       A    & 1     \\
+%     \end{tabelaibge}
+%     \fonteautor
+%   \end{table}
+% \end{verbatim}
+%
+% \subsection{Errata}
+%
+% \DescribeEnv{errata}
+% \DescribeMacro{\erratum}
+% \DescribeMacro{\erro}
+% Elemento pré-textual opcional (3.1.2 do Manual), logo depois do |\maketitle| e
+% antes do |\frontmatter|. Sai com o título ``Errata'', a referência do trabalho
+% no alto e uma tabela de quatro colunas, uma linha por erro:
+%
+% \begin{verbatim}
+%   \maketitle
+%   \begin{errata}
+%     \erro{12}{3}{auteração}{alteração}
+%   \end{errata}
+%   \frontmatter
+% \end{verbatim}
+%
+% Os quatro argumentos são a folha, a linha, o que está escrito e o que se deve
+% ler.
+%
+% \subsection{Apêndices, anexos e lombada}
+%
+% \DescribeMacro{\appendicessheet}
+% \DescribeMacro{\folhadeapendices}
+% \DescribeMacro{\annexessheet}
+% \DescribeMacro{\folhadeanexos}
+% A folha separadora: uma página com ``APÊNDICES'' (ou ``ANEXOS'') no centro,
+% logo depois do |\appendix| (ou do |\annex|). Entra no sumário; com
+% |apendices/separadoranosumario=nao|, não.
+%
+% \DescribeMacro{\appendixreferences}
+% \DescribeMacro{\referenciasdoapendice}
+% A NBR 14724:2024 admite que um apêndice traga as suas próprias referências.
+% Com |apendices/referencias=separadas|, cada apêndice e cada anexo guarda o que
+% foi citado nele; |\referenciasdoapendice|, no fim dele, compõe essa lista; e a
+% lista geral do |\printbibliography| fica só com o que foi citado no texto
+% principal. O padrão, |juntas|, é uma lista só, como sempre.
+%
+% \DescribeMacro{\spine}
+% \DescribeMacro{\lombada}
+% |\lombada[3cm]|, no preâmbulo, faz a classe escrever, ao fim da compilação, o
+% arquivo \meta{nome}\texttt{-lombada.tex}: um documento à parte, da largura dada
+% (2\,cm sem o argumento) e da altura da folha A4, com o nome do autor, o título,
+% o volume (se houver mais de um) e o ano, no sentido do comprimento, como a NBR
+% 12225 pede. Compile-o à parte para a gráfica; ele não entra no PDF do depósito,
+% que é digital.
+%
+% \subsection{Os tipos novos}
+%
+% \DescribeMacro{\reportnumber}
+% \DescribeMacro{\numerorelatorio}
+% As opções |mscprojeto|, |dscprojeto| e |relatorio| estão na
+% seção~\ref{sec:opcoes}. |\reportnumber{ES-123/2026}| dá o número do relatório
+% técnico na série do Programa; sem ele, a natureza só diz ``Relatório Técnico
+% do Programa \ldots''.
+%
 % \section{Os pacotes que a classe carrega}\label{sec:pacotes}
 %
 % A classe carrega trinta e cinco pacotes. \textbf{Não recarregue nenhum deles}
@@ -3194,50 +3444,58 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % Coleta da lista de símbolos& |\makelosymbols|        & 112 \\
 % Coleta das abreviaturas      & |\makeloabbreviations|  & 113 \\
 % Flutuante criado pelo autor  & |\newufrjfloat|        & 119 \\
-% Título                     & |\title|                & 128 \\
-% Título no estrangeiro      & |\foreigntitle|         & 129 \\
-% Autor                        & |\author|               & 133 \\
-% Orientação              & |\advisor|              & 137 \\
-% Coorientação            & |\coadvisor|            & 143 \\
-% Banca                        & |\examiner|             & 153 \\
-% Programa                     & |\department|           & 159 \\
-% Data do depósito           & |\date|                 & 160 \\
-% Data da defesa               & |\approvaldate|        & 164 \\
-% Palavras-chave               & |\keyword|              & 167 \\
-% Área de concentração  & |\concentrationarea|     & 191 \\
+% Título                     & |\title|                & 157 \\
+% Título no estrangeiro      & |\foreigntitle|         & 158 \\
+% Autor                        & |\author|               & 162 \\
+% Orientação              & |\advisor|              & 166 \\
+% Coorientação            & |\coadvisor|            & 172 \\
+% Banca                        & |\examiner|             & 182 \\
+% Programa                     & |\department|           & 188 \\
+% Data do depósito           & |\date|                 & 189 \\
+% Data da defesa               & |\approvaldate|        & 193 \\
+% Palavras-chave               & |\keyword|              & 196 \\
+% Área de concentração  & |\concentrationarea|     & 220 \\
 % Linha de pesquisa            & |\researchline|        & 53 \\
-% Coleta CAPES                 & |\productiontype|         & 192 \\
-% Projeto vinculado            & |\linkedproject|     & 193 \\
-% Nome do projeto              & |\projectname|          & 194 \\
-% Agência de fomento         & |\fundingagency|       & 195 \\
-% Ficha catalográfica        & |\catalogcard|   & 200 \\
-% Capa e folha de rosto        & |\maketitle|            & 205 \\
-% Parte pré-textual          & |\frontmatter|          & 207 \\
-% Dedicatória                & |\dedication|           & 208 \\
+% Coleta CAPES                 & |\productiontype|         & 221 \\
+% Projeto vinculado            & |\linkedproject|     & 222 \\
+% Nome do projeto              & |\projectname|          & 223 \\
+% Agência de fomento         & |\fundingagency|       & 224 \\
+% Ficha catalográfica        & |\catalogcard|   & 229 \\
+% Capa e folha de rosto        & |\maketitle|            & 234 \\
+% Parte pré-textual          & |\frontmatter|          & 236 \\
+% Dedicatória                & |\dedication|           & 237 \\
 % Resumo                       & |abstract|              & 226 \\
 % Abstract                     & |foreignabstract|       & 242 \\
 % Listas pré-textuais        & |\listoffigures| \dots  & 282 \\
-% Sumário                    & |\tableofcontents|      & 215 \\
-% Parte textual                & |\mainmatter|           & 298 \\
-% Símbolo                    & |\symbl|                & 366 \\
+% Sumário                    & |\tableofcontents|      & 244 \\
+% Parte textual                & |\mainmatter|           & 332 \\
+% Símbolo                    & |\symbl|                & 400 \\
 % Citação longa           & |longquote|             & 390 \\
-% Fonte da ilustração     & |\source|               & 457 \\
+% Fonte da ilustração     & |\source|               & 491 \\
 % Quadro                       & |quadro|                & 492 \\
-% Bibliografia                 & |\printbibliography|    & 947 \\
-% Código no texto            & |\pythoninline|         & 1095 \\
-% Código Java no texto       & |\javainline|           & 1132 \\
-% Sigla declarada              & |\defineacronym|             & 1468 \\
-% Sigla usada                  & |\useacronym|                & 1471 \\
-% Abreviatura                  & |\abbrev|               & 1465 \\
-% Parte pós-textual          & |\backmatter|           & 1477 \\
-% Apêndices                  & |\appendix|             & 1493 \\
-% Anexos                       & |\annex|                & 1505 \\
+% Bibliografia                 & |\printbibliography|    & 981 \\
+% Código no texto            & |\pythoninline|         & 1129 \\
+% Código Java no texto       & |\javainline|           & 1166 \\
+% Sigla declarada              & |\defineacronym|             & 1579 \\
+% Sigla usada                  & |\useacronym|                & 1582 \\
+% Abreviatura                  & |\abbrev|               & 1576 \\
+% Parte pós-textual          & |\backmatter|           & 1588 \\
+% Apêndices                  & |\appendix|             & 1553 \\
+% Anexos                       & |\annex|                & 1554 \\
 % Glossário automático        & |\makeglossarylist|     & 71 \\
+% Aparência (5.1)             & |\ufrjsetup|            & 126 \\
+% Errata                       & |\erro|                 & 249 \\
+% Expressão da citação        & |\grifonosso|           & 1502 \\
+% Nota de referência           & |\citenota|             & 146 \\
+% Fonte: elaboração própria  & |\fonteautor|           & 1514 \\
+% Fonte: adaptado de           & |\fonteadaptada|        & 1515 \\
+% Tabela do IBGE               & |\ibgemeio|             & 1534 \\
+% Folha separadora             & |\folhadeapendices|     & 1553 \\
 % Termo do glossário          & |\glossaryterm|         & 67 \\
 % Glossário                    & |\printglossarylist|    & 68 \\
-% Entrada do índice            & |\index|                & 409 \\
-% Índice                       & |\printindex|           & 1371 \\
-% Colófon                    & |\ufrjfinalpage|    & 1524 \\
+% Entrada do índice            & |\index|                & 443 \\
+% Índice                       & |\printindex|           & 1405 \\
+% Colófon                    & |\ufrjfinalpage|    & 1635 \\
 % \end{tabular}
 % \end{center}
 %
@@ -3798,6 +4056,8 @@ mscexam  & \textbackslash documentclass[mscexam]\{ufrj\} & \pre & M.Sc.\ qualify
 dscexam  & \textbackslash documentclass[dscexam]\{ufrj\} & \pre & D.Sc.\ qualifying exam. Same. \\
 mscsem   & \textbackslash documentclass[mscsem]\{ufrj\}  & \pre & M.Sc.\ seminar, a requirement of some Programas and \emph{not} a qualifying exam. Same three omissions: it is not deposited. \\
 grad     & \textbackslash documentclass[grad]\{ufrj\}    & \pre & Undergraduate work (TCC; ``Projeto de Graduação'' with \texttt{ufrj-poli}), presented to a Course: the title conferred is the course's, and the additional sheet carries only the catalog card, without the CAPES fields. \\
+mscprojeto, dscprojeto & \textbackslash documentclass[dscprojeto]\{ufrj\} & \pre & Research proposal (NBR 15287). Not deposited, no approval sheet. \\
+relatorio & \textbackslash documentclass[relatorio]\{ufrj\} & \pre & Technical report (NBR 10719). No degree, no approval sheet; \texttt{\textbackslash reportnumber\{ES-123/2026\}} gives its number in the series. \\
 \midrule
 
 \multicolumn{4}{@{}l@{}}{\normalfont\bfseries\small CLASS OPTIONS --- writing
@@ -3938,6 +4198,10 @@ brazilianabstract & \textbackslash begin\{brazilianabstract\} ... & \doc & Third
 \textbackslash fonte & \textbackslash fonte\{Elaboração própria.\} & \doc & The same command, Portuguese name. \\
 \textbackslash cpsource & \textbackslash cpsource\{...\} & \doc & Clash-safe alias, always available. \\
 \textbackslash cpfonte & \textbackslash cpfonte\{...\} & \doc & Likewise. \\
+\textbackslash sourceauthor & \textbackslash fonteautor & \doc & ``Source: Prepared by the author.'' in the work's language (5.1). \\
+\textbackslash sourceadapted & \textbackslash fonteadaptada[p.~3]\{key\} & \doc & ``Source: Adapted from Surname (2020, p.~3).'' \\
+\textbackslash cpnote & \textbackslash nota\{...\} & \doc & The note line, below the source. \\
+tabelaibge & \textbackslash begin\{tabelaibge\}\{lr\} ... & \doc & IBGE table: three horizontal rules, none vertical; \texttt{\textbackslash ibgemeio} after the header. \\
 quadro & \textbackslash begin\{quadro\}[ht] ... & \doc & A float framed on all sides. Behaves like \texttt{figure}. \\
 python & \textbackslash begin\{python\}[caption=\{...\}] & \doc & Python listing, syntax-highlighted, caption on top. \\
 java, xml, html, prolog & \textbackslash begin\{java\}[...] ... & \doc & The same, for those languages. \\
@@ -3970,6 +4234,17 @@ longquote & \textbackslash begin\{longquote\} ... & \doc & Quotation over three 
 \textbackslash cite[p.~45] & \textbackslash cite[p.~45, our translation]\{key\} & \doc & Page, and any note, in the optional argument. \\
 \textbackslash citepapud & \textbackslash citepapud[45]\{Original\}\{1953\}\{key-read\} & \doc & Citation of a citation (4.1.2.2.1). \textbf{Three} mandatory arguments: the original author and year, which are printed as text, and the key of the work you actually read, which is the only one that enters the list. Also \texttt{\textbackslash citetapud}. \\
 \textbackslash nocite & \textbackslash nocite\{key\} & \doc & Into the list without citing in the text. \\
+\textbackslash referencenote & \textbackslash citenota[p.~10]\{key\} & \doc & Reference note (5.1): full reference the first time, then Ibid., Id., op.~cit., loc.~cit.\ or the short form. \\
+\textbackslash emphasisadded & \textbackslash citep[p.~5, \textbackslash grifonosso]\{key\} & \doc & ``emphasis added''; also \texttt{\textbackslash grifodoautor}, \texttt{\textbackslash traducaonossa}, \texttt{\textbackslash supressao}, \texttt{\textbackslash interpolacao\{\}}, \texttt{\textbackslash sic}. \\
+citacaolonga & \textbackslash begin\{citacaolonga\} ... & \doc & Portuguese name of \texttt{longquote}. \\
+\midrule
+
+\multicolumn{4}{@{}l@{}}{\normalfont\bfseries\small APPEARANCE AND OPTIONAL ELEMENTS (5.1)}\\[2pt]
+\textbackslash ufrjsetup & \textbackslash ufrjsetup\{capitulo/forma=filete\} & \pre & Changes what the Manual leaves free: chapter form, heading emphasis, fonts, smaller size, quote indent, et al., alignment. Every default is the 5.0.2 look. \\
+errata & \textbackslash begin\{errata\} \textbackslash erro\{12\}\{3\}\{x\}\{y\} & \doc & Errata sheet, after \texttt{\textbackslash maketitle}. \\
+\textbackslash appendicessheet & \textbackslash folhadeapendices & \doc & Separator sheet ``APÊNDICES''; also \texttt{\textbackslash folhadeanexos}. \\
+\textbackslash appendixreferences & \textbackslash referenciasdoapendice & \doc & References of one appendix, with \texttt{apendices/referencias=separadas}. \\
+\textbackslash spine & \textbackslash lombada[3cm] & \pre & Writes \texttt{\textbackslash jobname-lombada.tex}, the spine (NBR 12225). \\
 
 \end{longtable}
 
@@ -9435,11 +9710,13 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % ajusta entre 1 e 4 cm.
 \newenvironment{citacaolonga}[1][default]%
   {\begin{longquote}[#1]}{\end{longquote}}
-% As expressoes da 10520:2023, para o pos-nota da citacao:
+% As expressoes da 10520:2023, para o pos-nota da citacao, no idioma do
+% TRABALHO (\ufrjmainstring): dentro da chamada o biblatex pode estar no
+% idioma da obra citada.
 % \cite[p.~5, \emphasisadded]{x}. No idioma corrente.
-\newcommand\emphasisadded{\ufrjstring{emphasisadded}}
-\newcommand\authorsemphasis{\ufrjstring{authorsemphasis}}
-\newcommand\ourtranslation{\ufrjstring{ourtranslation}}
+\newcommand\emphasisadded{\ufrjmainstring{emphasisadded}}
+\newcommand\authorsemphasis{\ufrjmainstring{authorsemphasis}}
+\newcommand\ourtranslation{\ufrjmainstring{ourtranslation}}
 % Supressao e interpolacao, entre colchetes; [sic] depois de um erro do
 % original (nota 7 do Manual).
 \newcommand\suppression{\textup{[\ldots]}}
@@ -9503,7 +9780,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
               \let\mkbibdateshort\ufrj@abntdate}
              {\thefield{entrytype}}}}}}
 \newtoggle{ufrj@semposnota}
-\DeclareCiteCommand{\notecite}[\mkbibfootnote]
+\DeclareCiteCommand{\referencenote}[\mkbibfootnote]
   {\global\togglefalse{ufrj@semposnota}\usebibmacro{prenote}}
   {\usebibmacro{citeindex}\usebibmacro{ufrj:nota}}
   {\multicitedelim}
@@ -9512,12 +9789,12 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %
 % --- Ilustracoes (grupo D) ------------------------------------------------------
 % Os atalhos chamam \cpsource por dentro: o \source nao e redefinido.
-\newcommand*\ufrj@ilustr@autor{\ufrjstring{selfmade}}
+\newcommand*\ufrj@ilustr@autor{\ufrjmainstring{selfmade}}
 \newcommand\cpsourceauthor{\cpsource{\ufrj@ilustr@autor}}
 \newcommand\cpsourceadapted[2][]{%
-  \cpsource{\ufrjstring{adaptedfrom}\space\textcite[#1]{#2}.}}
+  \cpsource{\ufrjmainstring{adaptedfrom}\space\textcite[#1]{#2}.}}
 % A nota da ilustracao: depois da fonte, no mesmo estilo, sem espaco a mais.
-\newcommand\cpnote[1]{\ufrj@linhailustracao{}{\ufrjstring{note}}{#1}}
+\newcommand\cpnote[1]{\ufrj@linhailustracao{}{\ufrjmainstring{note}}{#1}}
 % Alinhamento unico (NBR 14724:2024). `livre' e o de hoje: cada flutuante
 % fica como o autor escreveu. `centro'/`esquerda' entram no comeco de TODO
 % flutuante, pelo \@floatboxreset do LaTeX.
@@ -9542,14 +9819,14 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % corpo em quatro colunas. Nao entra no sumario.
 \newenvironment{errata}{%
   \ufrj@ordem{2}{errata}{\string\begin{errata}}%
-  \chapter*{\ufrjstring{errata}}%
+  \chapter*{\ufrjmainstring{errata}}%
   \thispagestyle{empty}%
   {\@ufrjrefresumotrue\ufrj@refresumo}%
   \par\noindent
   \begin{tabular}{@{}p{.12\linewidth}p{.1\linewidth}p{.35\linewidth}p{.35\linewidth}@{}}
   \toprule
-  \textbf{\ufrjstring{erratasheet}} & \textbf{\ufrjstring{erratline}} &
-  \textbf{\ufrjstring{erratwhere}} & \textbf{\ufrjstring{erratread}}\\
+  \textbf{\ufrjmainstring{erratasheet}} & \textbf{\ufrjmainstring{erratline}} &
+  \textbf{\ufrjmainstring{erratwhere}} & \textbf{\ufrjmainstring{erratread}}\\
   \midrule}%
   {\bottomrule\end{tabular}\par}
 \newcommand\erratum[4]{#1 & #2 & #3 & #4\\}
@@ -9567,8 +9844,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
     \addcontentsline{toc}{chapter}{\protect\numberline{}#1}%
   \fi
   \clearpage}
-\newcommand\appendicessheet{\ufrj@folhaseparadora{\ufrjstring{appendices}}}
-\newcommand\annexessheet{\ufrj@folhaseparadora{\ufrjstring{annexes}}}
+\newcommand\appendicessheet{\ufrj@folhaseparadora{\ufrjmainstring{appendices}}}
+\newcommand\annexessheet{\ufrj@folhaseparadora{\ufrjmainstring{annexes}}}
 %
 % --- Referencias dentro do apendice (NBR 14724:2024) -----------------------------
 % Com apendices/referencias=separadas, cada apendice e cada anexo abre um
@@ -9801,12 +10078,13 @@ postamble
 \let\traducaonossa\ourtranslation
 \let\supressao\suppression
 \let\interpolacao\interpolation
-\let\citenota\notecite
+\let\citenota\referencenote
 \let\erro\erratum
 \let\folhadeapendices\appendicessheet
 \let\folhadeanexos\annexessheet
 \let\referenciasdoapendice\appendixreferences
 \let\lombada\spine
+\let\numerorelatorio\reportnumber
 % As listagens de programa
 \let\estilojava\javastyle
 \let\javaembutido\javainline
