@@ -241,6 +241,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.1.0}{2026/12/09}{Citations (NBR 10520:2023): environment citacaolonga; grifonosso, grifodoautor, traducaonossa, supressao, interpolacao, sic, passim; citenota, reference notes with Ibid., Id., op. cit. and loc. cit. (4.1.2.2 of the Manual).}
 % \changes{v5.1.0}{2026/12/09}{Illustrations: fonteautor, fonteadaptada, nota (the note line below the source), environment tabelaibge; source unchanged.}
 % \changes{v5.1.0}{2026/12/09}{Errata (environment errata, erro), separator sheets for appendices and annexes, references per appendix (referenciasdoapendice) and the spine file (lombada, NBR 12225).}
+% \changes{v5.1.0}{2026/12/09}{Keys sumario/negrito, sumario/italico, sumario/caixa and sumario/familia turn off, in the table of contents only, each aspect that follows the headings (NBR 6027:2012 6.2 only recommends it; the Manual 2.6 requires it, hence a warning).}
 % \changes{v5.1.0}{2026/12/09}{New document types: mscprojeto and dscprojeto (research proposal, NBR 15287) and relatorio (technical report, NBR 10719, with reportnumber); none has an approval sheet.}
 % \changes{v5.0.2}{2026/12/08}{The manual tells how to convert the SiBI catalogue card, which does not embed its fonts, before including it: included as it comes, it breaks PDF/A-2b (ISO 19005-2, 6.2.11.4.1; \#172).}
 % \changes{v5.0.1}{2026/12/08}{The shared model of a work: ufrj.ins generates the five chapters (introducao, fundamentacao, proposta, avaliacao, conclusao), the appendix, the annex and referencias.bib that the units' starting documents (iniciomsc.tex, iniciodsc.tex, iniciottc.tex) include from capitulos/.}
@@ -2492,6 +2493,10 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % |ilustracoes/alinhamento| & |livre|, |centro|, |esquerda| & |livre| \\
 % |apendices/referencias| & |juntas|, |separadas| & |juntas| \\
 % |apendices/separadoranosumario| & |sim|, |nao| & |sim| \\
+% |sumario/negrito| & |sim|, |nao| & |sim| \\
+% |sumario/italico| & |sim|, |nao| & |sim| \\
+% |sumario/caixa| & |sim|, |nao| & |sim| \\
+% |sumario/familia| & |sim|, |nao| & |sim| \\
 % \hline
 % \end{tabular}
 % \end{center}
@@ -2512,6 +2517,19 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % mesmo destaque, a classe avisa --- não proíbe, porque capítulo e seção já se
 % distinguem pela página nova. O sumário acompanha: cada linha sai com o destaque
 % do seu nível, como a NBR 6027 manda.
+%
+% \textbf{O sumário.} Cada linha do sumário sai com a grafia do título do seu
+% nível no corpo --- negrito, itálico, caixa alta ou versalete, família ---, e
+% acompanha o que você mudar acima. É o que a 2.6 do Manual manda (``No
+% sumário, as seções devem ser grafadas conforme apresentadas no corpo do
+% trabalho''); a NBR 6027:2012 (6.2), que na edição de 2003 também mandava,
+% passou a só recomendar. Por isso cada aspecto se desliga à parte, só no
+% sumário: |sumario/negrito=nao| tira o negrito, |sumario/italico=nao| o
+% itálico, |sumario/caixa=nao| a caixa alta (e o versalete) dos níveis 1 e 2, e
+% |sumario/familia=nao| põe o sumário na família do texto quando os títulos
+% usam outra (|fonte/titulos|). O padrão, |sim| nos quatro, é o de sempre;
+% desligar qualquer um gera um aviso lembrando a 2.6. O corpo do sumário, o
+% pontilhado e o alinhamento não mudam.
 %
 % \textbf{Remissão.} A NBR 6024 só tem \emph{seções} --- primária, secundária
 % \ldots{} --- e a NBR 14724:2024 escreve ``Seção 3'' mesmo para um capítulo. Com
@@ -4930,18 +4948,30 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 % 2.6 manda grafar o sumario como o corpo, e uma mudanca pelo \ufrjsetup chega
 % aqui sozinha. A forma do capitulo e o espaco antes dele nao chegam: sao
 % diagramacao do corpo, e o sumario tem a sua (3.1.2.1.6).
+%
+% Cada um desses tres aspectos -- familia, destaque (negrito, italico) e caixa
+% (alta, versalete) -- pode ser desligado so no sumario, pelas chaves
+% sumario/... do \ufrjsetup. O padrao e o sumario igual ao corpo, como a 2.6
+% do Manual manda; a NBR 6027:2012 (6.2) so recomenda, e a classe avisa quando
+% o sumario deixa de seguir o corpo.
+%   \ufrj@toc@fam     a familia dos titulos, ou nada (fica a do texto)
+%   \ufrj@toc@ajuste  desfaz o negrito, o italico ou o versalete do nivel
+%   \ufrj@toc@caixa   \MakeUppercase nos niveis 1 e 2, ou o titulo como veio
+\newcommand*\ufrj@toc@fam{\ufrj@fam@titulos}
+\newcommand*\ufrj@toc@ajuste{}
+\let\ufrj@toc@caixa\MakeUppercase
 \renewcommand*\l@chapter[2]{%
   \addpenalty{-\@highpenalty}%
-  \ufrj@tocline{0}{\ufrj@fam@titulos\ufrj@f@capitulo}{\MakeUppercase{#1}}{#2}%
+  \ufrj@tocline{0}{\ufrj@toc@fam\ufrj@f@capitulo\ufrj@toc@ajuste}{\ufrj@toc@caixa{#1}}{#2}%
   \penalty\@highpenalty}
 \renewcommand*\l@section[2]{%
-  \ufrj@tocline{1}{\normalfont\ufrj@fam@titulos\ufrj@f@secao}{\MakeUppercase{#1}}{#2}}
+  \ufrj@tocline{1}{\normalfont\ufrj@toc@fam\ufrj@f@secao\ufrj@toc@ajuste}{\ufrj@toc@caixa{#1}}{#2}}
 \renewcommand*\l@subsection[2]{%
-  \ufrj@tocline{2}{\normalfont\ufrj@fam@titulos\ufrj@f@subsecao}{#1}{#2}}
+  \ufrj@tocline{2}{\normalfont\ufrj@toc@fam\ufrj@f@subsecao\ufrj@toc@ajuste}{#1}{#2}}
 \renewcommand*\l@subsubsection[2]{%
-  \ufrj@tocline{3}{\normalfont\ufrj@fam@titulos\ufrj@f@subsubsecao}{#1}{#2}}
+  \ufrj@tocline{3}{\normalfont\ufrj@toc@fam\ufrj@f@subsubsecao\ufrj@toc@ajuste}{#1}{#2}}
 \renewcommand*\l@paragraph[2]{%
-  \ufrj@tocline{4}{\normalfont\ufrj@fam@titulos\ufrj@f@quinaria}{#1}{#2}}
+  \ufrj@tocline{4}{\normalfont\ufrj@toc@fam\ufrj@f@quinaria\ufrj@toc@ajuste}{#1}{#2}}
 % --- Captions (manual2024 2.10-2.11 / proposta P6): smaller font, ABNT
 %     "Figura 1 -- titulo" travessao separator (sources handled by \source). ---
 %    \end{macrocode}
@@ -9610,6 +9640,19 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
       { \ufrj@escolha{apendices/separadoranosumario}{#1}{sim,nao}
           { \str_if_eq:nnTF {#1} {sim}
               { \global\@ufrjsepsumariotrue } { \global\@ufrjsepsumariofalse } } },
+    % --- sumario: o que dele segue o corpo (NBR 6027:2012, 6.2; Manual, 2.6) ---
+    sumario/negrito .code:n =
+      { \ufrj@escolha{sumario/negrito}{#1}{sim,nao}
+          { \ufrj@tocsegue{negrito}{#1} } },
+    sumario/italico .code:n =
+      { \ufrj@escolha{sumario/italico}{#1}{sim,nao}
+          { \ufrj@tocsegue{italico}{#1} } },
+    sumario/caixa .code:n =
+      { \ufrj@escolha{sumario/caixa}{#1}{sim,nao}
+          { \ufrj@tocsegue{caixa}{#1} } },
+    sumario/familia .code:n =
+      { \ufrj@escolha{sumario/familia}{#1}{sim,nao}
+          { \ufrj@tocsegue{familia}{#1} } },
     unknown .code:n =
       { \ClassError{ufrj}{\string\ufrjsetup:~chave~desconhecida~`\l_keys_key_str'}
           {As~chaves~sao:~capitulo/forma,~capitulo/destaque,~capitulo/antes,
@@ -9617,7 +9660,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
            ~quinaria/destaque,~remissao,~fonte/texto,~fonte/titulos,
            ~fonte/codigo,~fonte/menor,~citacao/recuo,~citacao/etal,
            ~notas/expressoes,~ilustracoes/fonteautor,~ilustracoes/alinhamento,
-           ~apendices/referencias,~apendices/separadoranosumario.} },
+           ~apendices/referencias,~apendices/separadoranosumario,
+           ~sumario/negrito,~sumario/italico,~sumario/caixa,~sumario/familia.} },
   }
 \NewDocumentCommand \ufrjsetup { m }
   {
@@ -9630,6 +9674,52 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \@onlypreamble\ufrjsetup
 \newcommand\chapterform[1]{\ufrjsetup{capitulo/forma={#1}}}
 \@onlypreamble\chapterform
+% O sumario segue o corpo em quatro aspectos; cada um se desliga a parte.
+% \ufrj@tocsegue{aspecto}{sim|nao} grava o estado; \ufrj@tocmonta refaz as
+% tres macros que o \l@... usa.
+\newif\if@ufrjtoc@negrito \@ufrjtoc@negritotrue
+\newif\if@ufrjtoc@italico \@ufrjtoc@italicotrue
+\newif\if@ufrjtoc@caixa   \@ufrjtoc@caixatrue
+\newif\if@ufrjtoc@familia \@ufrjtoc@familiatrue
+\newcommand\ufrj@tocsegue[2]{%
+  \ifthenelse{\equal{#2}{sim}}%
+    {\csname @ufrjtoc@#1true\endcsname}%
+    {\csname @ufrjtoc@#1false\endcsname}%
+  \ufrj@tocmonta}
+\def\ufrj@sh@it{it}\def\ufrj@sh@sl{sl}\def\ufrj@sh@sc{sc}
+% Desfaz o italico (it, sl) ou o versalete (sc) do nivel, sem tocar no resto.
+\newcommand\ufrj@toc@semitalico{%
+  \ifx\f@shape\ufrj@sh@it\upshape\fi
+  \ifx\f@shape\ufrj@sh@sl\upshape\fi}
+\newcommand\ufrj@toc@semversalete{%
+  \ifx\f@shape\ufrj@sh@sc\upshape\fi}
+\newcommand\ufrj@tocmonta{%
+  \gdef\ufrj@toc@ajuste{}%
+  \if@ufrjtoc@negrito\else\g@addto@macro\ufrj@toc@ajuste{\mdseries}\fi
+  \if@ufrjtoc@italico\else\g@addto@macro\ufrj@toc@ajuste{\ufrj@toc@semitalico}\fi
+  \if@ufrjtoc@caixa
+    \global\let\ufrj@toc@caixa\MakeUppercase
+  \else
+    \global\let\ufrj@toc@caixa\@firstofone
+    \g@addto@macro\ufrj@toc@ajuste{\ufrj@toc@semversalete}%
+  \fi
+  \if@ufrjtoc@familia
+    \gdef\ufrj@toc@fam{\ufrj@fam@titulos}%
+  \else
+    \gdef\ufrj@toc@fam{}%
+  \fi}
+% Desligar um aspecto contraria a 2.6 do Manual ("No sumario, as secoes devem
+% ser grafadas conforme apresentadas no corpo do trabalho"), embora a NBR
+% 6027:2012 so o recomende: avisa, como o listasnosumario.
+\AtBeginDocument{%
+  \if@ufrjtoc@negrito\if@ufrjtoc@italico\if@ufrjtoc@caixa\if@ufrjtoc@familia
+  \else\ufrj@tocaviso\fi\else\ufrj@tocaviso\fi\else\ufrj@tocaviso\fi
+  \else\ufrj@tocaviso\fi}
+\newcommand\ufrj@tocaviso{%
+  \ClassWarningNoLine{ufrj}{O sumario nao grafa as secoes como o corpo
+    (\string\ufrjsetup{sumario/...}).\MessageBreak A NBR 6027:2012 (6.2) so
+    recomenda; a 2.6 do Manual da UFRJ\MessageBreak manda grafa-las como no
+    corpo}}
 % A gradacao da 2.6: dois niveis vizinhos com o mesmo par (caixa, destaque)
 % nao se distinguem. O capitulo e a secao sao em caixa-alta; da subsecao para
 % baixo, em caixa de titulo. So avisa.
