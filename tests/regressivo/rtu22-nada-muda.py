@@ -138,9 +138,15 @@ def palavras(pdf):
                          ).stdout.decode("utf-8", "replace")
     folhas = []
     for bloco in PAGINA.split(out)[1:]:
-        folhas.append([(m.group(5), float(m.group(1)), float(m.group(2)))
+        folhas.append([(HORA.sub("HH:MM", m.group(5)), float(m.group(1)),
+                        float(m.group(2)))
                        for m in PALAVRA.finditer(bloco)])
     return folhas
+
+
+# O colofao diz a hora da compilacao ("as 03:38,"), e as duas versoes nao
+# compilam no mesmo minuto: a hora nao e diferenca da classe.
+HORA = re.compile(r"^\d{1,2}:\d{2}(?=,?$)")
 
 
 FONTE = re.compile(r'<fontspec id="(\d+)" size="([\d.]+)" family="([^"]*)"')
