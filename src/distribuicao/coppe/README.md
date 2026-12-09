@@ -114,6 +114,28 @@ Os arquivos de todo idioma já estão em `coppetex/`: basta a opção na classe,
 - **Francês e italiano** compõem, mas não são admitidos pelo art. 57 da Resolução
   CEPG n.º 302/2024; os pacotes existem como demonstração.
 
+## Mudar a aparência sem mudar as regras
+
+O Manual fixa margens, espaçamento, ordem das folhas e numeração, mas deixa
+livres a forma do título do capítulo, o destaque de cada nível de seção, a
+família de letra e o recuo da citação longa. Mude-os com `\ufrjsetup`, no
+preâmbulo, logo depois do `\usepackage{ufrj-coppe}`:
+
+```latex
+\ufrjsetup{capitulo/forma=filete, fonte/texto=lmodern}
+```
+
+Sem o `\ufrjsetup`, a aparência é a de sempre. A lista inteira das chaves, com
+os valores padrão, está comentada no preâmbulo do `coppe-max-exemplo.tex`.
+
+A classe também traz a **errata** (ambiente `errata`), as expressões da citação
+(`\grifonosso`, `\traducaonossa`, `\supressao`), as **notas de referência**
+com *Ibid.* e *op. cit.* (`\citenota`), os atalhos de fonte das ilustrações
+(`\fonteautor`, `\fonteadaptada`, `\nota`), a tabela do IBGE (`tabelaibge`),
+as folhas separadoras de apêndices e anexos e a lombada (`\lombada`). E compõe
+o projeto de pesquisa (`mscprojeto`, `dscprojeto`) e o relatório técnico
+(`relatorio`) com a mesma aparência. Tudo está no manual da classe.
+
 ## Como compilar
 
 ```
