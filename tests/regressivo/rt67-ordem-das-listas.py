@@ -15,8 +15,12 @@ Cobra-se (sem compilar):
      \\listof... de ilustracao que o arquivo usa;
   2. em src/gerador/geradocvazio.py, a lista LISTAS poe listoftables depois de
      listofquadros, listofprogramas e listofalgorithms;
-  3. a Norma COPPE (.md e .tex) nao diz mais "entre a Lista de Tabelas e a Lista
-     de Abreviaturas".
+  3. a Norma COPPE explicada nao diz mais "entre a Lista de Tabelas e a Lista
+     de Abreviaturas" -- so se ela ainda estiver no repositorio.
+
+O item 3 lia claude/historico/NORMA_COPPE_2026-explicada.md, que saiu do
+repositorio (cdd90bf). A Norma COPPE hoje e o .docx de src/normas, que o teste
+nao le; os itens 1 e 2, que sao o que a classe entrega, continuam cobrados.
 """
 import io
 import os
@@ -58,9 +62,11 @@ else:
         if depois:
             problemas.append("src/gerador/geradocvazio.py: %s depois de listoftables" % ", ".join(depois))
 
-# A Norma COPPE passou a ser um .docx (src/normas), sem a secao 10 antiga;
-# a versao explicada, em claude/historico, ainda e conferida.
+# A Norma COPPE passou a ser um .docx (src/normas), sem a secao 10 antiga.
+# A versao explicada, em claude/historico, so e conferida se ainda existir.
 for arq in (("claude", "historico", "NORMA_COPPE_2026-explicada.md"),):
+    if not os.path.exists(os.path.join(RAIZ, *arq)):
+        continue
     if re.search(r"entre a Lista de Tabelas\s+e a Lista de Abreviaturas", le(*arq)):
         problemas.append("%s (secao 10): poe as listas de ilustracao da COPPE depois da "
                          "lista de tabelas" % "/".join(arq))
