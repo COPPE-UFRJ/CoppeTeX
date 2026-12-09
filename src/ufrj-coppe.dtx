@@ -345,6 +345,35 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %% Para uma sem serifa diferente da Latin Modern, carregue o pacote da fonte e
 %% troque a família:
 %%\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+%% Aparência que o Manual deixa livre (5.1): \ufrjsetup, no preâmbulo. Cada
+%% chave abaixo está com o valor PADRÃO -- o que a classe faz sem ela --, e
+%% por isso o bloco inteiro pode ficar comentado. Tire o %% da frente da
+%% linha que quiser mudar. A lista de valores de cada chave está na seção
+%% "Mudar a aparência sem mudar as regras" do manual (ufrj.pdf).
+%%\ufrjsetup{
+%%  capitulo/forma        = linha,          % numeroacima, filete, numerofilete
+%%  capitulo/destaque     = negrito,        % normal
+%%  capitulo/antes        = 10pt,           % de 0 a 2cm
+%%  secao/destaque        = normal,         % negrito, italico, negritoitalico, versalete
+%%  subsecao/destaque     = negrito,
+%%  subsubsecao/destaque  = negritoitalico,
+%%  quinaria/destaque     = italico,
+%%  remissao              = capitulo,       % secao: "Seção 3" no \autoref (NBR 14724)
+%%  fonte/texto           = lmsans,         % lmodern, tgheros, tgtermes, libertinus
+%%  fonte/titulos         = texto,          % lmsans, lmodern, tgheros, tgtermes
+%%  fonte/codigo          = lmtt,           % inconsolata, sourcecodepro
+%%  fonte/menor           = 10pt,           % 11pt: notas, legendas, citação longa
+%%  citacao/recuo         = 4cm,            % de 1 a 4cm
+%%  citacao/etal          = 4,              % et al. a partir de N autores; nunca
+%%  notas/expressoes      = sim,            % Ibid., Id., op. cit. no \citenota
+%%  ilustracoes/fonteautor = {Elaboração própria.},
+%%  ilustracoes/alinhamento = livre,        % centro, esquerda
+%%  apendices/referencias = juntas,         % separadas: \referenciasdoapendice
+%%  apendices/separadoranosumario = sim,
+%%}
+%% Lombada para a encadernação (NBR 12225): a classe escreve
+%% coppe-max-exemplo-lombada.tex, que se compila à parte.
+%%\lombada[3cm]
 
 
 \begin{document}
@@ -437,6 +466,11 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   %                        siglas e de símbolos, nessa ordem
   %   \tableofcontents ... SUMÁRIO, sempre o último
   \maketitle
+
+  % Errata (3.1.2), opcional: entre o \maketitle e o \frontmatter.
+  %\begin{errata}
+  %  \erro{12}{3}{auteração}{alteração}
+  %\end{errata}
 
   \frontmatter
   \dedication{A alguém cujo valor é digno desta dedicatória.}
@@ -1678,6 +1712,83 @@ use \verb|\href{https://exemplo.org}{texto}|. Evite digitar URLs como texto comu
 
   Se você desligar e os fluxos acabarem, a compilação para com a mensagem ``Acabaram os 16 fluxos de escrita do \TeX'', que diz o que fazer: tirar o \verb|semmorewrites| ou compilar com \hologo{LuaLaTeX}, que tem cento e vinte e oito fluxos e dispensa o pacote. O manual da classe discute o assunto em detalhe, com o custo de cada lista.
 
+  \chapter{Recursos de aparência e de norma}\label{cap:recursos51}
+
+  Este capítulo mostra, ligados, os recursos que a versão 5.1 trouxe. Os que
+  mudam a aparência do trabalho inteiro --- a forma do título do capítulo, a
+  família de letra --- estão no bloco \verb|\ufrjsetup| comentado no
+  preâmbulo, com os valores padrão.
+
+  \section{Citações (NBR 10520:2023)}
+
+  A citação longa tem também um nome em português, \verb|citacaolonga|. Dentro
+  dela, \verb|\supressao| marca o trecho omitido, \verb|\interpolacao{...}| o
+  acréscimo e \verb|\sic| o erro do original:
+
+  \begin{citacaolonga}
+  A interpretação de um resultado experimental \supressao{} depende das
+  práticas \interpolacao{de laboratório} que o produziram, e nenhuma delas é
+  neutra; o que se mede é sempre o que o instrumento permite medir, e o que
+  o instrumento permite medir foi decidido antes \sic{} da medida.
+  \end{citacaolonga}
+
+  As expressões da norma entram no argumento opcional da chamada:
+  \citep[p.~12, \grifonosso]{book-example}, \citep[p.~3, \traducaonossa]{article-example}
+  e \citep[\grifodoautor]{book-example}.
+
+  O sistema de notas de referência põe a citação no rodapé:
+  \verb|\citenota[p.~10]{chave}|. Na primeira vez sai a referência completa;
+  depois, as expressões latinas.\citenota[p.~10]{phdthesis-example} A mesma
+  obra logo em seguida vira \emph{Ibid.}\citenota[p.~11]{phdthesis-example}
+  Outra obra no meio\citenota[p.~5]{book-example} faz a primeira voltar
+  como \emph{op.~cit.}\citenota[p.~14]{phdthesis-example}
+
+  \section{Ilustrações}
+
+  \verb|\fonteautor| é a fonte da ilustração que você mesmo fez;
+  \verb|\fonteadaptada| a da que você adaptou; \verb|\nota| acrescenta a
+  nota, logo abaixo da fonte, no mesmo corpo.
+
+  \begin{figure}[ht]
+    \centering
+    \caption{Uma figura feita pelo autor}\label{fig:recursos51}
+    \includegraphics[width=0.3\textwidth]{example-image}
+    \fonteautor
+    \nota{Imagem de demonstração do pacote \texttt{mwe}.}
+  \end{figure}
+
+  A Tabela~\ref{tab:ibge} segue as Normas de Apresentação Tabular do IBGE,
+  que a 2.11 do Manual adota: um filete no alto, um depois do cabeçalho e um
+  no fim, sem filetes verticais.
+
+  \begin{table}[ht]
+    \centering
+    \caption{Tabela no padrão do IBGE}\label{tab:ibge}
+    \begin{tabelaibge}{lrr}
+      Programa & Dissertações & Teses \\ \ibgemeio
+      PESC     & 41           & 23    \\
+      PEC      & 35           & 18    \\
+    \end{tabelaibge}
+    \fonteadaptada[p.~3]{book-example}
+  \end{table}
+
+  \section{Errata, folhas separadoras e referências do apêndice}
+
+  A errata vem logo depois do \verb|\maketitle|:
+
+\begin{verbatim}
+  \maketitle
+  \begin{errata}
+    \erro{12}{3}{auteração}{alteração}
+  \end{errata}
+  \frontmatter
+\end{verbatim}
+
+  \verb|\folhadeapendices|, depois do \verb|\appendix|, e
+  \verb|\folhadeanexos|, depois do \verb|\annex|, compõem a folha que
+  separa essas partes; com \verb|apendices/referencias=separadas|, cada
+  apêndice termina com \verb|\referenciasdoapendice|.
+
   \chapter{Método Proposto}
 
   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
@@ -1728,6 +1839,8 @@ use \verb|\href{https://exemplo.org}{texto}|. Evite digitar URLs como texto comu
   \printglossarylist
 
 \appendix
+% Folha separadora "APÊNDICES" (opcional); \folhadeanexos depois do \annex.
+%\folhadeapendices
 
 \chapter{Um apêndice}
 
@@ -1807,6 +1920,8 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 %% O que NÃO está, por ser opcional: dedicatória, agradecimentos, epígrafe,
 %% todas as listas além do sumário, coorientador, linha de pesquisa,
 %% glossário, apêndices, anexos e índice. Tudo isso está no coppe-max-exemplo.tex.
+%% Lá também estão a errata e o \ufrjsetup, que muda o que o Manual deixa
+%% livre (forma do título do capítulo, família de letra...) sem mudar as regras.
 
 \addbibresource{exemplo.bib}% a base de referências
 
@@ -1941,6 +2056,10 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 %%   folhaadicionalnofim . a folha adicional (ficha catalográfica) no fim
 %%   semfolhaadicional ... sem a folha adicional
 %%   semaviso ............ sem a folha final com o aviso do Registro da COPPE
+%% A aparência que o Manual deixa livre muda com \ufrjsetup, no preâmbulo; as
+%% chaves mais pedidas (a lista inteira está no coppe-max-exemplo.tex):
+%%   \ufrjsetup{capitulo/forma=filete}  % numeroacima, numerofilete
+%%   \ufrjsetup{fonte/texto=lmodern}    % com serifa; tgheros, tgtermes
 %% A lista completa está no manual da classe (manuais/ufrj.pdf) e nas
 %% perguntas frequentes do site do CoppeTeX.
 %<msc>\documentclass[msc]{ufrj}
@@ -2388,6 +2507,47 @@ gswin64c -dNOPAUSE -dBATCH -sDEVICE=png16m -r300 -sOutputFile=ficha.png ficha.pd
   dele, no \verb|\end{document}|, a classe põe sozinha a folha adicional, se
   você a mandou para o fim, e a folha com o aviso do Registro.
 
+  \chapter{Mudar a aparência sem mudar as regras}
+
+  O Manual fixa as margens, o espaçamento, a ordem das folhas e a numeração,
+  mas deixa outras coisas livres: a forma do título do capítulo, o destaque de
+  cada nível de seção, a família de letra, o recuo da citação longa. Elas
+  mudam com \verb|\ufrjsetup|, no preâmbulo, logo depois do
+  \verb|\usepackage{ufrj-coppe}|:
+
+\begin{verbatim}
+\ufrjsetup{
+  capitulo/forma = filete,   % linha, numeroacima, numerofilete
+  fonte/texto    = lmodern,  % com serifa
+}
+\end{verbatim}
+
+  Cada chave tem um padrão, e o padrão é a aparência de sempre: sem o
+  \verb|\ufrjsetup|, nada muda. A lista inteira, com os valores, está comentada
+  no preâmbulo do \texttt{coppe-max-exemplo.tex} e no manual da classe.
+
+  \section{Recursos da norma que você pode usar}
+
+  \begin{description}
+  \item[Errata] o ambiente \verb|errata|, logo depois do \verb|\maketitle|,
+    com uma linha \verb|\erro{folha}{linha}{onde se lê}{leia-se}| por erro.
+  \item[Citações] \verb|citacaolonga| é a citação longa;
+    \verb|\citep[p.~5, \grifonosso]{chave}| escreve ``grifo nosso'' na
+    chamada; \verb|\citenota[p.~10]{chave}| põe a referência em nota de
+    rodapé, com \emph{Ibid.} e \emph{op.~cit.} quando cabem.
+  \item[Ilustrações] \verb|\fonteautor| é ``Fonte: Elaboração própria.'';
+    \verb|\fonteadaptada[p.~3]{chave}|, ``Fonte: Adaptado de \ldots'';
+    \verb|\nota{...}|, a nota abaixo da fonte; \verb|tabelaibge|, a tabela no
+    padrão do IBGE.
+  \item[Pós-textuais] \verb|\folhadeapendices| e \verb|\folhadeanexos| são as
+    folhas separadoras; \verb|\lombada[3cm]|, no preâmbulo, gera à parte a
+    lombada para a encadernação.
+  \end{description}
+
+  Outros documentos com a mesma classe: \texttt{mscprojeto} e
+  \texttt{dscprojeto} (projeto de pesquisa) e \texttt{relatorio} (relatório
+  técnico, com \verb|\reportnumber{ES-123/2026}|) no \verb|\documentclass|.
+
   \chapter{Compilar e depositar}
 
   Compile com o \texttt{latexmk}, que resolve as referências, as listas, o
@@ -2729,6 +2889,8 @@ latexmk -pdf tese
   \texttt{morewrites}. A opção \texttt{semmorewrites} o desliga e poupa cerca de
   meio segundo por passada, mas só serve a trabalho sem índice remissivo, sem
   vários índices e sem glossário.
+  \section{Expressões da citação}
+  As expressões da NBR 10520:2023 saem no idioma do trabalho: \citep[p.~5, \grifonosso]{book-example}, \citep[\traducaonossa]{article-example}. Uma nota de referência sai no rodapé.\citenota[p.~10]{book-example} A mesma obra, logo depois, vira \emph{Ibid.}\citenota[p.~12]{book-example}
 \end{document}
 %</examplept>
 % \fi
@@ -2810,6 +2972,8 @@ latexmk -pdf tese
   \texttt{morewrites}. The \texttt{semmorewrites} option turns it off and saves
   about half a second per pass, but only suits a work with no index, no
   multiple indexes and no glossary.
+  \section{Citation phrases}
+  The NBR 10520:2023 phrases follow the language of the work: \citep[p.~5, \grifonosso]{book-example}, \citep[\traducaonossa]{article-example}. A reference note goes to the foot of the page.\citenota[p.~10]{book-example} The same work right after becomes \emph{Ibid.}\citenota[p.~12]{book-example}
 \end{document}
 %</exampleen>
 % \fi
@@ -2906,6 +3070,8 @@ latexmk -pdf tese
   \texttt{morewrites}. La opción \texttt{semmorewrites} lo desactiva y ahorra
   cerca de medio segundo por pasada, pero solo sirve para un trabajo sin índice
   alfabético, sin varios índices y sin glosario.
+  \section{Expresiones de la cita}
+  Las expresiones de la NBR 10520:2023 siguen el idioma del trabajo: \citep[p.~5, \grifonosso]{book-example}, \citep[\traducaonossa]{article-example}. Una nota de referencia va al pie de página.\citenota[p.~10]{book-example} La misma obra, enseguida, se vuelve \emph{Ibid.}\citenota[p.~12]{book-example}
 \end{document}
 %</examplees>
 % \fi
@@ -3003,6 +3169,8 @@ latexmk -pdf tese
   \texttt{morewrites}. L'option \texttt{semmorewrites} le désactive et gagne
   environ une demi-seconde par passe, mais seulement pour un travail sans index,
   sans index multiples et sans glossaire.
+  \section{Expressions de la citation}
+  Les expressions de la NBR 10520:2023 suivent la langue du travail : \citep[p.~5, \grifonosso]{book-example}, \citep[\traducaonossa]{article-example}. Une note de référence va en bas de page.\citenota[p.~10]{book-example} Le même ouvrage, juste après, devient \emph{Ibid.}\citenota[p.~12]{book-example}
 \end{document}
 %</examplefr>
 % \fi
@@ -3100,6 +3268,8 @@ latexmk -pdf tese
   \texttt{morewrites}. L'opzione \texttt{semmorewrites} lo disattiva e fa
   risparmiare circa mezzo secondo per passata, ma solo per un lavoro senza
   indice analitico, senza più indici e senza glossario.
+  \section{Espressioni della citazione}
+  Le espressioni della NBR 10520:2023 seguono la lingua del lavoro: \citep[p.~5, \grifonosso]{book-example}, \citep[\traducaonossa]{article-example}. Una nota di riferimento va a piè di pagina.\citenota[p.~10]{book-example} La stessa opera, subito dopo, diventa \emph{Ibid.}\citenota[p.~12]{book-example}
 \end{document}
 %</exampleit>
 % \fi
@@ -3314,7 +3484,8 @@ a complete work with its chapters in \texttt{capitulos/}, figures in
 \texttt{imagens/} and \texttt{referencias.bib}. Worked examples:
 \texttt{coppe-min-exemplo.tex}, only what is mandatory, and
 \texttt{coppe-max-exemplo.tex}, everything the class composes.\quad
-Problems: \url{https://github.com/COPPE-UFRJ/CoppeTeX/issues}
+Problems: \url{https://github.com/COPPE-UFRJ/CoppeTeX/issues}\par\medskip
+Look without changing the rules (5.1): \texttt{\textbackslash ufrjsetup\{capitulo/forma=filete\}} changes what the Manual leaves free --- chapter heading, heading emphasis, font family, smaller size --- and every default is the usual look. The keys are listed, commented, in the preamble of \texttt{coppe-max-exemplo.tex}; the errata, citation phrases, reference notes and illustration shortcuts are on the class sheet, \texttt{ufrj-quickref.pdf}.
 \end{minipage}
 \end{center}
 
