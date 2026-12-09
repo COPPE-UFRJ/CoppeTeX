@@ -54,15 +54,17 @@ with Documento(tex=tex, bib=BIB) as d:
                 problemas.append("[errata] faltou %r" % trecho)
         if pa is not None and not pe < pa:
             problemas.append("[errata] deveria vir antes da folha de aprovacao")
-    ps = d.pagina_com("APENDICES")
+    # Depois do sumario, que tambem traz APENDICES, ANEXOS e REFERENCIAS.
+    psum = d.pagina_com("SUMARIO") or 0
+    ps = d.pagina_com("APENDICES", depois_de=psum)
     if ps is None or len(normaliza(d.texto(ps)).split()) > 3:
         problemas.append("[\\folhadeapendices] deveria haver uma folha so com APENDICES")
-    if d.pagina_com("ANEXOS") is None:
+    if d.pagina_com("ANEXOS", depois_de=psum) is None:
         problemas.append("[\\folhadeanexos] nao saiu")
     toc = normaliza(d.texto(d.pagina_com("SUMARIO")))
     if "1 um" in toc and ("apendices" not in toc or "anexos" not in toc):
         problemas.append("[separadoras] deveriam estar no sumario")
-    pr = d.pagina_com("REFERENCIAS")
+    pr = d.pagina_com("REFERENCIAS", depois_de=psum)
     geral = normaliza(d.texto(pr))
     if "alves" not in geral or "barros" in geral:
         problemas.append("[separadas] a lista geral deveria ter so a obra do texto")
