@@ -7,7 +7,7 @@
 %
 % Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
 %                         Geraldo Xexéo and Eduardo Mangeli.
-% CoppeTeX 5.0.2.
+% CoppeTeX 5.0.3.
 %
 % This program is free software; you can redistribute it and/or modify
 % it under the terms of the GNU General Public License version 3 as
@@ -2232,7 +2232,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % topo e na base. O ambiente se comporta como |figure| e |table|, e tem lista
 % própria.
 %
-% A distinção é a do Manual (2.11, nota do IBGE): é o desenho que decide.
+% A distinção é a do Manual (2.11, nota do IBGE): a tabela apresenta informações tratadas estatisticamente.
 % Um |table| ou |longtable| cuja especificação de colunas começa ou termina
 % com \textbar\ tem as laterais fechadas e é, portanto, um quadro com legenda
 % de tabela. A classe avisa no |.log| e não muda nada: quem decide é o autor, e
@@ -3222,21 +3222,21 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % Citação longa           & |longquote|             & 390 \\
 % Fonte da ilustração     & |\source|               & 457 \\
 % Quadro                       & |quadro|                & 492 \\
-% Bibliografia                 & |\printbibliography|    & 947 \\
-% Código no texto            & |\pythoninline|         & 1095 \\
-% Código Java no texto       & |\javainline|           & 1132 \\
-% Sigla declarada              & |\defineacronym|             & 1468 \\
-% Sigla usada                  & |\useacronym|                & 1471 \\
-% Abreviatura                  & |\abbrev|               & 1465 \\
-% Parte pós-textual          & |\backmatter|           & 1477 \\
-% Apêndices                  & |\appendix|             & 1493 \\
-% Anexos                       & |\annex|                & 1505 \\
+% Bibliografia                 & |\printbibliography|    & 949 \\
+% Código no texto            & |\pythoninline|         & 1097 \\
+% Código Java no texto       & |\javainline|           & 1134 \\
+% Sigla declarada              & |\defineacronym|             & 1470 \\
+% Sigla usada                  & |\useacronym|                & 1473 \\
+% Abreviatura                  & |\abbrev|               & 1467 \\
+% Parte pós-textual          & |\backmatter|           & 1479 \\
+% Apêndices                  & |\appendix|             & 1495 \\
+% Anexos                       & |\annex|                & 1507 \\
 % Glossário automático        & |\makeglossarylist|     & 71 \\
 % Termo do glossário          & |\glossaryterm|         & 67 \\
 % Glossário                    & |\printglossarylist|    & 68 \\
 % Entrada do índice            & |\index|                & 409 \\
-% Índice                       & |\printindex|           & 1371 \\
-% Colófon                    & |\ufrjfinalpage|    & 1524 \\
+% Índice                       & |\printindex|           & 1373 \\
+% Colófon                    & |\ufrjfinalpage|    & 1526 \\
 % \end{tabular}
 % \end{center}
 %
@@ -3724,7 +3724,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,allbordercolors=white]{hyperref}
 
-\newcommand\ufrjversion{v5.0.2}
+\newcommand\ufrjversion{v5.0.3}
 
 % Colunas: comando, exemplo, onde, o que faz.
 \newcolumntype{C}{>{\ttfamily\raggedright\arraybackslash}p{0.20\textwidth}}
@@ -4699,8 +4699,7 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 % \semavisoquadro (\noframewarning) silences the warning for the whole work.
 % Inside a quadro, a quadrolongo, a figure or a plain tabular nothing is said.
 \newif\ifufrj@avisoquadro \ufrj@avisoquadrotrue
-\newcommand\semavisoquadro{\global\ufrj@avisoquadrofalse}
-\let\noframewarning\semavisoquadro
+\newcommand\noframewarning{\global\ufrj@avisoquadrofalse}
 \def\ufrj@str@table{table}
 % \ufrj@borda{<column spec>}: \@tempswatrue when the spec starts or ends with |.
 % Tokens are compared as macros, never with \if on the raw argument, because a
@@ -9202,6 +9201,7 @@ postamble
 %   3. \volume e \volumes, iguais nos dois idiomas, e \citepapud e \citetapud,
 %      cujo nome e o da familia do biblatex mais o latim `apud'.
 % ---------------------------------------------------------------------------
+\let\semavisoquadro\noframewarning
 % A capa, a folha de rosto e os dados do trabalho
 \let\orientador\advisor
 \let\coorientador\coadvisor

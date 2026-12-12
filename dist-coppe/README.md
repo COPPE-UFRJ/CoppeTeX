@@ -1,7 +1,7 @@
 # CoppeTeX para a COPPE — teses e dissertações
 
 **Esta pasta é tudo o que você precisa para escrever uma tese ou dissertação da
-COPPE/UFRJ em LaTeX.** Esta é a CoppeTeX 5.0.2. Baixe só ela — ou o `.zip` do *release*, que é a mesma
+COPPE/UFRJ em LaTeX.** Esta é a CoppeTeX 5.0.3. Baixe só ela — ou o `.zip` do *release*, que é a mesma
 coisa — e ignore o resto do repositório.
 
 > Esta pasta é gerada. Não edite nada aqui dentro: a fonte está em `src/` no

@@ -33,8 +33,8 @@
 %%            Eduardo Mangeli
 %% 
 \def\filename{ufrj.dtx}
-\def\fileversion{v5.0.2}
-\def\filedate{2026/12/08}
+\def\fileversion{v5.0.3}
+\def\filedate{2026/12/12}
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
 \ProvidesClass{ufrj}[\filedate\ \fileversion\ UFRJ Dissertations and Theses]
 \let\ufrj@version\fileversion
@@ -294,6 +294,52 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
   \ufrj@listtoc{\listquadroname}%
   \@mkboth{\MakeUppercase\listquadroname}{\MakeUppercase\listquadroname}%
   \@starttoc{loq}}
+\newenvironment{quadrolongo}{\def\LTcaptype{quadro}\longtable}{\endlongtable}
+\newenvironment{longframe}{\def\LTcaptype{quadro}\longtable}{\endlongtable}
+\newif\ifufrj@avisoquadro \ufrj@avisoquadrotrue
+\newcommand\noframewarning{\global\ufrj@avisoquadrofalse}
+\def\ufrj@str@table{table}
+\def\ufrj@borda@bar{|}
+\def\ufrj@borda@stop{\relax}
+\def\ufrj@borda#1{%
+  \@tempswafalse
+  \ufrj@borda@first#1\relax\@nil
+  \let\ufrj@borda@tok\@empty
+  \ufrj@borda@last#1\relax}
+\def\ufrj@borda@first#1#2\@nil{%
+  \def\ufrj@borda@cur{#1}%
+  \ifx\ufrj@borda@cur\ufrj@borda@bar\@tempswatrue\fi}
+\def\ufrj@borda@last#1{%
+  \def\ufrj@borda@cur{#1}%
+  \ifx\ufrj@borda@cur\ufrj@borda@stop
+    \ifx\ufrj@borda@tok\ufrj@borda@bar\@tempswatrue\fi
+    \expandafter\@gobble
+  \else
+    \let\ufrj@borda@tok\ufrj@borda@cur
+  \fi
+  \ufrj@borda@last}
+\def\ufrj@borda@aviso#1#2{%
+  \ifufrj@avisoquadro
+    \ufrj@borda{#2}%
+    \if@tempswa
+      \ClassWarning{ufrj}{A #1 tem borda lateral (coluna `|' no inicio ou no
+        fim da especificacao de colunas). Pelo Manual da UFRJ (2.11, nota do IBGE), a tabela tem
+        linha so no topo e na base, e o quadro em todas as bordas: se esta
+        ilustracao e um quadro, use o ambiente quadro (ou quadrolongo, no lugar
+        de longtable). \string\semavisoquadro\space desliga este aviso}%
+    \fi
+  \fi}
+\AtBeginDocument{%
+  \@ifundefined{@@array}{\let\@@array\@array}{}%
+  \let\ufrj@orig@array\@@array
+  \def\@@array[#1]#2{%
+    \ifx\@captype\ufrj@str@table\ufrj@borda@aviso{tabela}{#2}\fi
+    \ufrj@orig@array[#1]{#2}}%
+  \@ifundefined{LT@array}{}{%
+    \let\ufrj@orig@LTarray\LT@array
+    \def\LT@array[#1]#2{%
+      \ifx\LTcaptype\ufrj@str@table\ufrj@borda@aviso{longtable}{#2}\fi
+      \ufrj@orig@LTarray[#1]{#2}}}}
 \newcommand{\cpsourcename}{\ufrjstring{source}}
 \newcommand*\ufrj@ilwidth{}
 \newcommand\illustrationwidth[1]{%
@@ -2582,6 +2628,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
     \def\theHchapter{annex.\Alph{chapter}}%
     \ufrj@appendixheadings
 }
+\let\semavisoquadro\noframewarning
 \let\orientador\advisor
 \let\coorientador\coadvisor
 \let\examinador\examiner

@@ -18,8 +18,8 @@ ISO-8601.
   no `.log`. Nada muda no documento: o autor decide. `\semavisoquadro`
   (`\noframewarning`), no preâmbulo, desliga o aviso.
 - **Exemplo máximo da COPPE**: a antiga Tabela 4.6 (tabela longa) passa a ser
-  o “Exemplo de Quadro Longo”, com `quadrolongo`, e a antiga Tabela 5.1
-  (exemplos de citações, fechada em todas as bordas) passa a ser um `quadro`.
+  o “Exemplo de Quadro Longo”, com `quadrolongo`, e as antigas Tabelas 5.1 e 5.2
+  passam a ser quadros, pois comparam formas de citação por tipo de publicação.
   O texto do exemplo explica a distinção.
 
 ## [5.0.2] — 2026-12-08 — Capítulos com `\include` e a ficha catalográfica no PDF/A
