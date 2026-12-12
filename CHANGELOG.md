@@ -6,6 +6,7 @@ ISO-8601.
 
 ## [5.0.3] — 2026-12-12 — Quadro longo e aviso de tabela com borda lateral (#175)
 
+- Os exemplos e modelos iniciais da COPPE e da Escola Politécnica usam janeiro de 2027 nas datas de depósito e aprovação.
 - **Novo ambiente `quadrolongo`** (em inglês `longframe`): um `longtable`
   cuja legenda sai como “Quadro N”, avança o contador de quadros e entra na
   Lista de Quadros. Aceita `\endfirsthead`, `\endhead`, `\endfoot` e
