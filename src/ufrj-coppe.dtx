@@ -62,7 +62,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.0.1}{2026/12/08}{A closing sheet with the notice of the COPPE Registro: the work must include the folha adicional for the Coleta CAPES, available on the Registro webpage and filled by the Coordenacao of the Programa. On by default; the style options semaviso and nowarning, or the same names as class options, leave it out, and aviso turns it back on.}
 % \changes{v5.0}{2026/09/15}{First version of the COPPE unit style, split out of the class: the institute, the thirteen Programas, the right-hand logo, the COPPE phrases of the abstract header and the COPPE norm in the colophon, plus the names the class had until v4.1, the coppe compatibility class and the example documents, which all use this style.}
 %
-% \ProvidesFile{ufrj-coppe.dtx}[2026/12/08 v5.0.2 CoppeTeX]
+% \ProvidesFile{ufrj-coppe.dtx}[2026/12/12 v5.0.3 CoppeTeX]
 % \GetFileInfo{ufrj-coppe.dtx}
 %
 % \title{O estilo \texttt{ufrj-coppe}\\
@@ -883,28 +883,30 @@ Item 4 & Item 5 & Item 6 \\
 \source{Elaboração própria.}
 \end{sidewaystable}
 
-Se a tabela for muito longa, o ambiente \verb|longtable| é o ideal. Ele fornece comandos para \textit{headers}, cabeçalhos, e \textit{footers} tanto no ínicio e no fim da tabela, como em todas as páginas. A \autoref{tab:longa} fornece um exemplo de 3 páginas.
+Se a tabela for muito longa, o ambiente \verb|longtable| é o ideal. Ele fornece comandos para \textit{headers}, cabeçalhos, e \textit{footers} tanto no ínicio e no fim da tabela, como em todas as páginas. Para um quadro longo, fechado em todas as bordas, o ambiente é \verb|quadrolongo|, com os mesmos comandos do \verb|longtable|: a legenda sai como Quadro e vai para a lista de quadros. Um \verb|longtable| com linhas nas laterais seria um quadro com legenda de tabela, e a classe avisa no \texttt{.log}. O \autoref{qua:longa} fornece um exemplo de 3 páginas.
 
-%% Exemplo de tabela longa que se estende por várias páginas
-\begin{longtable}{|c|c|c|}
+%% Exemplo de quadro longo que se estende por várias páginas. As linhas em
+%% todas as bordas fazem dele um quadro (Manual, 2.11): por isso quadrolongo,
+%% e não longtable.
+\begin{quadrolongo}{|c|c|c|}
 %% primeiro cabeçalho (é o caption)
-\caption{Exemplo de Tabela Longa}\label{tab:longa} \\
+\caption{Exemplo de Quadro Longo}\label{qua:longa} \\
 \hline \textbf{Col. 1} & \textbf{Col. 2} & \textbf{Col. 3} \\ \hline
 \endfirsthead
-%% cabeçalho das folhas seguintes: repete o número e diz que a tabela continua
+%% cabeçalho das folhas seguintes: repete o número e diz que o quadro continua
 %% de antes. Os termos (continua), (continuação) e (conclusão) são os das
 %% Normas de Apresentação Tabular do IBGE, que o Manual segue para as tabelas.
-\multicolumn{3}{r}{{\tablename\ \thetable{} (continuação)}} \\
+\multicolumn{3}{r}{{\quadroname\ \thequadro{} (continuação)}} \\
 \hline \textbf{Col. 1} & \textbf{Col. 2} & \textbf{Col. 3} \\ \hline
 \endhead
-%% pé das folhas em que a tabela não acaba
+%% pé das folhas em que o quadro não acaba
 \hline \multicolumn{3}{r}{{(continua)}} \\
 \endfoot
-%% pé da última folha: o fim da tabela
+%% pé da última folha: o fim do quadro
 \hline \multicolumn{3}{r}{{(conclusão)}} \\
 \endlastfoot
 
-%% Conteúdo da tabela
+%% Conteúdo do quadro
 1 & 2 & 3 \\
 4 & 5 & 6 \\
 1 & 2 & 3 \\
@@ -1013,9 +1015,9 @@ Se a tabela for muito longa, o ambiente \verb|longtable| é o ideal. Ele fornece
 1 & 2 & 3 \\
 4 & 5 & 6 \\
 
-%% Repetir linhas semelhantes conforme necessário para estender a tabela por 3 páginas
-\end{longtable}
-\source{Elaboração própria.}% a longtable não é float: a fonte vem após o ambiente
+%% Repetir linhas semelhantes conforme necessário para estender o quadro por 3 páginas
+\end{quadrolongo}
+\source{Elaboração própria.}% o quadrolongo não é float: a fonte vem após o ambiente
 
 \section{Subfiguras (subcaption)}
 
@@ -1105,14 +1107,14 @@ Colocar a tabela ou imagem dentro de \verb|figure|/\verb|table| (um \emph{float}
 
   \textbf{É obrigatório compilar com \texttt{biber}} (e não com \hologo{BibTeX}). A sequência de compilação é: \hologo{LaTeX}, depois \texttt{biber}, e mais duas vezes \hologo{LaTeX}. Em editores como o \hologo{TeX}studio ou o Overleaf, configure o \emph{bibliography backend} como \texttt{biber} (veja o capítulo sobre \texttt{latexmkrc}).
 
-  Os comandos do \texttt{natbib} (\verb|\citet|, \verb|\citep|) continuam disponíveis porque a classe carrega o BibLaTeX com a opção \texttt{natbib=true}; assim, você pode usar tanto os comandos nativos do BibLaTeX (\verb|\autocite|, \verb|\textcite|) quanto os do \texttt{natbib}. As Tabelas~\ref{tab:citation} e~\ref{tab:citation1} apresentam \verb|\cite| e \verb|\citet| para vários tipos de obra contidos na norma da CPGP (a primeira com regras manuais, a segunda com \texttt{booktabs}), no estilo numérico. Tirando o parâmetro opcional numérico da classe, as citações passam de numéricas para autor-data.
+  Os comandos do \texttt{natbib} (\verb|\citet|, \verb|\citep|) continuam disponíveis porque a classe carrega o BibLaTeX com a opção \texttt{natbib=true}; assim, você pode usar tanto os comandos nativos do BibLaTeX (\verb|\autocite|, \verb|\textcite|) quanto os do \texttt{natbib}. O \autoref{qua:citation} e a \autoref{tab:citation1} apresentam \verb|\cite| e \verb|\citet| para vários tipos de obra contidos na norma da CPGP, no estilo numérico. O primeiro é um quadro, fechado em todas as bordas; a segunda é uma tabela com \texttt{booktabs}, só com linhas no topo, sob o cabeçalho e na base (Manual, 2.11). Tirando o parâmetro opcional numérico da classe, as citações passam de numéricas para autor-data.
 
-  \begin{table}[htb]
+  \begin{quadro}[htb]
   \caption{Exemplos de citações utilizando o comando padrão
     \texttt{\textbackslash cite} do \LaTeX\ e
     o comando \texttt{\textbackslash citep},
     disponível pela opção \texttt{natbib} do BibLaTeX.}
-  \label{tab:citation}
+  \label{qua:citation}
   \centering
   {\footnotesize
   \begin{tabular}{|c|c|c|}
@@ -1133,7 +1135,7 @@ Colocar a tabela ou imagem dentro de \verb|figure|/\verb|table| (um \emph{float}
     \hline
   \end{tabular}}
   \source{Elaboração própria.}
-  \end{table}
+  \end{quadro}
 
  \begin{table}[htb]
   \caption{Exemplos de citações utilizando o comando padrão
@@ -2469,7 +2471,7 @@ latexmk -pdf tese
 %    \begin{macrocode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{ufrj-coppe}[2026/12/08 v5.0.2 CoppeTeX COPPE/UFRJ unit style]
+\ProvidesPackage{ufrj-coppe}[2026/12/12 v5.0.3 CoppeTeX COPPE/UFRJ unit style]
 % O estilo so faz sentido com a classe: o que ele declara, e a classe que le.
 % Sem ela os comandos de declaracao nem existem, e o erro seria um "Undefined
 % control sequence" na primeira declaracao, sem dizer o que falta.
@@ -2629,7 +2631,7 @@ latexmk -pdf tese
 %    \begin{macrocode}
 %<*compat>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesClass{coppe}[2026/12/08 v5.0.2 CoppeTeX compatibility class: ufrj with ufrj-coppe]
+\ProvidesClass{coppe}[2026/12/12 v5.0.3 CoppeTeX compatibility class: ufrj with ufrj-coppe]
 \ClassWarningNoLine{coppe}{A classe coppe agora e a classe ufrj com o estilo\MessageBreak
   ufrj-coppe. Este documento compila como esta, mas troque\MessageBreak
   \string\documentclass[...]{coppe} por\MessageBreak
