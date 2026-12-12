@@ -233,6 +233,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.0}{2026/09/17}{The logos are printed on the capa only. The folha de rosto repeated the capa's logo line; Annex B, which is the model of the folha de rosto, and the two sheets of the SiBI model carry no image there. Annex A puts the two logos on the CAPA and marks both as optional.}
 % \changes{v5.0}{2026/09/17}{The folha de rosto and the folha de aprovacao are written entirely in Portuguese, whatever the language of the work. The research-line label, the coadvisor label and the two approval labels followed the main language while the natureza and the advisor label did not, so an English or Spanish work came out with half of each sheet in each language. The class manual and section 7 of the Norma COPPE already stated the rule: these sheets are institutional identity. The four now read the Portuguese key through ufrj@unitstr, which still honours a text the unit declared.}
 % \changes{v5.0}{2026/09/17}{The reference above each abstract is composed like the references in the list: aligned to the left margin only, the title in bold and the subtitle out of it, and an em dash before the vinculacao academica. 4.2 asks for one presentation for every reference in the work; this one was justified, set the title flat and used an en dash, so the same reference had two shapes in the same work.}
+% \changes{v5.0.3}{2026/12/12}{New environment quadrolongo (longframe), a longtable captioned as a quadro, and a warning, never an error, when a table or a longtable has its sides ruled (the column specification opens or closes with a vertical rule): by the 2.11 of the Manual, after the IBGE, that is a quadro (\#175). semavisoquadro (noframewarning) silences it.}
 % \changes{v5.0}{2026/10/28}{The delivery keeps beside the document only the class, the unit style, the examples, the .bib, ufrj.ist and latexmkrc; the biblatex styles, every language file and the logos go to a coppetex/ folder, which the class adds to input@path and to the graphicspath. It compiles with pdflatex by hand, the editor's button, latexmk or Overleaf, without latexmkrc or TEXINPUTS. The language folders are gone, since every language is in coppetex/.}
 % \changes{v5.0}{2026/10/29}{Equations follow the same option as the floats: numbered through the whole work by default, (1), (2), as in the only example, that of 5.7 of NBR 14724; within the chapter, (4.1), under numeracaoporcapitulo. The Manual (2.9) and the NBR ask only for the number in parentheses, on the right.}
 % \changes{v5.0}{2026/10/29}{Floats are numbered continuously through the whole work (Figura 1, 2, 3...), as 2.10 and 2.11 of the Manual and 5.8 of NBR 14724 ask: the number of order of occurrence in the text, and every example there is Figura 1, Quadro 1, Tabela 1. The new option numeracaoporcapitulo brings back the numbering within the chapter (Figura 4.1); numeracaocontinua names the default. It covers figure, table, quadro, the programs of listings, the algorithms of algorithm2e and the floats of newufrjfloat. Equations keep the chapter.}
@@ -305,7 +306,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % lido pelo driver -- ele e uma classe, e o driver usa ltxdoc. O proprio .dtx,
 % que esta sendo lido agora, serve de fonte.
 % \fi
-% \ProvidesFile{ufrj.dtx}[2026/12/08 v5.0.2 CoppeTeX]
+% \ProvidesFile{ufrj.dtx}[2026/12/12 v5.0.3 CoppeTeX]
 % \GetFileInfo{ufrj.dtx}
 %
 % \title{A classe \texttt{ufrj}, do projeto \CoppeTeX\ \\
@@ -2231,6 +2232,23 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % topo e na base. O ambiente se comporta como |figure| e |table|, e tem lista
 % própria.
 %
+% A distinção é a do Manual (2.11, nota do IBGE): é o desenho que decide.
+% Um |table| ou |longtable| cuja especificação de colunas começa ou termina
+% com \textbar\ tem as laterais fechadas e é, portanto, um quadro com legenda
+% de tabela. A classe avisa no |.log| e não muda nada: quem decide é o autor, e
+% |\semavisoquadro| (|\noframewarning|), no preâmbulo, desliga o aviso.
+%
+% \DescribeEnv{quadrolongo}
+% \DescribeEnv{longframe}
+% O quadro que atravessa páginas. O corpo é o de um |longtable|, com
+% |\endfirsthead|, |\endhead| e |\endfoot|, mas a legenda sai como
+% ``Quadro~N'' e entra na lista de quadros. No cabeçalho das folhas
+% seguintes, escreva |\quadroname\ \thequadro{} (continuação)|.
+%
+% \DescribeMacro{\semavisoquadro}
+% \DescribeMacro{\noframewarning}
+% Desliga o aviso de tabela com borda lateral para o trabalho todo.
+%
 % \DescribeEnv{python}
 % \DescribeEnv{java}
 % \DescribeEnv{xml}
@@ -3983,8 +4001,8 @@ Problems: \url{https://github.com/COPPE-UFRJ/CoppeTeX/issues}
 %    \begin{macrocode}
 %<*class>
 \def\filename{ufrj.dtx}
-\def\fileversion{v5.0.2}
-\def\filedate{2026/12/08}
+\def\fileversion{v5.0.3}
+\def\filedate{2026/12/12}
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
 \ProvidesClass{ufrj}[\filedate\ \fileversion\ UFRJ Dissertations and Theses]
 % Save the class version and date into private macros immediately, before any
@@ -4664,6 +4682,72 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
   \ufrj@listtoc{\listquadroname}%
   \@mkboth{\MakeUppercase\listquadroname}{\MakeUppercase\listquadroname}%
   \@starttoc{loq}}
+% quadrolongo: a quadro that breaks across pages, as longtable does for a
+% table (#175). Same body as longtable -- \endfirsthead, \endhead, \endfoot --
+% but the caption is "Quadro N", advances the quadro counter and goes to the
+% Lista de Quadros. ltcaption (loaded by caption together with longtable) reads
+% the type of a long table from \LTcaptype; the environment's group keeps the
+% change inside it. longframe is the English name.
+\newenvironment{quadrolongo}{\def\LTcaptype{quadro}\longtable}{\endlongtable}
+\newenvironment{longframe}{\def\LTcaptype{quadro}\longtable}{\endlongtable}
+% The border check (#175). The 2.11 of the Manual takes the distinction from
+% the IBGE: a tabela is ruled only on top and at the bottom, a quadro on every
+% side. A table or a longtable whose column specification opens or closes with
+% `|' has its sides closed, so it is drawn as a quadro and captioned as a
+% table. The class only WARNS -- it does not change the caption, which was
+% already typeset, nor refuse the document: the author decides, and
+% \semavisoquadro (\noframewarning) silences the warning for the whole work.
+% Inside a quadro, a quadrolongo, a figure or a plain tabular nothing is said.
+\newif\ifufrj@avisoquadro \ufrj@avisoquadrotrue
+\newcommand\semavisoquadro{\global\ufrj@avisoquadrofalse}
+\let\noframewarning\semavisoquadro
+\def\ufrj@str@table{table}
+% \ufrj@borda{<column spec>}: \@tempswatrue when the spec starts or ends with |.
+% Tokens are compared as macros, never with \if on the raw argument, because a
+% braced group such as p{3cm} would otherwise leak its tail into the output.
+\def\ufrj@borda@bar{|}
+\def\ufrj@borda@stop{\relax}
+\def\ufrj@borda#1{%
+  \@tempswafalse
+  \ufrj@borda@first#1\relax\@nil
+  \let\ufrj@borda@tok\@empty
+  \ufrj@borda@last#1\relax}
+\def\ufrj@borda@first#1#2\@nil{%
+  \def\ufrj@borda@cur{#1}%
+  \ifx\ufrj@borda@cur\ufrj@borda@bar\@tempswatrue\fi}
+\def\ufrj@borda@last#1{%
+  \def\ufrj@borda@cur{#1}%
+  \ifx\ufrj@borda@cur\ufrj@borda@stop
+    \ifx\ufrj@borda@tok\ufrj@borda@bar\@tempswatrue\fi
+    \expandafter\@gobble
+  \else
+    \let\ufrj@borda@tok\ufrj@borda@cur
+  \fi
+  \ufrj@borda@last}
+\def\ufrj@borda@aviso#1#2{%
+  \ifufrj@avisoquadro
+    \ufrj@borda{#2}%
+    \if@tempswa
+      \ClassWarning{ufrj}{A #1 tem borda lateral (coluna `|' no inicio ou no
+        fim da especificacao de colunas). Pelo Manual da UFRJ (2.11, nota do IBGE), a tabela tem
+        linha so no topo e na base, e o quadro em todas as bordas: se esta
+        ilustracao e um quadro, use o ambiente quadro (ou quadrolongo, no lugar
+        de longtable). \string\semavisoquadro\space desliga este aviso}%
+    \fi
+  \fi}
+% array's tabular goes through \@@array (a copy of \@array taken when array
+% loads), so that is the one to wrap; without array the kernel uses \@array.
+\AtBeginDocument{%
+  \@ifundefined{@@array}{\let\@@array\@array}{}%
+  \let\ufrj@orig@array\@@array
+  \def\@@array[#1]#2{%
+    \ifx\@captype\ufrj@str@table\ufrj@borda@aviso{tabela}{#2}\fi
+    \ufrj@orig@array[#1]{#2}}%
+  \@ifundefined{LT@array}{}{%
+    \let\ufrj@orig@LTarray\LT@array
+    \def\LT@array[#1]#2{%
+      \ifx\LTcaptype\ufrj@str@table\ufrj@borda@aviso{longtable}{#2}\fi
+      \ufrj@orig@LTarray[#1]{#2}}}}
 % \source / \fonte: the illustration source (ABNT-mandatory). Typeset below the
 % float as a smaller, single-spaced line, aligned left like the caption (#160);
 % it does NOT advance any caption counter. \cpsource/\cpfonte are clash-safe aliases (the rename rule);
@@ -9241,7 +9325,7 @@ postamble
 %
 %    \begin{macrocode}
 %<*dbx>
-\ProvidesFile{ufrj.dbx}[2026/12/08 v5.0.2 CoppeTeX ABNT datamodel]
+\ProvidesFile{ufrj.dbx}[2026/12/12 v5.0.3 CoppeTeX ABNT datamodel]
 % Custom entry types beyond biblatex's standard datamodel (games, TV, maps).
 % map = cartographic document (NBR 6023 4.2.12); biblatex has no native @map.
 % The remaining ABNT "exotic" types (legislation, jurisdiction, legal, patent,
@@ -9283,7 +9367,7 @@ postamble
 \DeclareDatamodelEntryfields[patent]{filingdate,grantdate,attorney}
 %</dbx>
 %<*bbx>
-\ProvidesFile{ufrj.bbx}[2026/12/08 v5.0.2 CoppeTeX ABNT bibliography style]
+\ProvidesFile{ufrj.bbx}[2026/12/12 v5.0.3 CoppeTeX ABNT bibliography style]
 % The reference list is single-spaced (ABNT 2.4) via \singlespacing in
 % \AtBeginBibliography. ufrj.cls already loads setspace, but the style must work
 % standalone too (e.g. \usepackage[bibstyle=ufrj]{biblatex} in a plain article),
@@ -10472,7 +10556,7 @@ postamble
 
 %</bbx>
 %<*cbx>
-\ProvidesFile{ufrj.cbx}[2026/12/08 v5.0.2 CoppeTeX ABNT author-date citations]
+\ProvidesFile{ufrj.cbx}[2026/12/12 v5.0.3 CoppeTeX ABNT author-date citations]
 % Author-date is the CoppeTeX 4.1 default. authoryear-comp gives compressed
 % author-year cites with normal-caps names (post-2020 rule) out of the box.
 \RequireCitationStyle{authoryear-comp}
@@ -10641,7 +10725,7 @@ postamble
     \ifblank{#1}{}{\addcomma\space\mkpageprefix[pagination]{#1}}}}
 %</cbx>
 %<*lbxbr>
-\ProvidesFile{brazilian-ufrj.lbx}[2026/12/08 v5.0.2 CoppeTeX brazilian strings]
+\ProvidesFile{brazilian-ufrj.lbx}[2026/12/12 v5.0.3 CoppeTeX brazilian strings]
 \InheritBibliographyExtras{brazilian}
 \NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
   ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
@@ -10683,7 +10767,7 @@ postamble
 }
 %</lbxbr>
 %<*lbxen>
-\ProvidesFile{english-ufrj.lbx}[2026/12/08 v5.0.2 CoppeTeX english strings]
+\ProvidesFile{english-ufrj.lbx}[2026/12/12 v5.0.3 CoppeTeX english strings]
 \InheritBibliographyExtras{english}
 \NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
   ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
@@ -10717,7 +10801,7 @@ postamble
 }
 %</lbxen>
 %<*lbxes>
-\ProvidesFile{spanish-ufrj.lbx}[2026/12/08 v5.0.2 CoppeTeX spanish strings]
+\ProvidesFile{spanish-ufrj.lbx}[2026/12/12 v5.0.3 CoppeTeX spanish strings]
 \InheritBibliographyExtras{spanish}
 \NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
   ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
@@ -10751,7 +10835,7 @@ postamble
 }
 %</lbxes>
 %<*lbxfr>
-\ProvidesFile{french-ufrj.lbx}[2026/12/08 v5.0.2 CoppeTeX french strings]
+\ProvidesFile{french-ufrj.lbx}[2026/12/12 v5.0.3 CoppeTeX french strings]
 \InheritBibliographyExtras{french}
 \NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
   ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
@@ -10785,7 +10869,7 @@ postamble
 }
 %</lbxfr>
 %<*lbxit>
-\ProvidesFile{italian-ufrj.lbx}[2026/12/08 v5.0.2 CoppeTeX italian strings]
+\ProvidesFile{italian-ufrj.lbx}[2026/12/12 v5.0.3 CoppeTeX italian strings]
 \InheritBibliographyExtras{italian}
 \NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
   ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
@@ -10820,7 +10904,7 @@ postamble
 %% Nothing institutional lives here: the names of the university, the unit and
 %% the Programa do not translate, and a unit style declares its own texts with
 %% \ufrjdefunitstring, which takes precedence over this table.
-\ProvidesFile{ufrj-lang-spanish.def}[2026/12/08 v5.0.2 CoppeTeX spanish class strings]
+\ProvidesFile{ufrj-lang-spanish.def}[2026/12/12 v5.0.3 CoppeTeX spanish class strings]
 %% --- A folha de resumo ------------------------------------------------------
 %% Tudo o que a classe escreve numa folha de resumo sai no idioma daquela folha.
 %% A frase de abertura e montada de pedacos porque a concordancia muda de idioma
@@ -10901,7 +10985,7 @@ postamble
 %% ufrj-lang-french.def -- CoppeTeX 4.x French class-string pack.
 %% See ufrj-lang-spanish.def for the structure. Nothing institutional lives
 %% here; only document-content strings translate.
-\ProvidesFile{ufrj-lang-french.def}[2026/12/08 v5.0.2 CoppeTeX french class strings]
+\ProvidesFile{ufrj-lang-french.def}[2026/12/12 v5.0.3 CoppeTeX french class strings]
 %% --- A folha de resumo ------------------------------------------------------
 %% Tudo o que a classe escreve numa folha de resumo sai no idioma daquela folha.
 %% A frase de abertura e montada de pedacos porque a concordancia muda de idioma
@@ -10981,7 +11065,7 @@ postamble
 %% language option for Italian is spelled "italiano" -- that's the
 %% spelling algorithm2e ships, even though babel calls the language
 %% "italian".
-\ProvidesFile{ufrj-lang-italian.def}[2026/12/08 v5.0.2 CoppeTeX italian class strings]
+\ProvidesFile{ufrj-lang-italian.def}[2026/12/12 v5.0.3 CoppeTeX italian class strings]
 %% --- A folha de resumo ------------------------------------------------------
 %% Tudo o que a classe escreve numa folha de resumo sai no idioma daquela folha.
 %% A frase de abertura e montada de pedacos porque a concordancia muda de idioma
@@ -11056,7 +11140,7 @@ postamble
 \AtBeginDocument{\DeclareLanguageMapping{italian}{italian-ufrj}}
 %</langit>
 %<*numbbx>
-\ProvidesFile{ufrj-numeric.bbx}[2026/12/08 v5.0.2 CoppeTeX ABNT numeric bibliography]
+\ProvidesFile{ufrj-numeric.bbx}[2026/12/12 v5.0.3 CoppeTeX ABNT numeric bibliography]
 % Numeric reference list for the ABNT numeric system (NBR 10520). It reuses the
 % full ufrj ABNT style (drivers, CAPS surnames, bold titles, "In:", p./f.,
 % the PT->EN source map and the language mappings) and only adds the [n] list
@@ -11093,7 +11177,7 @@ postamble
 
 %</numbbx>
 %<*numcbx>
-\ProvidesFile{ufrj-numeric.cbx}[2026/12/08 v5.0.2 CoppeTeX ABNT numeric citations]
+\ProvidesFile{ufrj-numeric.cbx}[2026/12/12 v5.0.3 CoppeTeX ABNT numeric citations]
 % Numeric citation system (ABNT NBR 10520): in-text references are numbers in
 % PARENTHESES (1), compressed and sorted within a single cite group -- see the
 % definitions below, which replace numeric-comp's brackets (#140). This is the
