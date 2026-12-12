@@ -4,6 +4,24 @@ Project changes worth noting, newest first. Follows
 [Keep a Changelog](https://keepachangelog.com/) loosely; dates are
 ISO-8601.
 
+## [5.0.3] — 2026-12-12 — Quadro longo e aviso de tabela com borda lateral (#175)
+
+- **Novo ambiente `quadrolongo`** (em inglês `longframe`): um `longtable`
+  cuja legenda sai como “Quadro N”, avança o contador de quadros e entra na
+  Lista de Quadros. Aceita `\endfirsthead`, `\endhead`, `\endfoot` e
+  `\endlastfoot`; no cabeçalho das folhas seguintes, use
+  `\quadroname\ \thequadro{} (continuação)`.
+- **Aviso, nunca erro, para tabela com borda lateral**: pelo Manual da UFRJ
+  (2.11, nota do IBGE), a tabela tem linha só no topo e na base, e o quadro em
+  todas as bordas. Um `table` ou `longtable` cuja especificação de colunas
+  começa ou termina com `|` é um quadro com legenda de tabela, e a classe avisa
+  no `.log`. Nada muda no documento: o autor decide. `\semavisoquadro`
+  (`\noframewarning`), no preâmbulo, desliga o aviso.
+- **Exemplo máximo da COPPE**: a antiga Tabela 4.6 (tabela longa) passa a ser
+  o “Exemplo de Quadro Longo”, com `quadrolongo`, e as antigas Tabelas 5.1 e 5.2
+  passam a ser quadros, pois comparam formas de citação por tipo de publicação.
+  O texto do exemplo explica a distinção.
+
 ## [5.0.2] — 2026-12-08 — Capítulos com `\include` e a ficha catalográfica no PDF/A
 
 - **O arquivo `inicio` traz os capítulos, o apêndice e o anexo com `\include`**,

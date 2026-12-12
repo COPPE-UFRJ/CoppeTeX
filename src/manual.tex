@@ -628,12 +628,23 @@
     \source{Elaboração própria.}
   \end{framefloat}
 
+  As tabelas apresentam informações tratadas estatisticamente (Manual, 2.11). A classe só verifica as bordas. Um \verb|table| com linhas nas laterais (a
+  especificação de colunas começando ou terminando com \verb+|+) é um quadro com
+  legenda de tabela, e a classe avisa no \texttt{.log}, sem mudar nada:
+  troque por \verb|quadro|, ou desligue o aviso com \verb|\semavisoquadro|
+  no preâmbulo.
+
   \section{Tabelas que não cabem}
 
   Uma tabela mais alta que a folha atravessa folhas, e nesse caso o cabeçalho se
   repete e a legenda aparece uma vez só, na primeira parte; nas seguintes, indica-se
   a continuação. Uma tabela mais larga que a mancha pode ser girada, ou reduzida,
   mas não a ponto de o corpo ficar ilegível.
+
+  Para a tabela, o ambiente é o \verb|longtable|; para o quadro, o
+  \verb|quadrolongo|, com os mesmos comandos de cabeçalho e pé. A legenda do
+  \verb|quadrolongo| sai como Quadro e entra na lista de quadros; no cabeçalho
+  das folhas seguintes, escreva \verb|\quadroname\ \thequadro{} (continuação)|.
 
   \section{Criar um tipo de ilustração novo}
 

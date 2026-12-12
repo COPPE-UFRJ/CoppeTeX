@@ -3,7 +3,7 @@
 Classe LaTeX para teses, dissertações e Projetos de Graduação da UFRJ, conforme
 o *Manual para Elaboração e Normalização de Trabalhos Acadêmicos* da UFRJ/SiBI
 (9.ª ed. rev., 2026), com os estilos da COPPE e da Escola Politécnica e estilos
-biblatex ABNT. Esta é a CoppeTeX 5.0.2 — *This is CoppeTeX 5.0.2.*
+biblatex ABNT. Esta é a CoppeTeX 5.0.3 — *This is CoppeTeX 5.0.3.*
 
 > 🌐 **Site do projeto: <https://coppetex.coppe.ufrj.br>** — a porta de entrada:
 > baixe a sua distribuição, leia os manuais em PDF no navegador e comece por lá.
@@ -297,4 +297,4 @@ reproduz e, se houver, o `.log` da compilação.
 GNU General Public License, versão 3 (`COPYING.txt`).
 
 <!-- registro de build -->
-_Último build exportado: 08/12/2026 — versão 5.0.2 (build/, dist-coppe, dist-poli, dist-biblatex, os `.zip` do raiz, o site `docs/` e o pacote CTAN)._
+_Último build exportado: 12/12/2026 — versão 5.0.3 (build/, dist-coppe, dist-poli, dist-biblatex, os `.zip` do raiz, o site `docs/` e o pacote CTAN)._

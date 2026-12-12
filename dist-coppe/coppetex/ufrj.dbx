@@ -32,7 +32,7 @@
 %%            Geraldo Xexéo
 %%            Eduardo Mangeli
 %% 
-\ProvidesFile{ufrj.dbx}[2026/12/08 v5.0.2 CoppeTeX ABNT datamodel]
+\ProvidesFile{ufrj.dbx}[2026/12/12 v5.0.3 CoppeTeX ABNT datamodel]
 \DeclareDatamodelEntrytypes{game,videogame,boardgame,tvshow,map}
 \DeclareDatamodelFields[type=field,datatype=literal]{course}      % "(... em <course>)"
 \DeclareDatamodelFields[type=field,datatype=literal]{ufrjdegree} % degree word
