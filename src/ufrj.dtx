@@ -234,6 +234,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.0}{2026/09/17}{The folha de rosto and the folha de aprovacao are written entirely in Portuguese, whatever the language of the work. The research-line label, the coadvisor label and the two approval labels followed the main language while the natureza and the advisor label did not, so an English or Spanish work came out with half of each sheet in each language. The class manual and section 7 of the Norma COPPE already stated the rule: these sheets are institutional identity. The four now read the Portuguese key through ufrj@unitstr, which still honours a text the unit declared.}
 % \changes{v5.0}{2026/09/17}{The reference above each abstract is composed like the references in the list: aligned to the left margin only, the title in bold and the subtitle out of it, and an em dash before the vinculacao academica. 4.2 asks for one presentation for every reference in the work; this one was justified, set the title flat and used an en dash, so the same reference had two shapes in the same work.}
 % \changes{v5.0.4}{2026/12/15}{The sumario came out empty under older LaTeX kernels, TeX Live 2023 among them: four empty macros were long, and the test against the empty macro took every work for one in several volumes.}
+% \changes{v5.0.4}{2026/12/15}{New environment declaracaoia (aideclaration), with one sistemaia (aisystem) per row: the declaration of AI use that art. 14 of CAPES Portaria 494/2026 requires. Its absence is a warning, which semusodeia (noaiuse) silences. configuradeclaracaoia (setupaideclaration) and the optional argument set the folio, the kind of section, the entry in the sumario and the text; the unit style may set its own.}
 % \changes{v5.0.3}{2026/12/12}{New environment quadrolongo (longframe), a longtable captioned as a quadro, and a warning, never an error, when a table or a longtable has its sides ruled (the column specification opens or closes with a vertical rule): by the 2.11 of the Manual, after the IBGE, that is a quadro (\#175). semavisoquadro (noframewarning) silences it.}
 % \changes{v5.0}{2026/10/28}{The delivery keeps beside the document only the class, the unit style, the examples, the .bib, ufrj.ist and latexmkrc; the biblatex styles, every language file and the logos go to a coppetex/ folder, which the class adds to input@path and to the graphicspath. It compiles with pdflatex by hand, the editor's button, latexmk or Overleaf, without latexmkrc or TEXINPUTS. The language folders are gone, since every language is in coppetex/.}
 % \changes{v5.0}{2026/10/29}{Equations follow the same option as the floats: numbered through the whole work by default, (1), (2), as in the only example, that of 5.7 of NBR 14724; within the chapter, (4.1), under numeracaoporcapitulo. The Manual (2.9) and the NBR ask only for the number in parentheses, on the right.}
@@ -1590,6 +1591,10 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % |\dedication| & |\dedicatoria| \\
 % |\freeconfig| & |\configuracaolivre| \\
 % |\annex| & |\anexo| \\
+% |\aisystem| & |\sistemaia| \\
+% |\noaiuse| & |\semusodeia| \\
+% |\setupaideclaration| & |\configuradeclaracaoia| \\
+% |\authorfullname| & |\nomedoautor| \\
 % |\university| & |\universidade| \\
 % |\city| & |\cidade| \\
 % |\state| & |\estado| \\
@@ -2379,6 +2384,79 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % sai centralizado. A numeração das folhas continua a do texto principal, sem
 % interrupção, como a 2.7 exige.
 %
+% \section{A declaração de uso de IA}\label{sec:declaracaoia}
+%
+% A Portaria CAPES n.\textordmasculine~494, de 10 de dezembro de 2026, manda, no
+% art.~14, que o uso de sistemas de inteligência artificial na elaboração de
+% dissertações, teses e demais trabalhos seja declarado no próprio trabalho, com
+% os sistemas usados e a finalidade. A classe compõe a declaração, e
+% \textbf{avisa no |.log|, sem erro, quando ela falta}. O aviso vale para todo
+% tipo de trabalho, inclusive os exames e a graduação.
+%
+% \DescribeEnv{declaracaoia}
+% \DescribeEnv{aideclaration}
+% \DescribeMacro{\sistemaia}
+% \DescribeMacro{\aisystem}
+% O ambiente vai onde a declaração deve sair, normalmente no fim do trabalho, e
+% traz um |\sistemaia|\marg{sistema}\marg{finalidade} por linha da tabela:
+% \begin{verbatim}
+%   \begin{declaracaoia}
+%     \sistemaia{ChatGPT Astra 6.1, 6.2}
+%       {Revisão ortográfica do texto, conferida pelo autor.}
+%     \sistemaia{DeepL}{Tradução do resumo.}
+%   \end{declaracaoia}
+% \end{verbatim}
+% A classe põe a folha nova, o título, o texto com o nome que está em |\author|, o
+% número de cada linha e a entrada no sumário. A tabela não tem legenda e não
+% entra em lista nenhuma. Uma finalidade que não caiba na folha continua na
+% seguinte, com o cabeçalho, o número e o sistema repetidos; o corte é sempre
+% entre duas linhas de texto. Uma nota de rodapé dentro da tabela sai entre
+% parênteses na própria célula, com aviso.
+%
+% \DescribeMacro{\semusodeia}
+% \DescribeMacro{\noaiuse}
+% Quem não usou IA escreve |\semusodeia|, no preâmbulo ou no texto. Não imprime
+% nada e desliga o aviso.
+%
+% \DescribeMacro{\nomedoautor}
+% \DescribeMacro{\authorfullname}
+% \textbf{Declarar outra coisa.} A chave |texto| troca o texto da declaração; o
+% título e a tabela continuam. |\nomedoautor| escreve o nome do autor. As chaves
+% em volta do texto são obrigatórias, por causa das vírgulas:
+% \begin{verbatim}
+%   \begin{declaracaoia}[texto={Eu, \nomedoautor, declaro que os dados
+%       enviados às ferramentas foram anonimizados antes do uso.}]
+%     ...
+%   \end{declaracaoia}
+% \end{verbatim}
+% Sem ela, sai o texto da unidade, e, se a unidade não tiver um, o da classe.
+%
+% \DescribeMacro{\configuradeclaracaoia}
+% \DescribeMacro{\setupaideclaration}
+% |\configuradeclaracaoia|\marg{chaves} muda os padrões do trabalho todo; as
+% mesmas chaves valem no argumento opcional do ambiente, só para ele.
+% \begin{description}
+%   \item[\texttt{numerada} (\texttt{numbered})] \texttt{sim} (o padrão) ou
+%     \texttt{nao}. Com \texttt{nao}, as folhas da declaração saem sem número e
+%     fora da contagem, e a folha seguinte retoma a numeração.
+%   \item[\texttt{tipo} (\texttt{type})] \texttt{avulsa} (\texttt{standalone}, o
+%     padrão), sem número nem letra, como as Referências; \texttt{capitulo}
+%     (\texttt{chapter}), \texttt{apendice} (\texttt{appendix}) ou \texttt{anexo}
+%     (\texttt{annex}), na sequência do trabalho. Pelo Manual (3.1.4.4), anexo é
+%     texto que o autor \emph{não} escreveu.
+%   \item[\texttt{sumario} (\texttt{toc})] \texttt{sim} (o padrão) ou
+%     \texttt{nao}. Uma declaração sem número de folha não entra no sumário.
+%   \item[\texttt{obrigatoria} (\texttt{required})] \texttt{sim} (o padrão) ou
+%     \texttt{nao}: se a falta da declaração gera o aviso.
+%   \item[\texttt{texto} (\texttt{text})] o texto da declaração.
+%   \item[\texttt{largura} (\texttt{width})] a parte da largura útil que cabe à
+%     coluna do sistema; o padrão é \texttt{0.32}.
+% \end{description}
+%
+% \textbf{Do lado da unidade.} O estilo da unidade muda os padrões com o mesmo
+% |\configuradeclaracaoia|, e o texto com |\ufrjdefunitstring| na chave
+% |aistatement|, por idioma. O que o autor escrever prevalece.
+%
 % \section{Glossário e índice}\label{sec:glossarioindice}
 %
 % Os dois são opcionais (3.1.4). O \textbf{glossário} vem logo depois das
@@ -3014,7 +3092,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 %     |concentrationarea|, |tbddate|, |abstractname|, |abstractofmale|, |abstractoffemale|,
 %     |presentedmale|, |presentedfemale|, |tounit|, |abstracttail|,
 %     |doctypemsc|, |doctypedsc|, |doctypeexam|, |doctypesem|, |degnamemsc|,
-%     |degnamedsc|, |monthname1| a |monthname12|, |algorithm2eopt| e
+%     |degnamedsc|, |aititle|, |aistatement|, |ailead|, |aisystem|, |aipurpose|,
+%     |aicontinued|, |monthname1| a |monthname12|, |algorithm2eopt| e
 %     |babelname|. Nada de institucional entra num pacote de idioma: os nomes da
 %     universidade, da unidade e do Programa não se traduzem, e o que é da
 %     unidade --- o nome do grau em |sciencename|, por exemplo --- vem do estilo
@@ -3908,6 +3987,10 @@ brazilianabstract & \textbackslash begin\{brazilianabstract\} ... & \doc & Third
 \textbackslash configuraresumos & \textbackslash configuraresumos\{true\}\{true\}\{true\}\{true\} & \pre & Turns the four optional elements of every abstract sheet on or off, in every language: page identification, title and author, advising, reference. By default only the reference, as in Annexes E and F; only the abstract text itself cannot be turned off. \\
 \textbackslash appendix & \textbackslash appendix & \doc & Opens the appendices: text \emph{you} wrote. \\
 \textbackslash annex & \textbackslash annex & \doc & Opens the annexes: documents you did \emph{not} write. \\
+declaracaoia & \textbackslash begin\{declaracaoia\}[...] & \doc & The declaration of AI use (CAPES 494/2026, art.~14), normally at the end. Its absence is a warning. Keys: \texttt{numerada}, \texttt{tipo}, \texttt{sumario}, \texttt{texto}. English name: \texttt{aideclaration}. \\
+\textbackslash sistemaia & \textbackslash sistemaia\{DeepL\}\{Translation\} & \doc & One row of the declaration: the system and its purpose. English name: \texttt{\textbackslash aisystem}. \\
+\textbackslash semusodeia & \textbackslash semusodeia & \doc & No AI was used: prints nothing and silences the warning. English name: \texttt{\textbackslash noaiuse}. \\
+\textbackslash configuradeclaracaoia & \textbackslash configuradeclaracaoia\{tipo=apendice\} & \doc & Defaults of the declaration for the whole work. English name: \texttt{\textbackslash setupaideclaration}. \\
 \textbackslash printbibliography & \textbackslash printbibliography & \doc & The reference list, titled ``Referências'' (3.1.4.1). \\
 \textbackslash ufrjfinalpage & \textbackslash ufrjfinalpage & \doc & Optional colophon, every item measured at compile time: class version, engine and its version, TeX system, \LaTeX{} format, font family and encoding, biblatex version, date, hour, operating system and machine. \\
 \midrule
@@ -5825,6 +5908,37 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \ufrjdefstring{english}  {researchline}{Research line}
 \ufrjdefstring{english}  {concentrationarea}{Concentration area}
 \ufrjdefstring{english}  {tbddate}    {to be determined}
+% A declaracao de uso de IA (secao "A declaracao de uso de IA"). A unidade que
+% tenha texto proprio o declara com \ufrjdefunitstring, e o autor com a chave
+% texto. \authorfullname e o nome do \author, que o texto cita.
+\ufrjdefstring{brazilian}{aititle}{Declaração de uso de ferramentas de
+  Inteligência Artificial (IA)}
+\ufrjdefstring{brazilian}{aistatement}{Eu, \authorfullname, declaro que usei
+  ferramentas de Inteligência Artificial na elaboração deste trabalho, conforme
+  descrito a seguir. Dados sensíveis, pessoais ou protegidos não foram inseridos
+  nas ferramentas de IA. Assumo integral responsabilidade pelo conteúdo do
+  trabalho, tendo verificado, adaptado e complementado todas as saídas geradas
+  pelas ferramentas. O uso de IA não substituiu (a)~o pensamento crítico, (b)~a
+  análise dos dados primários e (c)~a argumentação científica que fundamentam
+  esta pesquisa.}
+\ufrjdefstring{brazilian}{ailead}{Ferramenta de IA usada e sua finalidade:}
+\ufrjdefstring{brazilian}{aisystem}{Sistema de IA usado}
+\ufrjdefstring{brazilian}{aipurpose}{Finalidade}
+\ufrjdefstring{brazilian}{aicontinued}{(continuação)}
+\ufrjdefstring{english}{aititle}{Declaration of Use of Artificial Intelligence
+  (AI) Tools}
+\ufrjdefstring{english}{aistatement}{I, \authorfullname, declare that I used
+  Artificial Intelligence tools in the preparation of this work, as described
+  below. No sensitive, personal, or protected data were entered into the AI
+  tools. I take full responsibility for the content of this work, having
+  verified, adapted, and supplemented all outputs generated by the tools. The
+  use of AI did not replace (a)~the critical thinking, (b)~the analysis of
+  primary data, or (c)~the scientific argumentation on which this research is
+  based.}
+\ufrjdefstring{english}{ailead}{AI tool used and its purpose:}
+\ufrjdefstring{english}{aisystem}{AI system used}
+\ufrjdefstring{english}{aipurpose}{Purpose}
+\ufrjdefstring{english}{aicontinued}{(continued)}
 % Os nomes da universidade, da cidade, do estado e do pais nao estao nesta
 % tabela. Estiveram, como universityname, cityname, statename e countryname, em
 % todos os idiomas e com o mesmo valor em portugues, e nada nunca os leu: a capa
@@ -9182,6 +9296,319 @@ postamble
 % the \appendixname of that moment. Re-issue it now that the name is "Anexo".
     \ufrj@appendixheadings
 }
+%    \end{macrocode}
+%
+% \subsubsection{A declaração de uso de IA}
+%
+% \begin{macro}{\aisystem}
+% \begin{macro}{\noaiuse}
+% \begin{macro}{\setupaideclaration}
+% \begin{macro}{\authorfullname}
+% O ambiente |aideclaration| abre folha nova, põe o título, o texto com o nome do
+% autor e a tabela dos sistemas, que sai linha a linha, uma por |\aisystem|. Os
+% textos são chaves da tabela de textos fixos (|aititle|, |aistatement|,
+% |ailead|, |aisystem|, |aipurpose| e |aicontinued|), e por isso seguem o idioma
+% principal e a unidade pode trocar cada um.
+%
+% A tabela não é um |longtable|, que só quebra entre linhas: uma finalidade mais
+% alta do que a folha sairia pela margem de baixo.
+%    \begin{macrocode}
+% O nome do autor, como a folha de rosto o escreve.
+\newcommand\authorfullname{%
+  \@ifundefined{@authname}{}{\@authname\ \@authsurn}}
+\newif\ifufrj@ia@numerada
+\newif\ifufrj@ia@sumario
+\newif\ifufrj@ia@obrigatoria
+\newif\ifufrj@ia@feita        % houve um ambiente
+\newif\ifufrj@ia@semuso       % houve \semusodeia
+% O texto da declaracao: o do autor (chave texto), senao o da unidade, senao o
+% da classe, no idioma principal.
+\newcommand\ufrj@ia@str[1]{\ufrj@unitstrmain{#1}}
+\newcommand\ufrj@ia@statement{\ufrj@ia@str{aistatement}}
+\newcommand*\ufrj@ia@tipo{avulsa}
+\newcommand*\ufrj@ia@largura{0.32}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ufrj_ia_bool:nnn #1#2#3
+  {
+    \str_case:nnF {#3}
+      { {sim}{\use:c{ufrj@ia@#1true}}  {true}{\use:c{ufrj@ia@#1true}}  {yes}{\use:c{ufrj@ia@#1true}}
+        {nao}{\use:c{ufrj@ia@#1false}} {não}{\use:c{ufrj@ia@#1false}}
+        {false}{\use:c{ufrj@ia@#1false}} {no}{\use:c{ufrj@ia@#1false}} }
+      { \ClassError{ufrj}{Declaracao~de~IA:~`#2'~aceita~sim~ou~nao}{} }
+  }
+\cs_new_protected:Npn \ufrj_ia_tipo:n #1
+  {
+    \str_case:nnF {#1}
+      { {avulsa}{\def\ufrj@ia@tipo{avulsa}}     {standalone}{\def\ufrj@ia@tipo{avulsa}}
+        {capitulo}{\def\ufrj@ia@tipo{capitulo}} {chapter}{\def\ufrj@ia@tipo{capitulo}}
+        {apendice}{\def\ufrj@ia@tipo{apendice}} {appendix}{\def\ufrj@ia@tipo{apendice}}
+        {anexo}{\def\ufrj@ia@tipo{anexo}}       {annex}{\def\ufrj@ia@tipo{anexo}} }
+      { \ClassError{ufrj}{Declaracao~de~IA:~tipo~`#1'~desconhecido}
+          {Use~avulsa,~capitulo,~apendice~ou~anexo.} }
+  }
+\cs_new_protected:Npn \ufrj_ia_texto:n #1
+  { \cs_set:Npn \ufrj@ia@statement {#1} }
+\keys_define:nn { ufrj / declaracaoia }
+  {
+    numerada    .code:n = \ufrj_ia_bool:nnn {numerada}{numerada}{#1},
+    numbered    .code:n = \ufrj_ia_bool:nnn {numerada}{numbered}{#1},
+    sumario     .code:n = \ufrj_ia_bool:nnn {sumario}{sumario}{#1},
+    toc         .code:n = \ufrj_ia_bool:nnn {sumario}{toc}{#1},
+    obrigatoria .code:n = \ufrj_ia_bool:nnn {obrigatoria}{obrigatoria}{#1},
+    required    .code:n = \ufrj_ia_bool:nnn {obrigatoria}{required}{#1},
+    tipo        .code:n = \ufrj_ia_tipo:n {#1},
+    type        .code:n = \ufrj_ia_tipo:n {#1},
+    texto       .code:n = \ufrj_ia_texto:n {#1},
+    text        .code:n = \ufrj_ia_texto:n {#1},
+    largura     .code:n = \def\ufrj@ia@largura{#1},
+    width       .code:n = \def\ufrj@ia@largura{#1},
+  }
+\newcommand \setupaideclaration [1]
+  { \keys_set:nn { ufrj / declaracaoia } {#1} }
+\ExplSyntaxOff
+% OS PADROES DA UFRJ. O estilo da unidade chama o mesmo comando, depois da
+% classe e antes do autor; vale o ultimo, e o ambiente ainda aceita as chaves.
+\setupaideclaration{numerada=sim, tipo=avulsa, sumario=sim, obrigatoria=sim}
+% --- a tabela
+% Por que nao longtable: ele so quebra ENTRE linhas, e uma celula mais alta do
+% que a folha sai pela margem de baixo e se perde. Aqui cada linha e uma caixa.
+% Se cabe no que resta da folha, sai inteira. Se nao cabe, a finalidade e
+% repartida por \vsplit, que so corta entre duas linhas de texto; cada parte e
+% uma linha completa da tabela, com as bordas fechadas e centrada na vertical,
+% e a folha nova repete o cabecalho, o numero e o sistema, com "(continuacao)".
+\newcounter{ufrj@ia@linha}
+\newdimen\ufrj@ia@wn \newdimen\ufrj@ia@ws \newdimen\ufrj@ia@wf
+\newdimen\ufrj@ia@resta \newdimen\ufrj@ia@alt \newdimen\ufrj@ia@vao
+\newdimen\ufrj@ia@regua \ufrj@ia@regua=1pt      % sz=8 no .docx
+\newdimen\ufrj@ia@sep   \ufrj@ia@sep=5.4pt      % 108 twips no .docx
+\newdimen\ufrj@ia@pad   \ufrj@ia@pad=3pt
+\newbox\ufrj@ia@S \newbox\ufrj@ia@F \newbox\ufrj@ia@P \newbox\ufrj@ia@T
+\newbox\ufrj@ia@Q \newbox\ufrj@ia@C
+\newif\ifufrj@ia@dentro \newif\ifufrj@ia@cab \newif\ifufrj@ia@nova
+\newif\ifufrj@ia@mais \newif\ifufrj@ia@corta \newif\ifufrj@ia@Slongo
+\newcount\ufrj@ia@pagina
+% Uma celula: caixa vertical na largura #2, a esquerda, com hifenizacao. O
+% \footnote viraria um insert preso na caixa e sumiria sem aviso: vira texto
+% entre parenteses.
+\newcommand\ufrj@ia@nota[2][]{\unskip\space(#2)%
+  \ClassWarning{ufrj}{Nota de rodape na tabela da declaracao de IA: saiu
+    entre parenteses, na propria celula}}
+\newcommand\ufrj@ia@celula[3]{%
+  \setbox#1\vbox{%
+    \hsize#2\relax \@parboxrestore
+    \rightskip\z@\@plus2em \parfillskip\@flushglue
+    \parindent\z@ \emergencystretch3em
+    \clubpenalty\@M \widowpenalty\@M \brokenpenalty\@M
+    \let\footnote\ufrj@ia@nota
+    \strut\ignorespaces#3\unskip\strut\par}}
+\newcommand\ufrj@ia@medida[1]{\dimexpr\ht#1+\dp#1\relax}
+% #1 numero, #2 caixa do sistema, #3 caixa da finalidade (as duas copiadas)
+\newcommand\ufrj@ia@poelinha[3]{%
+  \ufrj@ia@alt\ufrj@ia@medida#2\relax
+  \ifdim\ufrj@ia@medida#3>\ufrj@ia@alt \ufrj@ia@alt\ufrj@ia@medida#3\relax\fi
+  \advance\ufrj@ia@alt2\ufrj@ia@pad
+  \nointerlineskip
+  \vbox{\offinterlineskip
+    \hbox to\textwidth{%
+      \vrule\@width\ufrj@ia@regua\@height\ufrj@ia@alt\kern\ufrj@ia@sep
+      \vbox to\ufrj@ia@alt{\vss\hbox to\ufrj@ia@wn{\strut#1\hss}\vss}\kern\ufrj@ia@sep
+      \vrule\@width\ufrj@ia@regua\kern\ufrj@ia@sep
+      \vbox to\ufrj@ia@alt{\vss\hbox to\ufrj@ia@ws{\copy#2\hss}\vss}\kern\ufrj@ia@sep
+      \vrule\@width\ufrj@ia@regua\kern\ufrj@ia@sep
+      \vbox to\ufrj@ia@alt{\vss\hbox to\ufrj@ia@wf{\copy#3\hss}\vss}\kern\ufrj@ia@sep
+      \vrule\@width\ufrj@ia@regua}%
+    \hrule\@height\ufrj@ia@regua}}
+\newcommand\ufrj@ia@cabecalho{%
+  \ufrj@ia@celula\ufrj@ia@P\ufrj@ia@ws{\bfseries\ufrj@ia@str{aisystem}}%
+  \ufrj@ia@celula\ufrj@ia@T\ufrj@ia@wf{\bfseries\ufrj@ia@str{aipurpose}}%
+  \vbox{\offinterlineskip\hrule\@height\ufrj@ia@regua\@width\textwidth
+    \ufrj@ia@poelinha{}\ufrj@ia@P\ufrj@ia@T}}
+% O que resta da folha para o CONTEUDO de uma linha, ja sem o cabecalho que
+% ainda falte, as folgas e a regua.
+\newcommand\ufrj@ia@medefolha{%
+  \ifdim\pagegoal=\maxdimen
+    \ufrj@ia@resta\@colroom
+  \else
+    \ufrj@ia@resta\dimexpr\pagegoal-\pagetotal-\pagedepth\relax
+  \fi
+  \ifufrj@ia@cab\advance\ufrj@ia@resta-\ufrj@ia@medida\ufrj@ia@C\fi
+  \advance\ufrj@ia@resta-\dimexpr2\ufrj@ia@pad+\ufrj@ia@regua+1pt\relax}
+\newcommand\ufrj@ia@soltacab{%
+  \ifufrj@ia@cab
+    \nointerlineskip\copy\ufrj@ia@C\nobreak\global\ufrj@ia@cabfalse
+  \fi}
+\newcommand\ufrj@ia@novafolha{\newpage\global\ufrj@ia@cabtrue\ufrj@ia@novatrue}
+% Reparte a caixa #1 em \ufrj@ia@P (o que cabe) e no resto.
+\newcommand\ufrj@ia@reparte[1]{%
+  \splittopskip\ht\strutbox \splitmaxdepth\dp\strutbox
+  \vbadness\@M \vfuzz\maxdimen
+  \setbox\ufrj@ia@P\vsplit#1to\ufrj@ia@resta
+  \setbox\ufrj@ia@P\vbox{\unvbox\ufrj@ia@P}}
+\newcommand\ufrj@ia@solta{%
+  \ufrj@ia@medefolha
+  \ufrj@ia@alt\ufrj@ia@medida\ufrj@ia@S\relax
+  \ifdim\ufrj@ia@medida\ufrj@ia@F>\ufrj@ia@alt \ufrj@ia@alt\ufrj@ia@medida\ufrj@ia@F\relax\fi
+  \ifdim\ufrj@ia@alt>\ufrj@ia@resta
+    \ufrj@ia@maistrue
+    \ufrj@ia@tentacorte
+  \else
+    \ufrj@ia@maisfalse
+    \ufrj@ia@soltacab
+    \ufrj@ia@poelinha{\theufrj@ia@linha}\ufrj@ia@S\ufrj@ia@F
+  \fi
+  \ifufrj@ia@mais\expandafter\ufrj@ia@solta\fi}
+% Nao cabe inteira. Corta aqui se a finalidade tem mais de 5 linhas, se cabem
+% ao menos 3 e se o sistema cabe; senao, a linha vai inteira para outra folha.
+\newcommand\ufrj@ia@tentacorte{%
+  \ufrj@ia@cortatrue
+  \ifdim\ufrj@ia@resta<3\baselineskip \ufrj@ia@cortafalse\fi
+  \ifdim\ufrj@ia@medida\ufrj@ia@F<5.5\baselineskip \ufrj@ia@cortafalse\fi
+  \ifdim\ufrj@ia@medida\ufrj@ia@S>\ufrj@ia@resta \ufrj@ia@cortafalse\fi
+  \ifufrj@ia@corta
+    \setbox\ufrj@ia@T\copy\ufrj@ia@F
+    \ufrj@ia@reparte\ufrj@ia@T
+    % Nao coube nem o primeiro pedaco indivisivel (uma figura, por exemplo).
+    \ifdim\ufrj@ia@medida\ufrj@ia@P>\ufrj@ia@resta \ufrj@ia@cortafalse\fi
+    \ifvoid\ufrj@ia@T \ufrj@ia@cortafalse\fi
+  \fi
+  \ifufrj@ia@corta
+    \setbox\ufrj@ia@F\box\ufrj@ia@T
+    \ufrj@ia@soltacab
+    \ufrj@ia@poelinha{\theufrj@ia@linha}\ufrj@ia@S\ufrj@ia@P
+    \ifufrj@ia@Slongo\setbox\ufrj@ia@S\vbox{}\else
+      \setbox\ufrj@ia@S\copy\ufrj@ia@Q\fi
+    \ufrj@ia@novafolha
+  \else
+    \ifufrj@ia@nova
+      \ufrj@ia@forca
+    \else
+      \ufrj@ia@novafolha
+    \fi
+  \fi}
+% Folha nova e ainda assim nao cabe: o nome do sistema, ou um pedaco
+% indivisivel, e mais alto do que a folha. O sistema tambem se reparte; o
+% indivisivel sai como esta, com aviso.
+\newcommand\ufrj@ia@forca{%
+  \ifdim\ufrj@ia@medida\ufrj@ia@S>\ufrj@ia@resta
+    \ufrj@ia@Slongotrue
+    \ufrj@ia@reparte\ufrj@ia@S \setbox\ufrj@ia@Q\box\ufrj@ia@P
+    \ifdim\ufrj@ia@medida\ufrj@ia@F>\ufrj@ia@resta
+      \ufrj@ia@reparte\ufrj@ia@F
+    \else
+      \setbox\ufrj@ia@P\box\ufrj@ia@F \setbox\ufrj@ia@F\vbox{}%
+    \fi
+    \ufrj@ia@soltacab
+    \ufrj@ia@poelinha{\theufrj@ia@linha}\ufrj@ia@Q\ufrj@ia@P
+    \ufrj@ia@novafolha
+  \else
+    \ClassWarning{ufrj}{Declaracao de IA: a linha \theufrj@ia@linha\space tem um
+      elemento mais alto do que a folha}%
+    \ufrj@ia@soltacab
+    \ufrj@ia@poelinha{\theufrj@ia@linha}\ufrj@ia@S\ufrj@ia@F
+    \ufrj@ia@maisfalse
+  \fi}
+\newcommand\aisystem[2]{%
+  \ifufrj@ia@dentro
+    \par
+    \refstepcounter{ufrj@ia@linha}%
+    \ufrj@ia@celula\ufrj@ia@S\ufrj@ia@ws{#1}%
+    \ufrj@ia@celula\ufrj@ia@Q\ufrj@ia@ws{#1\par\ufrj@ia@str{aicontinued}}%
+    \ufrj@ia@celula\ufrj@ia@F\ufrj@ia@wf{#2}%
+    \ufrj@ia@novafalse \ufrj@ia@Slongofalse
+    \ufrj@ia@solta
+  \else
+    \ClassError{ufrj}{\string\sistemaia\space fora do ambiente
+      declaracaoia}{Escreva-o entre \string\begin{declaracaoia} e
+      \string\end{declaracaoia}.}%
+  \fi}
+% --- o ambiente
+\newcommand\ufrj@ia@titulo{%
+  \ifufrj@ia@numerada\else
+    \ifufrj@ia@sumario
+      \ClassWarningNoLine{ufrj}{Declaracao de IA: pagina sem numero nao tem o
+        que mostrar no\MessageBreak sumario; a entrada nao foi feita}%
+      \ufrj@ia@sumariofalse
+    \fi
+  \fi
+  \ifufrj@ia@sumario\else\let\addcontentsline\@gobblethree\fi
+  \@nameuse{ufrj@ia@titulo@\ufrj@ia@tipo}{\ufrj@ia@str{aititle}}}
+\@namedef{ufrj@ia@titulo@avulsa}#1{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{}#1}}
+\@namedef{ufrj@ia@titulo@capitulo}#1{%
+  \if@ufrjappendix
+    \ClassError{ufrj}{Declaracao de IA com tipo=capitulo depois de
+      \string\appendix}{O capitulo sairia com letra. Ponha-a antes de
+      \string\appendix, ou use outro tipo.}%
+  \fi
+  \chapter{#1}}
+\@namedef{ufrj@ia@titulo@apendice}#1{%
+  \if@ufrjannex
+    \ClassError{ufrj}{Declaracao de IA com tipo=apendice depois de
+      \string\annex}{Os apendices vem antes dos anexos (3.1.4).}%
+  \fi
+  \if@ufrjappendix\else\appendix\fi
+  \chapter{#1}}
+\@namedef{ufrj@ia@titulo@anexo}#1{%
+  \if@ufrjannex\else\annex\fi
+  \chapter{#1}}
+\newenvironment{aideclaration}[1][]{%
+  \setupaideclaration{#1}%
+  \global\ufrj@ia@feitatrue
+  \if@openright\cleardoublepage\else\clearpage\fi
+  \ufrj@ia@pagina\c@page
+  \ifufrj@ia@numerada\else
+    \def\thepage{\arabic{page}-declaracaoia}%
+    \pagestyle{empty}%
+  \fi
+  \ufrj@ia@titulo
+  \ifufrj@ia@numerada\else\thispagestyle{empty}\fi
+  \setcounter{ufrj@ia@linha}{0}%
+  {\parindent\z@ \ufrj@ia@statement\par
+   \vspace{\baselineskip}\ufrj@ia@str{ailead}\par}%
+  \nobreak\vspace{.5\baselineskip}%
+  \singlespacing
+  \parskip\z@skip
+  \settowidth\ufrj@ia@wn{00}%
+  \ufrj@ia@vao\dimexpr\textwidth-4\ufrj@ia@regua-6\ufrj@ia@sep-\ufrj@ia@wn\relax
+  \ufrj@ia@ws\ufrj@ia@largura\ufrj@ia@vao
+  \ufrj@ia@wf\dimexpr\ufrj@ia@vao-\ufrj@ia@ws\relax
+  \setbox\ufrj@ia@C\vbox{\ufrj@ia@cabecalho}
+  \global\ufrj@ia@cabtrue
+  \ufrj@ia@dentrotrue
+  \ignorespaces
+}{%
+  \par
+  \ifnum\c@ufrj@ia@linha=\z@
+    \ClassWarning{ufrj}{Declaracao de IA sem nenhum \string\sistemaia: o art. 14
+      da Portaria CAPES 494/2026 pede os sistemas e a finalidade}%
+  \fi
+  \clearpage
+  \ifufrj@ia@numerada\else\global\c@page\ufrj@ia@pagina\fi
+}
+% Quem nao usou IA diz isso a classe, e o aviso se cala. Nao imprime nada.
+\newcommand\noaiuse{\global\ufrj@ia@semusotrue}
+\AtEndDocument{%
+  \ifufrj@ia@feita
+    \ifufrj@ia@semuso
+      \ClassWarningNoLine{ufrj}{Ha uma declaracao de uso de IA e tambem
+        \string\semusodeia}%
+    \fi
+  \else\ifufrj@ia@semuso\else\ifufrj@ia@obrigatoria
+    \ifnum\ufrj@thisvolume<\ufrj@nvolumes\relax\else
+      \ClassWarningNoLine{ufrj}{Falta a declaracao de uso de IA (Portaria CAPES
+        494/2026, art. 14).\MessageBreak Use o ambiente declaracaoia ou, se
+        nenhuma IA foi usada,\MessageBreak \string\semusodeia}%
+    \fi
+  \fi\fi\fi}
+% O ambiente nao tem \let: cada nome e um ambiente, e o apelido chama o original.
+\newenvironment{declaracaoia}{\aideclaration}{\endaideclaration}
+%    \end{macrocode}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+%    \begin{macrocode}
 % ---------------------------------------------------------------------------
 % OS APELIDOS EM PORTUGUES. Todo comando publico que a classe cria -- os que
 % nao existem no LaTeX -- tem dois nomes: o ingles, que e o que carrega o
@@ -9232,6 +9659,10 @@ postamble
 \let\dedicatoria\dedication
 \let\configuracaolivre\freeconfig
 \let\anexo\annex
+\let\sistemaia\aisystem
+\let\semusodeia\noaiuse
+\let\configuradeclaracaoia\setupaideclaration
+\let\nomedoautor\authorfullname
 \let\universidade\university
 \let\cidade\city
 \let\estado\state
@@ -10934,6 +11365,21 @@ postamble
 \ufrjdefstring{spanish}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{spanish}{degnamemsc}  {Maestro}
 \ufrjdefstring{spanish}{degnamedsc}  {Doctor}
+\ufrjdefstring{spanish}{aititle}{Declaración de uso de herramientas de
+  Inteligencia Artificial (IA)}
+\ufrjdefstring{spanish}{aistatement}{Yo, \authorfullname, declaro que utilicé
+  herramientas de Inteligencia Artificial en la elaboración de este trabajo,
+  según se describe a continuación. No se introdujeron datos sensibles,
+  personales o protegidos en las herramientas de IA. Asumo íntegramente la
+  responsabilidad por el contenido del trabajo, habiendo verificado, adaptado y
+  complementado todos los resultados generados por las herramientas. El uso de
+  IA no sustituyó (a)~el pensamiento crítico, (b)~el análisis de los datos
+  primarios ni (c)~la argumentación científica que fundamentan esta
+  investigación.}
+\ufrjdefstring{spanish}{ailead}{Herramienta de IA utilizada y su finalidad:}
+\ufrjdefstring{spanish}{aisystem}{Sistema de IA utilizado}
+\ufrjdefstring{spanish}{aipurpose}{Finalidad}
+\ufrjdefstring{spanish}{aicontinued}{(continuación)}
 \ufrjdefstring{spanish}{appendix}        {Apéndice}
 \ufrjdefstring{spanish}{annex}           {Anexo}
 \ufrjdefstring{spanish}{frame}           {Cuadro}
@@ -11015,6 +11461,20 @@ postamble
 \ufrjdefstring{french}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{french}{degnamemsc}  {Maître}
 \ufrjdefstring{french}{degnamedsc}  {Docteur}
+\ufrjdefstring{french}{aititle}{Déclaration d'utilisation d'outils
+  d'intelligence artificielle (IA)}
+\ufrjdefstring{french}{aistatement}{Je, \authorfullname, déclare avoir utilisé
+  des outils d'intelligence artificielle dans l'élaboration de ce travail, comme
+  décrit ci-dessous. Aucune donnée sensible, personnelle ou protégée n'a été
+  saisie dans les outils d'IA. J'assume l'entière responsabilité du contenu du
+  travail, ayant vérifié, adapté et complété toutes les productions générées par
+  les outils. L'utilisation de l'IA n'a remplacé ni (a)~la pensée critique, ni
+  (b)~l'analyse des données primaires, ni (c)~l'argumentation scientifique qui
+  fondent cette recherche.}
+\ufrjdefstring{french}{ailead}{Outil d'IA utilisé et sa finalité:}
+\ufrjdefstring{french}{aisystem}{Système d'IA utilisé}
+\ufrjdefstring{french}{aipurpose}{Finalité}
+\ufrjdefstring{french}{aicontinued}{(suite)}
 \ufrjdefstring{french}{appendix}        {Annexe}
 \ufrjdefstring{french}{annex}           {Annexe}
 \ufrjdefstring{french}{frame}           {Encadré}
@@ -11095,6 +11555,20 @@ postamble
 \ufrjdefstring{italian}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{italian}{degnamemsc}  {Magistrale}
 \ufrjdefstring{italian}{degnamedsc}  {Dottore}
+\ufrjdefstring{italian}{aititle}{Dichiarazione di utilizzo di strumenti di
+  Intelligenza Artificiale (IA)}
+\ufrjdefstring{italian}{aistatement}{Io, \authorfullname, dichiaro di aver
+  utilizzato strumenti di Intelligenza Artificiale nell'elaborazione di questo
+  lavoro, come descritto di seguito. Nessun dato sensibile, personale o protetto
+  è stato inserito negli strumenti di IA. Mi assumo la piena responsabilità del
+  contenuto del lavoro, avendo verificato, adattato e integrato tutti i
+  risultati generati dagli strumenti. L'uso dell'IA non ha sostituito (a)~il
+  pensiero critico, (b)~l'analisi dei dati primari né (c)~l'argomentazione
+  scientifica su cui si fonda questa ricerca.}
+\ufrjdefstring{italian}{ailead}{Strumento di IA utilizzato e sua finalità:}
+\ufrjdefstring{italian}{aisystem}{Sistema di IA utilizzato}
+\ufrjdefstring{italian}{aipurpose}{Finalità}
+\ufrjdefstring{italian}{aicontinued}{(continua)}
 \ufrjdefstring{italian}{appendix}        {Appendice}
 \ufrjdefstring{italian}{annex}           {Allegato}
 \ufrjdefstring{italian}{frame}           {Riquadro}

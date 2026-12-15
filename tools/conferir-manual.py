@@ -75,6 +75,9 @@ PADRAO_LATEX = {
     # longtable: tipo da legenda redefinido localmente em quadrolongo/longframe.
     "LTcaptype",
     "PackageWarning", "thepage", "theHchapter", "contentsline",
+    # so dentro da declaracao de uso de IA: a nota de rodape nas celulas da
+    # tabela, e a entrada do sumario quando ela nao deve sair.
+    "footnote", "addcontentsline",
     # nomes do babel: "ver"/"ver tambem" nas remissivas do indice (NBR 6034)
     "seename", "alsoname",
 }
