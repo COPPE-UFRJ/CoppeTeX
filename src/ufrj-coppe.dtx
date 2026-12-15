@@ -63,7 +63,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.0.1}{2026/12/08}{A closing sheet with the notice of the COPPE Registro: the work must include the folha adicional for the Coleta CAPES, available on the Registro webpage and filled by the Coordenacao of the Programa. On by default; the style options semaviso and nowarning, or the same names as class options, leave it out, and aviso turns it back on.}
 % \changes{v5.0}{2026/09/15}{First version of the COPPE unit style, split out of the class: the institute, the thirteen Programas, the right-hand logo, the COPPE phrases of the abstract header and the COPPE norm in the colophon, plus the names the class had until v4.1, the coppe compatibility class and the example documents, which all use this style.}
 %
-% \ProvidesFile{ufrj-coppe.dtx}[2026/12/12 v5.0.3 CoppeTeX]
+% \ProvidesFile{ufrj-coppe.dtx}[2026/12/15 v5.0.4 CoppeTeX]
 % \GetFileInfo{ufrj-coppe.dtx}
 %
 % \title{O estilo \texttt{ufrj-coppe}\\
@@ -2526,7 +2526,7 @@ latexmk -pdf tese
 %    \begin{macrocode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{ufrj-coppe}[2026/12/12 v5.0.3 CoppeTeX COPPE/UFRJ unit style]
+\ProvidesPackage{ufrj-coppe}[2026/12/15 v5.0.4 CoppeTeX COPPE/UFRJ unit style]
 % O estilo so faz sentido com a classe: o que ele declara, e a classe que le.
 % Sem ela os comandos de declaracao nem existem, e o erro seria um "Undefined
 % control sequence" na primeira declaracao, sem dizer o que falta.
@@ -2707,7 +2707,7 @@ latexmk -pdf tese
 %    \begin{macrocode}
 %<*compat>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesClass{coppe}[2026/12/12 v5.0.3 CoppeTeX compatibility class: ufrj with ufrj-coppe]
+\ProvidesClass{coppe}[2026/12/15 v5.0.4 CoppeTeX compatibility class: ufrj with ufrj-coppe]
 \ClassWarningNoLine{coppe}{A classe coppe agora e a classe ufrj com o estilo\MessageBreak
   ufrj-coppe. Este documento compila como esta, mas troque\MessageBreak
   \string\documentclass[...]{coppe} por\MessageBreak
