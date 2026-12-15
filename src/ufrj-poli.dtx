@@ -58,6 +58,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % os guardas de modulo dizem para qual arquivo gerado cada trecho vai. O
 % ufrj-poli.ins diz o resto.
 % \fi
+% \changes{v5.0.4}{2026/12/15}{The examples and iniciottc.tex carry the declaration of AI use.}
 % \changes{v5.0.2}{2026/12/08}{iniciottc.tex brings each chapter, the appendix and the annex with include, which opens a new sheet; the guide tells how to convert the catalogue card before including it (\#172).}
 % \changes{v5.0.1}{2026/12/08}{New iniciottc.tex: the starting point of an undergraduate project, with the chapters, appendix, annex, figure and database of the shared model in capitulos/, imagens/ and referencias.bib.}
 % \changes{v5.0}{2026/09/21}{First version of the Escola Politecnica unit style: the school, its thirteen departments with the course and the title each one confers, the name the Poli gives to the undergraduate work (Projeto de Graduacao), and an example document. It uses the grad work type of the class.}
@@ -522,6 +523,14 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 
   \backmatter
   \printbibliography
+
+  %% DECLARAÇÃO DE USO DE IA (Portaria CAPES 494/2026, art. 14): um \sistemaia
+  %% para cada sistema usado, com a finalidade. Se você não usou IA, apague o
+  %% ambiente e escreva \semusodeia.
+  \begin{declaracaoia}
+    \sistemaia{Nome e versão do sistema}
+      {Para que foi usado, e como o resultado foi conferido.}
+  \end{declaracaoia}
 \end{document}
 %</poliexemplo>
 %    \end{macrocode}
@@ -642,6 +651,14 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 
   \annex
   \include{capitulos/anexo}
+
+  %% DECLARAÇÃO DE USO DE IA (Portaria CAPES 494/2026, art. 14): um \sistemaia
+  %% para cada sistema usado, com a finalidade. Se você não usou IA, apague o
+  %% ambiente e escreva \semusodeia.
+  \begin{declaracaoia}
+    \sistemaia{Nome e versão do sistema}
+      {Para que foi usado, e como o resultado foi conferido.}
+  \end{declaracaoia}
 \end{document}
 %</iniciottc>
 %    \end{macrocode}
@@ -832,6 +849,10 @@ def soma(a, b):
   \backmatter
   \printbibliography
   \printglossarylist
+
+  \begin{declaracaoia}
+    \sistemaia{DeepL}{Traducao do resumo, revista pelo autor.}
+  \end{declaracaoia}
   \printindex
 \end{document}
 %</polimaxexemplo>
@@ -857,6 +878,8 @@ def soma(a, b):
 \documentclass[grad]{ufrj}
 \usepackage{ufrj-poli}
 
+% Um guia nao e trabalho academico: a falta da declaracao de IA nao e aviso.
+\configuradeclaracaoia{obrigatoria=nao}
 \begin{document}
   \title{Guia Passo a Passo para Usar o CoppeTeX}
   \subtitle{a montagem do trabalho e o que preencher no \texttt{.tex}, para
@@ -1038,6 +1061,7 @@ meu-projeto/
   \include{capitulos/apendice}
   \annex
   \include{capitulos/anexo}
+  \begin{declaracaoia}  ...  \end{declaracaoia}
 \end{document}
 \end{verbatim}
 
@@ -1129,7 +1153,10 @@ pdftoppm -png -r 300 -singlefile ficha.pdf ficha
   \textbf{Pós-textual} --- depois do \verb|\backmatter|: as referências
   (\verb|\printbibliography|) e, então, os apêndices (depois de \verb|\appendix|)
   e os anexos (depois de \verb|\annex|). Apêndice é material do autor; anexo é de
-  terceiros.
+  terceiros. Por fim vem a declaração de uso de IA: o ambiente
+  \verb|declaracaoia|, com um \verb|\sistemaia{sistema}{finalidade}| para cada
+  sistema. Quem não usou IA escreve \verb|\semusodeia| no lugar; sem um dos
+  dois, a classe avisa no \texttt{.log}.
 
   \chapter{Compilar e depositar}
 
@@ -1283,6 +1310,12 @@ signatures of \verb|\advisor|, \verb|\coadvisor| and \verb|\examiner|, warning
 once that the board comes out without the institution that 3.1.2.1.3(e) asks
 for. It relaxes no rule of the class --- the order of the pre-textual elements
 is an error there too.
+
+\medskip
+\textbf{The declaration of AI use} comes from the class, with its defaults and
+its text: \verb|\begin{declaracaoia}| with one
+\verb|\sistemaia{system}{purpose}| per row, or \verb|\semusodeia| if no AI was
+used. Without either, the class warns.
 
 \medskip
 Start from \texttt{iniciottc.tex}: a complete project with its chapters in
