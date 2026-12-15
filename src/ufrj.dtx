@@ -233,6 +233,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.0}{2026/09/17}{The logos are printed on the capa only. The folha de rosto repeated the capa's logo line; Annex B, which is the model of the folha de rosto, and the two sheets of the SiBI model carry no image there. Annex A puts the two logos on the CAPA and marks both as optional.}
 % \changes{v5.0}{2026/09/17}{The folha de rosto and the folha de aprovacao are written entirely in Portuguese, whatever the language of the work. The research-line label, the coadvisor label and the two approval labels followed the main language while the natureza and the advisor label did not, so an English or Spanish work came out with half of each sheet in each language. The class manual and section 7 of the Norma COPPE already stated the rule: these sheets are institutional identity. The four now read the Portuguese key through ufrj@unitstr, which still honours a text the unit declared.}
 % \changes{v5.0}{2026/09/17}{The reference above each abstract is composed like the references in the list: aligned to the left margin only, the title in bold and the subtitle out of it, and an em dash before the vinculacao academica. 4.2 asks for one presentation for every reference in the work; this one was justified, set the title flat and used an en dash, so the same reference had two shapes in the same work.}
+% \changes{v5.0.4}{2026/12/15}{The sumario came out empty under older LaTeX kernels, TeX Live 2023 among them: four empty macros were long, and the test against the empty macro took every work for one in several volumes.}
 % \changes{v5.0.3}{2026/12/12}{New environment quadrolongo (longframe), a longtable captioned as a quadro, and a warning, never an error, when a table or a longtable has its sides ruled (the column specification opens or closes with a vertical rule): by the 2.11 of the Manual, after the IBGE, that is a quadro (\#175). semavisoquadro (noframewarning) silences it.}
 % \changes{v5.0}{2026/10/28}{The delivery keeps beside the document only the class, the unit style, the examples, the .bib, ufrj.ist and latexmkrc; the biblatex styles, every language file and the logos go to a coppetex/ folder, which the class adds to input@path and to the graphicspath. It compiles with pdflatex by hand, the editor's button, latexmk or Overleaf, without latexmkrc or TEXINPUTS. The language folders are gone, since every language is in coppetex/.}
 % \changes{v5.0}{2026/10/29}{Equations follow the same option as the floats: numbered through the whole work by default, (1), (2), as in the only example, that of 5.7 of NBR 14724; within the chapter, (4.1), under numeracaoporcapitulo. The Manual (2.9) and the NBR ask only for the number in parentheses, on the right.}
@@ -6486,7 +6487,11 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % A ordem de compilacao e a de sempre, duas ou tres vezes cada, alternando os
 % volumes: na primeira rodada os arquivos do vizinho ainda nao existem, e a
 % classe avisa e segue; na segunda tudo esta no lugar.
-\newcommand\ufrj@volfiles{}
+% Vazias com \newcommand*: a forma sem estrela e \long, e ha nucleos do LaTeX (o do
+% TeX Live 2023, por exemplo) em que uma macro \long vazia nao e igual a \@empty.
+% Ali a classe achava que todo trabalho tinha varios volumes, e o sumario saia
+% vazio. O rtu31 guarda a regra para a classe toda.
+\newcommand*\ufrj@volfiles{}
 \newcommand\volumefiles[1]{\gdef\ufrj@volfiles{#1}}
 % A folha em que ESTE volume comeca, lida do .vol do volume anterior.
 \newcommand\ufrj@volstart{0}
@@ -6507,7 +6512,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \ifx\ufrj@volfiles\@empty\else
     \ufrj@forvolumes{\ufrj@readprev}%
   \fi}
-\newcommand\ufrj@prevstem{}
+\newcommand*\ufrj@prevstem{}
 \newcommand\ufrj@readprev[2]{%
   \ufrj@setthis{#1}%
   \ifx\ufrj@@this\ufrj@jobname
@@ -6730,8 +6735,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % sempre tem valor: aqui ela sai por pedido, e nao por ter valor; o argumento
 % opcional troca o texto so nesta folha. Um rotulo novo da classe e uma chave na
 % tabela, nos cinco idiomas, e um comando como o da area.
-\newcommand\ufrj@rostotroca{}
-\newcommand\ufrj@arearostotexto{}
+\newcommand*\ufrj@rostotroca{}
+\newcommand*\ufrj@arearostotexto{}
 \newcommand\titlepageconcentrationarea[1][]{%
   \gdef\ufrj@arearostotexto{#1}%
   \gdef\ufrj@rostotroca{%
