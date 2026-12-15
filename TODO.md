@@ -81,6 +81,9 @@ um — o que cada um confere:
   `Solicitante` (terminologia de patentes), `mscdiss` como `Tesis de Maestría`
   (ou `Tesina`). Gerar `example_es.pdf` e pedir a alguém do PESC ou de outro
   Programa que marque o que mudaria.
+- **Revisão da declaração de uso de IA em espanhol, francês e italiano.** O
+  português e o inglês são os do modelo da CPGP; os outros três são tradução
+  nossa, nas chaves `ai...` dos pacotes de idioma, e falta um falante nativo lê-los.
 
 ## 2. Distribuição
 
