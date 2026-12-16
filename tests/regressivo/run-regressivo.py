@@ -334,9 +334,10 @@ def um_teste_python(caminho):
             bug = linha.strip()[4:].strip()
             break
     p = rodar([sys.executable, caminho], AQUI)
-    if p.returncode == 0:
-        return bug, [], [], False
     saida = p.stdout.decode("utf-8", "replace").strip().splitlines()
+    if p.returncode == 0:
+        # O que o teste deixou de provar nao pode sumir atras de um `ok'.
+        return bug, [], [l for l in saida if l.startswith("pulado:")], False
     return bug, ["saiu com codigo %d" % p.returncode] + saida[-6:], [], False
 
 
