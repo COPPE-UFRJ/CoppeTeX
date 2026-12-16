@@ -153,6 +153,21 @@ seu `.tex`; o `latexmkrc` já diz o que fazer.
 Para **instalar de vez**, ponha os arquivos em `tex/latex/ufrj` da sua árvore
 local do TeX e rode `texhash` (TeX Live) ou `initexmf --update-fndb` (MiKTeX).
 
+## Atualizar a classe no meio do trabalho
+
+Troque os arquivos da classe e não toque nos seus:
+
+1. Guarde uma cópia da pasta e o último PDF.
+2. Abra o `.zip` novo em **outra pasta**. Por cima do trabalho, ele apagaria os
+   seus `capitulos/` e `referencias.bib`, que têm os mesmos nomes dos de exemplo.
+3. Copie, substituindo, só `ufrj.cls`, `ufrj-coppe.sty`, `ufrj.ist`, `latexmkrc` e a
+   pasta `coppetex/` inteira.
+4. Apague os auxiliares (`latexmk -C`), compile e compare com o PDF guardado.
+
+Não edite esses arquivos: a atualização os substitui. Os seus comandos ficam num
+`.sty` seu. Mais em
+[Versões e atualização](https://coppe-ufrj.github.io/CoppeTeX/faq.html#versoes).
+
 ## Antes de depositar
 
 - O PDF sai em **PDF/A-2b** por padrão, como exige o item 2.2(d) do Manual.
