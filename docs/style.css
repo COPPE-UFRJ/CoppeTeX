@@ -75,3 +75,4 @@ nav a[aria-current="page"]{color:var(--wine)}
 .norma-ref a,#declarar>p a{color:var(--wine);border-bottom:1px solid #cdbfc0}
 .norma q{font-weight:600;quotes:'“' '”' '‘' '’'}
 #declarar>p{max-width:820px}
+.filename a{color:var(--wine);text-decoration:underline}
