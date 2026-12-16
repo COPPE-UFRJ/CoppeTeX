@@ -85,6 +85,13 @@ comparar depois de cada mudança.
 3. Regra: o JSON **só** é regerado se uma diferença for **intencional** e explicada
    no commit (não deveria acontecer neste branch, porque todos os padrões ficam).
 
+> **Como ficou (16/12/2026).** Não há JSON nem cópia congelada: o `rtu22` tira a
+> referência do git, o último commit do `master` que o branch contém
+> (`git merge-base`), gera dela a classe e os documentos e compara. Fundir o
+> `master` no branch atualiza a referência. `COPPETEX_REFERENCIA=<commit ou tag>`
+> escolhe outra. Onde este plano diz "regerar a referência", não há mais o que
+> regerar.
+
 **Pronto quando:** `rtu22` passa no próprio `master` (prova que o teste é estável)
 e no `ideando` recém-criado.
 
