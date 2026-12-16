@@ -154,7 +154,7 @@ local do TeX e rode `texhash` (TeX Live) ou `initexmf --update-fndb` (MiKTeX).
 - **Declaração de uso de IA** (Portaria CAPES 494/2026): no fim do trabalho,
   `\begin{declaracaoia}` com um `\sistemaia{sistema}{finalidade}` para cada
   sistema. Quem não usou IA escreve `\semusodeia`. Sem um dos dois, a classe
-  avisa no `.log`.
+  avisa no `.log`. As regras: [Uso de IA](https://coppe-ufrj.github.io/CoppeTeX/uso-de-ia.html).
 - O trabalho termina com uma folha que reproduz o **aviso do Registro da
   COPPE**: a folha adicional com as informações para a Coleta CAPES está em
   <https://registro.daac.coppe.ufrj.br/deposito-de-defesas/depositos-2/> e é
