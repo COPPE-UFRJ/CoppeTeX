@@ -529,7 +529,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   %% ambiente e escreva \semusodeia.
   \begin{declaracaoia}
     \sistemaia{Nome e versão do sistema}
-      {Para que foi usado, e como o resultado foi conferido.}
+      {Em que fase e para que foi usado, e como o resultado foi conferido.}
   \end{declaracaoia}
 \end{document}
 %</poliexemplo>
@@ -657,7 +657,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   %% ambiente e escreva \semusodeia.
   \begin{declaracaoia}
     \sistemaia{Nome e versão do sistema}
-      {Para que foi usado, e como o resultado foi conferido.}
+      {Em que fase e para que foi usado, e como o resultado foi conferido.}
   \end{declaracaoia}
 \end{document}
 %</iniciottc>
@@ -1156,7 +1156,8 @@ pdftoppm -png -r 300 -singlefile ficha.pdf ficha
   terceiros. Por fim vem a declaração de uso de IA: o ambiente
   \verb|declaracaoia|, com um \verb|\sistemaia{sistema}{finalidade}| para cada
   sistema. Quem não usou IA escreve \verb|\semusodeia| no lugar; sem um dos
-  dois, a classe avisa no \texttt{.log}.
+  dois, a classe avisa no \texttt{.log}. As normas estão em
+  \url{https://coppe-ufrj.github.io/CoppeTeX/uso-de-ia.html}.
 
   \chapter{Compilar e depositar}
 
@@ -1314,7 +1315,8 @@ is an error there too.
 \medskip
 \textbf{The declaration of AI use} comes from the class, with its defaults and
 its text: \verb|\begin{declaracaoia}| with one
-\verb|\sistemaia{system}{purpose}| per row, or \verb|\semusodeia| if no AI was
+\verb|\sistemaia{system}{purpose}| per row (version and research phase too, for
+CNPq grantees), or \verb|\semusodeia| if no AI was
 used. Without either, the class warns.
 
 \medskip
