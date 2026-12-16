@@ -31,8 +31,9 @@ O QUE SE COMPARA.
     pdflatex ate estabilizar) nas duas pastas.
   * Folha por folha: o numero de folhas; a sequencia de palavras; a posicao de
     cada palavra (tolerancia de 0,02 cm); e, por fragmento, o nome da fonte e o
-    corpo. A hora da compilacao e o numero da versao, que o colofao escreve, nao
-    contam: mudam sem que a classe tenha mudado de comportamento.
+    corpo. A hora da compilacao, que o colofao escreve, nao conta. O numero e a
+    data da versao, que ele tambem escreve, sao os da referencia nos dois lados:
+    "5.1" e mais curto do que "5.0.4", e o resto da linha andava.
 
 A falha lista as primeiras diferencas, com o documento, a folha e a palavra.
 
@@ -125,10 +126,6 @@ def versao(dtx):
     return m.group(1) if m else "?"
 
 
-def le_atual():
-    return io.open(os.path.join(RAIZ, "src", "ufrj.dtx"), encoding="utf-8").read()
-
-
 def tl_antigo(pasta):
     if os.environ.get("COPPETEX_TL_ANTIGO"):
         p = os.path.join(pasta, "ufrj.cbx")
@@ -178,11 +175,28 @@ def prepara_referencia(sha, pasta):
     tl_antigo(pasta)
 
 
+def iguala_versao(ref, pasta):
+    """Poe na classe atual o numero e a data da versao da classe de referencia."""
+    def le(onde):
+        return io.open(os.path.join(onde, "ufrj.cls"), encoding="utf-8").read()
+    velha, nova = le(ref), le(pasta)
+    for macro in ("fileversion", "filedate"):
+        padrao = re.compile(r"(\\def\\%s)\{([^}]*)\}" % macro)
+        achado = padrao.search(velha)
+        if not achado or not padrao.search(nova):
+            relatar(["nao achei o \\%s no ufrj.cls: sem ele, a troca de versao "
+                     "passa por mudanca da classe" % macro])
+        valor = achado.group(2)
+        nova = padrao.sub(lambda m: "%s{%s}" % (m.group(1), valor), nova, count=1)
+    io.open(os.path.join(pasta, "ufrj.cls"), "w", encoding="utf-8").write(nova)
+
+
 def prepara_atual(ref, pasta):
     shutil.copytree(ref, pasta)
     for g in DA_CLASSE_GLOB:
         for origem in glob.glob(os.path.join(SRC, g)):
             shutil.copy(origem, pasta)
+    iguala_versao(ref, pasta)
     tl_antigo(pasta)
 
 
@@ -222,7 +236,7 @@ def palavras(pdf):
                          ).stdout.decode("utf-8", "replace")
     folhas = []
     for bloco in PAGINA.split(out)[1:]:
-        folhas.append([(neutra(m.group(5)), float(m.group(1)),
+        folhas.append([(HORA.sub("HH:MM", m.group(5)), float(m.group(1)),
                         float(m.group(2)))
                        for m in PALAVRA.finditer(bloco)])
     return folhas
@@ -231,15 +245,6 @@ def palavras(pdf):
 # O colofao diz a hora da compilacao ("as 03:38,"), e as duas versoes nao
 # compilam no mesmo minuto: a hora nao e diferenca da classe.
 HORA = re.compile(r"^\d{1,2}:\d{2}(?=,?$)")
-
-
-def neutra(palavra):
-    """A palavra sem o que muda de uma versao para outra sem ser a classe.
-
-    O colofao tambem diz a versao da classe: quando o branch sobe de numero, ele
-    muda, e so ele."""
-    palavra = HORA.sub("HH:MM", palavra)
-    return VERSOES.sub("VERSAO", palavra) if VERSOES else palavra
 
 
 FONTE = re.compile(r'<fontspec id="(\d+)" size="([\d.]+)" family="([^"]*)"')
@@ -308,12 +313,7 @@ def compara(nome, pdf_ref, pdf_atual):
 
 SHA = acha_referencia()
 DTX_REF = (git("show", SHA + ":src/ufrj.dtx") or b"").decode("utf-8", "replace")
-DTX_ATUAL = le_atual()
 REF = "%s (%s)" % (versao(DTX_REF), SHA[:7])
-# O numero inteiro, com ou sem o "v", e nao um pedaco de outro (15.0.4, 5.0.41).
-VERSOES = re.compile(r"(?<![\d.])v?(?:%s)(?!\.?\d)" % "|".join(
-    re.escape(v) for v in sorted({versao(DTX_REF), versao(DTX_ATUAL)},
-                                 key=len, reverse=True)))
 pulados = []
 
 if not os.environ.get("COPPETEX_REFERENCIA") and \
