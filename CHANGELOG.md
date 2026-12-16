@@ -27,6 +27,10 @@ ISO-8601.
   2023. Quatro macros vazias nasciam `\long` e não eram iguais a `\@empty`; a
   classe tomava todo trabalho por uma obra em vários volumes. O mesmo defeito
   atingia o campo da folha de rosto de `\titlepageconcentrationarea`.
+- **Correção: a folha do aviso do Registro contava no total de folhas.** As
+  folhas finais (o aviso e, com `folhaadicionalnofim`, a folha adicional) não
+  têm fólio nem contam, mas cada uma somava uma folha ao total que a ficha de
+  rascunho imprime.
 
 ## [5.0.3] — 2026-12-12 — Quadro longo e aviso de tabela com borda lateral (#175)
 
