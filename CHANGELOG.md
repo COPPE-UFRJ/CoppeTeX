@@ -43,6 +43,9 @@ fontes idênticas.
   para acrescentar o prenome só quando o sobrenome **e o ano** coincidem (NBR
   10520:2023, 6.1.5; 4.1.1.2b do Manual). Agora o `ufrj.cbx` decide sozinho, e
   a chamada sai igual e conforme em qualquer versão do biblatex.
+- **Correção: `\hologo{LaTeX}` num título** parava a compilação no TeX Live
+  2023 ("Unknown logo `LATEX'"): a caixa alta do título atingia o nome do
+  logotipo.
 - Textos novos nos cinco idiomas; manual da classe, referências rápidas, guias,
   `manual.tex`, READMEs, FAQ e exemplos atualizados — o `coppe-max-exemplo`
   ganhou o bloco `\ufrjsetup` comentado e um capítulo com os recursos ligados.
