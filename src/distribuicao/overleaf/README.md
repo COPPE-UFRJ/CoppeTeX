@@ -65,7 +65,8 @@ renomeá-lo); para ver um exemplo, troque ali e compile.
 A Portaria CAPES 494/2026 manda declarar no trabalho os sistemas de IA usados e a
 finalidade. O `inicio` já traz o ambiente `declaracaoia` no fim: preencha um
 `\sistemaia{sistema}{finalidade}` para cada sistema ou, se não usou nenhum,
-troque o ambiente por `\semusodeia`.
+troque o ambiente por `\semusodeia`. As regras estão em
+[Uso de IA](https://coppe-ufrj.github.io/CoppeTeX/uso-de-ia.html).
 
 ## A folha adicional e o aviso do Registro
 
