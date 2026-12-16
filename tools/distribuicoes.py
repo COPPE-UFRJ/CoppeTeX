@@ -8,7 +8,9 @@
     python tools/distribuicoes.py --normas     so converte as normas de src/normas
     python tools/distribuicoes.py --montar     so monta dist-coppe, dist-poli e dist-biblatex
     python tools/distribuicoes.py --zip        so fecha dist-coppe.zip, dist-poli.zip
-                                               e dist-biblatex.zip no raiz
+                                               e dist-biblatex.zip no raiz, mais
+                                               dist-coppe-atualiza.zip e
+                                               dist-poli-atualiza.zip
     python tools/distribuicoes.py --site       so atualiza docs/pdfs/ (o site do
                                                GitHub Pages) com os PDFs das dist-*
     python tools/distribuicoes.py --ctan       so o pacote do CTAN (da COPPE), em build/
@@ -192,6 +194,29 @@ DISTRIBUICOES = {
         + [_b("spanish-ufrj.lbx"), _b("french-ufrj.lbx"), _b("italian-ufrj.lbx")]
     ),
 }
+
+# ---------------------------------------------------------------------------
+# Os .zip de ATUALIZACAO (5.1): so os arquivos da CLASSE, para quem ja tem um
+# trabalho em andamento. A dist-* inteira nao serve para isso: ela traz
+# capitulos/ e referencias.bib de exemplo, com os mesmos nomes dos do aluno, e
+# aberta por cima da tese apagaria o texto dele. Este pode ser aberto por cima.
+#
+# A lista SAI da dist-*, e nao e escrita de novo: um arquivo novo em coppetex/
+# entra sozinho. Nao leva README.md nem COPYING.txt na raiz, que o aluno pode
+# ter com outro conteudo; as instrucoes vao dentro de coppetex/.
+# ---------------------------------------------------------------------------
+ATUALIZACOES = {
+    "dist-coppe": CLASSE + ["ufrj-coppe.sty"],
+    "dist-poli": CLASSE + ["ufrj-poli.sty"],
+}
+LEIAME_ATUALIZACAO = os.path.join(SRC, "distribuicao", "ATUALIZACAO.md")
+
+
+def atualizacao(nome):
+    """Os caminhos relativos a dist `nome' que o .zip de atualizacao leva."""
+    return [rel for rel in esperado(nome)
+            if rel in ATUALIZACOES[nome] or rel.startswith(PASTA + "/")]
+
 
 # ---------------------------------------------------------------------------
 # Pacotes de ENVIO: da COPPE so, e FORA do git. Saem em build/, que o
@@ -496,7 +521,23 @@ def zipar_raiz(diz=_diz):
             for rel in esperado(d):
                 z.write(os.path.join(pasta, *rel.split("/")), rel)
         diz("   %s.zip" % d)
+        if d in ATUALIZACOES:
+            zipar_atualizacao(d, diz)
     return ok
+
+
+def zipar_atualizacao(nome, diz=_diz):
+    """<raiz>/<dist>-atualiza.zip: so os arquivos da classe (ATUALIZACOES)."""
+    zipado = os.path.join(RAIZ, nome + "-atualiza.zip")
+    if os.path.exists(zipado):
+        os.remove(zipado)
+    leiame = io.open(LEIAME_ATUALIZACAO, encoding="utf-8").read()
+    with zipfile.ZipFile(zipado, "w", zipfile.ZIP_DEFLATED) as z:
+        for rel in atualizacao(nome):
+            z.write(os.path.join(RAIZ, nome, *rel.split("/")), rel)
+        z.writestr(PASTA + "/ATUALIZACAO.md",
+                   leiame.replace("@VERSAO@", versao_atual()).encode("utf-8"))
+    diz("   %s-atualiza.zip" % nome)
 
 
 def sincroniza_docs(diz=_diz):
