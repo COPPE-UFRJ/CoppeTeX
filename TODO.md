@@ -12,20 +12,20 @@ a classe; não falta documento normativo.
 
 ---
 
-## Branch `ideando` (5.1) — o que falta antes de fundir
+## 5.1 — o que ficou aberto
 
-- Rodar no Windows do Jerry `build-check.ps1 prova`, `docs` e `regressivo`
-  (o `rtu22` só vale de verdade no MiKTeX, que é o ambiente-alvo; a versão de
-  referência ele tira do git, e anda sozinha a cada fusão do `master`) e conferir no
-  Overleaf um projeto de teste com `\ufrjsetup`.
+- Conferir no Overleaf um projeto de teste com `\ufrjsetup`.
 - Validar no veraPDF um PDF com `fonte/texto=tgheros`, `tgtermes` e
   `libertinus`.
+- O tipo `relatorio` avisa que falta a declaração de IA; a Portaria CAPES
+  494/2026 fala de trabalho acadêmico. Decidir se o aviso vale para ele.
 - Tipo `artigo` (NBR 6022:2018): não implementado; precisa de um `\maketitle`
   próprio, sem capa nem folhas pré-textuais.
 - Exemplo de relatório técnico do PESC (`coppe-relatorio-exemplo.tex`) e a
   série que a unidade declararia por `\ufrjdefunitstring`.
-- Ao fundir: `versao.py --subir 2` (5.1.0), `distribuicoes.py --montar --zip
-  --site`.
+- Decidido e ainda não feito: as opções de classe também como chaves do
+  `\ufrjsetup`; estilos por nível separados para o título e para a entrada do
+  sumário; `norma=ufrj/livre`; o tamanho do corpo como propriedade.
 
 ## 0.0. Regressão sob Git Bash (pdftotext) — quase resolvido
 
