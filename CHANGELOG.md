@@ -7,9 +7,9 @@ ISO-8601.
 ## [Não lançado] — branch `ideando` — Aparência sem mudar as regras, e o que a norma ainda pedia
 
 Será a 5.1.0 quando o branch for fundido. Todo padrão é o comportamento da
-5.0.2: o teste `rtu22` compila os mesmos documentos com a 5.0.2 congelada
-(`tests/regressivo/referencia-5.0.2/`) e com a classe nova e exige páginas,
-palavras, posições e fontes idênticas.
+versão que está no `master`: o teste `rtu22` compila os mesmos documentos com
+ela, lida do git, e com a classe nova, e exige páginas, palavras, posições e
+fontes idênticas.
 
 - **`\ufrjsetup{chave=valor}`** (`\ufrjconfigura`), no preâmbulo, muda o que o
   Manual deixa livre: forma do título do capítulo (`linha`, `numeroacima`,
@@ -41,7 +41,9 @@ palavras, posições e fontes idênticas.
 - Textos novos nos cinco idiomas; manual da classe, referências rápidas, guias,
   `manual.tex`, READMEs, FAQ e exemplos atualizados — o `coppe-max-exemplo`
   ganhou o bloco `\ufrjsetup` comentado e um capítulo com os recursos ligados.
-- Testes `rtu22` a `rtu28`.
+- Testes `rtu22` a `rtu29`. O `rtu22` acha sozinho a versão de referência: o
+  último commit do `master` que o branch contém. O rodador da suíte passa a
+  mostrar, como aviso, o que um teste `.py` pulou.
 - Não entrou: o tipo `artigo` (NBR 6022), que o plano marcava como de baixa
   prioridade — um artigo não tem capa nem folhas pré-textuais, e pede outro
   `\maketitle`; fica para depois, com a norma em mãos.
