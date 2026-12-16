@@ -22,7 +22,10 @@ ISO-8601.
 - **O texto pode ser outro**: a chave `texto` o troca, e `\nomedoautor`
   (`\authorfullname`) escreve o nome do autor. A classe tem um texto padrão nos
   cinco idiomas, e o `ufrj-coppe` declara o da COPPE, hoje igual.
-- Exemplos, modelos `inicio`, guias e manuais trazem a declaração.
+- Exemplos, modelos `inicio`, guias, folhas de consulta e manuais trazem a
+  declaração, com a regra do CNPq (versão da ferramenta e fase da pesquisa).
+- **Nova página no site, [Uso de IA](docs/uso-de-ia.html)**: o que pedem a CAPES,
+  o CNPq, o CNE e a UFRJ, com os links das normas, e como declarar.
 - **Correção: sumário vazio em núcleos antigos do LaTeX**, como o do TeX Live
   2023. Quatro macros vazias nasciam `\long` e não eram iguais a `\@empty`; a
   classe tomava todo trabalho por uma obra em vários volumes. O mesmo defeito
