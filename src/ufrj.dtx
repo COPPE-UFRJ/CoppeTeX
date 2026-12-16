@@ -233,6 +233,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.0}{2026/09/17}{The logos are printed on the capa only. The folha de rosto repeated the capa's logo line; Annex B, which is the model of the folha de rosto, and the two sheets of the SiBI model carry no image there. Annex A puts the two logos on the CAPA and marks both as optional.}
 % \changes{v5.0}{2026/09/17}{The folha de rosto and the folha de aprovacao are written entirely in Portuguese, whatever the language of the work. The research-line label, the coadvisor label and the two approval labels followed the main language while the natureza and the advisor label did not, so an English or Spanish work came out with half of each sheet in each language. The class manual and section 7 of the Norma COPPE already stated the rule: these sheets are institutional identity. The four now read the Portuguese key through ufrj@unitstr, which still honours a text the unit declared.}
 % \changes{v5.0}{2026/09/17}{The reference above each abstract is composed like the references in the list: aligned to the left margin only, the title in bold and the subtitle out of it, and an em dash before the vinculacao academica. 4.2 asks for one presentation for every reference in the work; this one was justified, set the title flat and used an en dash, so the same reference had two shapes in the same work.}
+% \changes{v5.0.4}{2026/12/16}{The closing sheets -- the folha adicional under folhaadicionalnofim and the closing sheet of the unit style -- no longer add to the number of sheets that LastPage and the draft catalogue card give.}
 % \changes{v5.0.4}{2026/12/15}{The sumario came out empty under older LaTeX kernels, TeX Live 2023 among them: four empty macros were long, and the test against the empty macro took every work for one in several volumes.}
 % \changes{v5.0.4}{2026/12/15}{New environment declaracaoia (aideclaration), with one sistemaia (aisystem) per row: the declaration of AI use that art. 14 of CAPES Portaria 494/2026 requires. Its absence is a warning, which semusodeia (noaiuse) silences. configuradeclaracaoia (setupaideclaration) and the optional argument set the folio, the kind of section, the entry in the sumario and the text; the unit style may set its own.}
 % \changes{v5.0.3}{2026/12/12}{New environment quadrolongo (longframe), a longtable captioned as a quadro, and a warning, never an error, when a table or a longtable has its sides ruled (the column specification opens or closes with a vertical rule): by the 2.11 of the Manual, after the IBGE, that is a quadro (\#175). semavisoquadro (noframewarning) silences it.}
@@ -7895,12 +7896,18 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % abaixo compara pelo texto, para \ufrjdeclareendpage{} tambem desligar.
 \newcommand*\ufrj@endpage{}
 \newcommand\ufrjdeclareendpage[1]{\long\gdef\ufrj@endpage{#1}}
+% A folha nao conta, e por isso o contador volta ao que era antes dela: sem isso
+% o LastPage, e com ele o total da ficha de rascunho, saia com uma folha a mais
+% para cada folha final.
+\newcount\ufrj@pagantes
 \newcommand\ufrj@folhafinal[2]{%
   \clearpage
+  \ufrj@pagantes\c@page
   \begingroup
     \def\thepage{\arabic{page}-#1}%
     #2\clearpage
-  \endgroup}
+  \endgroup
+  \global\c@page\ufrj@pagantes}
 \newcommand\ufrj@paginasfinais{%
   \if@ufrjexame\else
     \ifnum\ufrj@thisvolume<\ufrj@nvolumes\relax\else
