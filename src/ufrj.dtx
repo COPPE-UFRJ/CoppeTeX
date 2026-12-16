@@ -244,6 +244,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.1.0}{2026/12/09}{New command ufrjsetup (ufrjconfigura) changes what the Manual leaves free: form of the chapter heading, emphasis of each heading level, heading family, cross-reference by section, text, heading and code font families, size of the smaller font, long-quote indent, et al. threshold, illustration alignment, appendix references. Every key defaults to the 5.0.2 behaviour (test rtu22).}
 % \changes{v5.1.0}{2026/12/09}{Citations (NBR 10520:2023): environment citacaolonga; grifonosso, grifodoautor, traducaonossa, supressao, interpolacao, sic, passim; citenota, reference notes with Ibid., Id., op. cit. and loc. cit. (4.1.2.2 of the Manual).}
 % \changes{v5.1.0}{2026/12/16}{The citation style itself tells apart authors with the same surname and year (NBR 10520:2023, 6.1.5), instead of the biblatex option minyearfull, which only exists from biblatex 3.20 on and was an error in every document under TeX Live 2023.}
+% \changes{v5.1.0}{2026/12/16}{A logo of the hologo package in a chapter or section title survives the capitals of the heading and of the table of contents under older LaTeX kernels, TeX Live 2023 among them.}
 % \changes{v5.1.0}{2026/12/09}{Illustrations: fonteautor, fonteadaptada, nota (the note line below the source), environment tabelaibge; source unchanged.}
 % \changes{v5.1.0}{2026/12/09}{Errata (environment errata, erro), separator sheets for appendices and annexes, references per appendix (referenciasdoapendice) and the spine file (lombada, NBR 12225).}
 % \changes{v5.1.0}{2026/12/09}{Keys sumario/negrito, sumario/italico, sumario/caixa and sumario/familia turn off, in the table of contents only, each aspect that follows the headings (NBR 6027:2012 6.2 only recommends it; the Manual 2.6 requires it, hence a warning).}
@@ -5046,6 +5047,15 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 % O pontilhado do manual e mais fechado que o do book; \@dotsep e a distancia
 % entre os pontos, em unidades matematicas.
 \renewcommand\@dotsep{2}
+% Um logotipo do hologo num titulo (\hologo{LaTeX}) passa pelo \MakeUppercase
+% aqui, no corpo e no cabecalho. O argumento e o NOME do logotipo, e nao texto:
+% em nucleos mais antigos (TeX Live 2023) ele virava LATEX, que o hologo nao
+% conhece -- "Unknown logo `LATEX'". A lista do nucleo diz quais comandos ficam
+% com o argumento como veio; so entram os do pacote, e so se ele foi carregado.
+\AtBeginDocument{%
+  \@ifpackageloaded{hologo}{%
+    \@ifundefined{AddToNoCaseChangeList}{}{%
+      \AddToNoCaseChangeList{\hologo\hologoRobust\Hologo\HologoRobust}}}{}}
 % Os cinco niveis. O \MakeUppercase vai so nos dois primeiros porque so eles
 % saem em caixa alta no corpo; ele atravessa os algarismos sem toca-los e
 % preserva comandos robustos, inclusive os do hyperref.
