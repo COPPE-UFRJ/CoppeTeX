@@ -48,6 +48,9 @@ fontes idênticas.
 - Textos novos nos cinco idiomas; manual da classe, referências rápidas, guias,
   `manual.tex`, READMEs, FAQ e exemplos atualizados — o `coppe-max-exemplo`
   ganhou o bloco `\ufrjsetup` comentado e um capítulo com os recursos ligados.
+- **FAQ: nova seção "Versões e atualização"** — que versão do LaTeX usar, o que
+  pode mudar entre uma e outra, e como trocar a classe no meio da tese sem
+  perder os próprios arquivos. Os READMEs da COPPE e da Poli trazem o resumo.
 - Testes `rtu22` a `rtu29` e `rtu33`. O `rtu22` acha sozinho a versão de referência: o
   último commit do `master` que o branch contém. O rodador da suíte passa a
   mostrar, como aviso, o que um teste `.py` pulou.
