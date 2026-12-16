@@ -468,8 +468,15 @@ def main():
             avisos += n_avisos
             docache += veio
     else:
+        # Os rtu22 sao os mais demorados: entram primeiro, para nao sobrar um
+        # deles sozinho no fim com os outros nucleos parados. E cada linha sai
+        # quando o teste termina, e nao na ordem da lista: na ordem, um teste
+        # lento calava a tela, e parecia que a suite tinha travado.
+        fila = sorted(testes, key=lambda t: (not t.startswith("rtu22"), t))
         with concurrent.futures.ThreadPoolExecutor(max_workers=tarefas) as piscina:
-            for t, resultado in piscina.map(rodar_um, testes):
+            for futuro in concurrent.futures.as_completed(
+                    [piscina.submit(rodar_um, t) for t in fila]):
+                t, resultado = futuro.result()
                 falhou, n_avisos, veio = relatar(t, resultado)
                 ruins += falhou
                 avisos += n_avisos
