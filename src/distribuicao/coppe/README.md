@@ -155,17 +155,17 @@ local do TeX e rode `texhash` (TeX Live) ou `initexmf --update-fndb` (MiKTeX).
 
 ## Atualizar a classe no meio do trabalho
 
-Troque os arquivos da classe e não toque nos seus:
+Use o [`dist-coppe-atualiza.zip`](https://github.com/COPPE-UFRJ/CoppeTeX/raw/HEAD/dist-coppe-atualiza.zip),
+que traz só os arquivos da classe. **Não abra o `.zip` completo por cima do
+trabalho**: ele apagaria os seus `capitulos/` e `referencias.bib`.
 
 1. Guarde uma cópia da pasta e o último PDF.
-2. Abra o `.zip` novo em **outra pasta**. Por cima do trabalho, ele apagaria os
-   seus `capitulos/` e `referencias.bib`, que têm os mesmos nomes dos de exemplo.
-3. Copie, substituindo, só `ufrj.cls`, `ufrj-coppe.sty`, `ufrj.ist`, `latexmkrc` e a
-   pasta `coppetex/` inteira.
-4. Apague os auxiliares (`latexmk -C`), compile e compare com o PDF guardado.
+2. Extraia o `.zip` de atualização na pasta do trabalho e aceite substituir. No
+   Overleaf, extraia-o no computador e envie os arquivos e a pasta `coppetex/`.
+3. Apague os auxiliares (`latexmk -C`), compile e compare com o PDF guardado.
 
-Não edite esses arquivos: a atualização os substitui. Os seus comandos ficam num
-`.sty` seu. Mais em
+Não edite os arquivos da classe: a atualização os substitui. Os seus comandos
+ficam num `.sty` seu. Mais em
 [Versões e atualização](https://coppe-ufrj.github.io/CoppeTeX/faq.html#versoes).
 
 ## Antes de depositar
