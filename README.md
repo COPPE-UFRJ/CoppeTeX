@@ -159,7 +159,7 @@ esquecido, biber não rodado) estão na tabela "Se der problema" do
 Desde a 5.1 (branch `ideando`), `\ufrjsetup{...}`, no preâmbulo, muda o que o
 Manual deixa livre — forma do título do capítulo, destaque das seções, família
 de letra, fonte menor, recuo da citação, *et al.*, alinhamento das ilustrações —
-e cada chave tem como padrão a aparência da 5.0.2: quem não o usa não vê
+e cada chave tem como padrão a aparência da 5.0: quem não o usa não vê
 diferença nenhuma (o teste `rtu22` compara as duas versões). A mesma versão traz
 a errata, as expressões da NBR 10520:2023, as notas de referência com *Ibid.* e
 *op. cit.*, atalhos de fonte das ilustrações, a tabela do IBGE, folhas
