@@ -254,6 +254,7 @@ classe `ufrj` e o estilo da unidade.
 | `rtu06-logotipo-da-ufrj-fixo` | Não repara defeito antigo: guarda a divisão dos logotipos da capa (#162). O da UFRJ, à esquerda, é da classe, e a unidade não o troca nem o tira; o da direita é da unidade, declarado com `\ufrjdeclarelogo`. Cobra a classe sem unidade, a COPPE com o logotipo unificado, e a forma antiga `\ufrjdeclarelogos`, que continua aceita com aviso e ignora o logotipo da esquerda. |
 | `rtu22-nada-muda` | Não repara defeito antigo: guarda a regra de que todo recurso novo nasce desligado. Compila os mesmos documentos com a classe de referência e com a atual e exige as mesmas folhas, palavras, posições e fontes. A referência sai do git — o último commit do `master` que o branch contém —, então anda sozinha a cada fusão; `COPPETEX_REFERENCIA=<commit, branch ou tag>` escolhe outra. No `master` sem mudança em `src/` não há o que comparar, e o teste sai como pulado, com aviso. |
 | `rtu33-logotipo-no-titulo` | `\hologo{LaTeX}` num título parava a compilação no TeX Live 2023: o `\MakeUppercase` daquele núcleo punha em caixa alta o **nome** do logotipo ("Unknown logo 'LATEX'"). Cobra, com um logotipo no capítulo e outro na seção, que compile e que os títulos saiam no corpo e no sumário. |
+| `rtu34-zip-de-atualizacao` | Não repara defeito antigo: guarda o `.zip` de atualização. Sem compilar, abre-o por cima de um trabalho de mentira e cobra que toda a classe tenha sido trocada e que os capítulos, as referências e o README do aluno estejam como estavam. |
 
 ### As ferramentas
 
