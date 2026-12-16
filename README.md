@@ -137,7 +137,8 @@ trabalho os sistemas de IA usados e a finalidade. Escreva, no fim:
 ```
 
 Quem não usou IA escreve `\semusodeia`. Sem um dos dois, a classe avisa no
-`.log`.
+`.log`. Quem tem apoio do CNPq declara também a versão e a fase da pesquisa. As
+regras, com os links, estão em **[Uso de IA](https://coppe-ufrj.github.io/CoppeTeX/uso-de-ia.html)**.
 
 **A folha adicional e o aviso do Registro.** A folha adicional (ficha
 catalográfica) sai logo depois da folha de rosto; as opções de classe
@@ -166,6 +167,7 @@ abaixo. Para quem está começando, **comece pelo guia**.
 | `ufrj-coppe.pdf` / `ufrj-poli.pdf` | O **manual do estilo da unidade**: o que é da COPPE (ou da Escola Politécnica) — Programas/cursos, logotipo, frases da norma. | Consulta da unidade |
 | `ufrj-quickref.pdf` + `coppe-quickref.pdf` / `poli-quickref.pdf` | As **folhas de consulta rápida**, de uma página: a da classe e a de cada unidade. | Consulta rápida |
 | **Perguntas frequentes** ([no site](https://coppe-ufrj.github.io/CoppeTeX/faq.html)) | As dúvidas mais comuns, sobretudo como mudar o que parece fixo no documento. | Quem está escrevendo |
+| **Uso de IA** ([no site](https://coppe-ufrj.github.io/CoppeTeX/uso-de-ia.html)) | O que a CAPES, o CNPq, o CNE e a UFRJ pedem, e como declarar. | Quem usou IA no trabalho |
 | `coppe-min-exemplo.pdf` / `coppe-max-exemplo.pdf` (e os da Poli) | Os **exemplos já compilados**: o mínimo que a norma exige e tudo o que a classe oferece. | Ver o resultado pronto |
 
 O guia, o manual da norma e os exemplos são, eles mesmos, trabalhos compostos
