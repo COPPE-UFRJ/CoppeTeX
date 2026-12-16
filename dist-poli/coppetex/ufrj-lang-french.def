@@ -35,7 +35,7 @@
 %% ufrj-lang-french.def -- CoppeTeX 4.x French class-string pack.
 %% See ufrj-lang-spanish.def for the structure. Nothing institutional lives
 %% here; only document-content strings translate.
-\ProvidesFile{ufrj-lang-french.def}[2026/12/12 v5.0.3 CoppeTeX french class strings]
+\ProvidesFile{ufrj-lang-french.def}[2026/12/15 v5.0.4 CoppeTeX french class strings]
 %% --- A folha de resumo ------------------------------------------------------
 %% Tudo o que a classe escreve numa folha de resumo sai no idioma daquela folha.
 %% A frase de abertura e montada de pedacos porque a concordancia muda de idioma
@@ -60,6 +60,20 @@
 \ufrjdefstring{french}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{french}{degnamemsc}  {Maître}
 \ufrjdefstring{french}{degnamedsc}  {Docteur}
+\ufrjdefstring{french}{aititle}{Déclaration d'utilisation d'outils
+  d'intelligence artificielle (IA)}
+\ufrjdefstring{french}{aistatement}{Je, \authorfullname, déclare avoir utilisé
+  des outils d'intelligence artificielle dans l'élaboration de ce travail, comme
+  décrit ci-dessous. Aucune donnée sensible, personnelle ou protégée n'a été
+  saisie dans les outils d'IA. J'assume l'entière responsabilité du contenu du
+  travail, ayant vérifié, adapté et complété toutes les productions générées par
+  les outils. L'utilisation de l'IA n'a remplacé ni (a)~la pensée critique, ni
+  (b)~l'analyse des données primaires, ni (c)~l'argumentation scientifique qui
+  fondent cette recherche.}
+\ufrjdefstring{french}{ailead}{Outil d'IA utilisé et sa finalité:}
+\ufrjdefstring{french}{aisystem}{Système d'IA utilisé}
+\ufrjdefstring{french}{aipurpose}{Finalité}
+\ufrjdefstring{french}{aicontinued}{(suite)}
 \ufrjdefstring{french}{appendix}        {Annexe}
 \ufrjdefstring{french}{annex}           {Annexe}
 \ufrjdefstring{french}{frame}           {Encadré}

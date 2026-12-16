@@ -39,7 +39,7 @@
 %% Nothing institutional lives here: the names of the university, the unit and
 %% the Programa do not translate, and a unit style declares its own texts with
 %% \ufrjdefunitstring, which takes precedence over this table.
-\ProvidesFile{ufrj-lang-spanish.def}[2026/12/12 v5.0.3 CoppeTeX spanish class strings]
+\ProvidesFile{ufrj-lang-spanish.def}[2026/12/15 v5.0.4 CoppeTeX spanish class strings]
 %% --- A folha de resumo ------------------------------------------------------
 %% Tudo o que a classe escreve numa folha de resumo sai no idioma daquela folha.
 %% A frase de abertura e montada de pedacos porque a concordancia muda de idioma
@@ -64,6 +64,21 @@
 \ufrjdefstring{spanish}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{spanish}{degnamemsc}  {Maestro}
 \ufrjdefstring{spanish}{degnamedsc}  {Doctor}
+\ufrjdefstring{spanish}{aititle}{Declaración de uso de herramientas de
+  Inteligencia Artificial (IA)}
+\ufrjdefstring{spanish}{aistatement}{Yo, \authorfullname, declaro que utilicé
+  herramientas de Inteligencia Artificial en la elaboración de este trabajo,
+  según se describe a continuación. No se introdujeron datos sensibles,
+  personales o protegidos en las herramientas de IA. Asumo íntegramente la
+  responsabilidad por el contenido del trabajo, habiendo verificado, adaptado y
+  complementado todos los resultados generados por las herramientas. El uso de
+  IA no sustituyó (a)~el pensamiento crítico, (b)~el análisis de los datos
+  primarios ni (c)~la argumentación científica que fundamentan esta
+  investigación.}
+\ufrjdefstring{spanish}{ailead}{Herramienta de IA utilizada y su finalidad:}
+\ufrjdefstring{spanish}{aisystem}{Sistema de IA utilizado}
+\ufrjdefstring{spanish}{aipurpose}{Finalidad}
+\ufrjdefstring{spanish}{aicontinued}{(continuación)}
 \ufrjdefstring{spanish}{appendix}        {Apéndice}
 \ufrjdefstring{spanish}{annex}           {Anexo}
 \ufrjdefstring{spanish}{frame}           {Cuadro}
