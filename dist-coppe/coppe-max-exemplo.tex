@@ -1517,6 +1517,23 @@ No modelo \CoppeTeX{} os anexos devem obrigatoriamente vir depois dos apêndices
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
+%% Declaração de uso de IA (Portaria CAPES 494/2026, art. 14). Cada \sistemaia é
+%% uma linha da tabela, que a classe numera e que pode atravessar folhas. O
+%% argumento opcional muda o padrão só aqui: [tipo=apendice], [sumario=nao],
+%% [numerada=nao] ou [texto={...}], com \nomedoautor no lugar do nome. Para o
+%% trabalho todo, \configuradeclaracaoia{...}. Quem não usou IA escreve
+%% \semusodeia, que não imprime nada.
+\begin{declaracaoia}
+  \sistemaia{ChatGPT Astra 6.1, 6.2, 6.3, Sol 5.1, 5.2}
+    {Revisão ortográfica e gramatical do texto em português. As sugestões foram
+     conferidas pelo autor, e as que mudavam o sentido foram recusadas.}
+  \sistemaia{Claude Opus 5.5}
+    {Apoio à escrita do código de análise. Todo trecho foi lido e testado pelo
+     autor antes de ser usado.}
+  \sistemaia{DeepL}
+    {Tradução do resumo para o inglês, revista pelo autor.}
+\end{declaracaoia}
+
 %% Índice (3.1.4.5), o último elemento do trabalho. Os termos são marcados no
 %% texto com \index; a classe roda o makeindex no fim de cada compilação. O
 %% título diz a função do índice, como pede a NBR 6034.
