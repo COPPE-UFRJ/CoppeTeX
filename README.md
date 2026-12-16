@@ -21,6 +21,11 @@ para subir no Overleaf).
 | Aluno da **Escola Politécnica** (Projeto de Graduação) | [`dist-poli/`](./dist-poli) ou [`dist-poli.zip`](./dist-poli.zip) | [`dist-poli/README.md`](./dist-poli/README.md) |
 | Quem só quer **referências ABNT com biblatex** em outro documento | [`dist-biblatex/`](./dist-biblatex) ou [`dist-biblatex.zip`](./dist-biblatex.zip) | [`dist-biblatex/README.md`](./dist-biblatex/README.md) |
 
+**Já tem o trabalho começado e quer só a versão nova da classe?** Baixe
+[`dist-coppe-atualiza.zip`](./dist-coppe-atualiza.zip) ou
+[`dist-poli-atualiza.zip`](./dist-poli-atualiza.zip) e extraia por cima: ele não
+toca nos seus capítulos nem nas suas referências. O `.zip` completo, sim.
+
 A **norma** de cada unidade não vai na distribuição; ela está no repositório, em
 `specs/` e na fonte `src/normas/`.
 
