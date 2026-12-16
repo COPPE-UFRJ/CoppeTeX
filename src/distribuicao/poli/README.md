@@ -115,7 +115,7 @@ arquivos da raiz e a pasta `coppetex/` junto com o seu `.tex`.
 - **Declaração de uso de IA** (Portaria CAPES 494/2026): no fim do trabalho,
   `\begin{declaracaoia}` com um `\sistemaia{sistema}{finalidade}` para cada
   sistema. Quem não usou IA escreve `\semusodeia`. Sem um dos dois, a classe
-  avisa no `.log`.
+  avisa no `.log`. As regras: [Uso de IA](https://coppe-ufrj.github.io/CoppeTeX/uso-de-ia.html).
 - O PDF sai em **PDF/A-2b** por padrão (item 2.2(d) do Manual).
 - Inclua a ficha catalográfica real, de <http://fichacatalografica.sibi.ufrj.br/>,
   **depois de convertê-la**: o PDF do gerador não embute as fontes e, incluído
