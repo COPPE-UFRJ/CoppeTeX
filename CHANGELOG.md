@@ -4,10 +4,9 @@ Project changes worth noting, newest first. Follows
 [Keep a Changelog](https://keepachangelog.com/) loosely; dates are
 ISO-8601.
 
-## [Não lançado] — branch `ideando` — Aparência sem mudar as regras, e o que a norma ainda pedia
+## [5.1] — 2026-12-16 — Aparência sem mudar as regras, e o que a norma ainda pedia
 
-Será a 5.1.0 quando o branch for fundido. Todo padrão é o comportamento da
-versão que está no `master`: o teste `rtu22` compila os mesmos documentos com
+Todo padrão é o comportamento da 5.0.4: o teste `rtu22` compila os mesmos documentos com
 ela, lida do git, e com a classe nova, e exige páginas, palavras, posições e
 fontes idênticas.
 
@@ -49,7 +48,7 @@ fontes idênticas.
 - Textos novos nos cinco idiomas; manual da classe, referências rápidas, guias,
   `manual.tex`, READMEs, FAQ e exemplos atualizados — o `coppe-max-exemplo`
   ganhou o bloco `\ufrjsetup` comentado e um capítulo com os recursos ligados.
-- Testes `rtu22` a `rtu29`. O `rtu22` acha sozinho a versão de referência: o
+- Testes `rtu22` a `rtu29` e `rtu33`. O `rtu22` acha sozinho a versão de referência: o
   último commit do `master` que o branch contém. O rodador da suíte passa a
   mostrar, como aviso, o que um teste `.py` pulou.
 - Não entrou: o tipo `artigo` (NBR 6022), que o plano marcava como de baixa
