@@ -38,6 +38,11 @@ fontes idênticas.
 - **Tipos novos**: `mscprojeto` e `dscprojeto` (projeto de pesquisa, NBR 15287)
   e `relatorio` (relatório técnico, NBR 10719, com `\reportnumber`), sem folha
   de aprovação.
+- **Correção: erro em todo documento no TeX Live 2023** (o do Ubuntu 24.04).
+  A classe usava `uniquename=minyearfull`, que só existe desde o biblatex 3.20,
+  para acrescentar o prenome só quando o sobrenome **e o ano** coincidem (NBR
+  10520:2023, 6.1.5; 4.1.1.2b do Manual). Agora o `ufrj.cbx` decide sozinho, e
+  a chamada sai igual e conforme em qualquer versão do biblatex.
 - Textos novos nos cinco idiomas; manual da classe, referências rápidas, guias,
   `manual.tex`, READMEs, FAQ e exemplos atualizados — o `coppe-max-exemplo`
   ganhou o bloco `\ufrjsetup` comentado e um capítulo com os recursos ligados.
