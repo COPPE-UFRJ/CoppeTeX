@@ -243,6 +243,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % \changes{v5.0}{2026/10/29}{The linha de pesquisa leaves the folha de rosto by default, and the new option linhanafolhaderosto brings it back. The body of the Manual does not list it among the elements of the folha de rosto; only the SiBI model carries it. researchline still records the value, and titlepageconcentrationarea and titlepagefield still fill the place without the option.}
 % \changes{v5.1.0}{2026/12/09}{New command ufrjsetup (ufrjconfigura) changes what the Manual leaves free: form of the chapter heading, emphasis of each heading level, heading family, cross-reference by section, text, heading and code font families, size of the smaller font, long-quote indent, et al. threshold, illustration alignment, appendix references. Every key defaults to the 5.0.2 behaviour (test rtu22).}
 % \changes{v5.1.0}{2026/12/09}{Citations (NBR 10520:2023): environment citacaolonga; grifonosso, grifodoautor, traducaonossa, supressao, interpolacao, sic, passim; citenota, reference notes with Ibid., Id., op. cit. and loc. cit. (4.1.2.2 of the Manual).}
+% \changes{v5.1.0}{2026/12/16}{The citation style itself tells apart authors with the same surname and year (NBR 10520:2023, 6.1.5), instead of the biblatex option minyearfull, which only exists from biblatex 3.20 on and was an error in every document under TeX Live 2023.}
 % \changes{v5.1.0}{2026/12/09}{Illustrations: fonteautor, fonteadaptada, nota (the note line below the source), environment tabelaibge; source unchanged.}
 % \changes{v5.1.0}{2026/12/09}{Errata (environment errata, erro), separator sheets for appendices and annexes, references per appendix (referenciasdoapendice) and the spine file (lombada, NBR 12225).}
 % \changes{v5.1.0}{2026/12/09}{Keys sumario/negrito, sumario/italico, sumario/caixa and sumario/familia turn off, in the table of contents only, each aspect that follows the headings (NBR 6027:2012 6.2 only recommends it; the Manual 2.6 requires it, hence a warning).}
@@ -12131,12 +12132,130 @@ postamble
 % Duas coisas erradas somavam. O uniquename=false do ufrj.bbx nunca valeu: o
 % authoryear-comp.cbx e carregado DEPOIS dele e liga o uniquename de novo -- por
 % isso a opcao e o formato ficam aqui, no .cbx. E o formato padrao do
-% labelname poe o prenome antes do sobrenome. O minyearfull desambigua so
-% quando o ano tambem coincide, que e o que a norma pede, e o formato abaixo
-% escreve o sobrenome, a virgula e a inicial (uniquename=1) ou o prenome
-% inteiro (uniquename=2).
-\ExecuteBibliographyOptions{uniquename=minyearfull}
+% labelname poe o prenome antes do sobrenome: o formato abaixo escreve o
+% sobrenome, a virgula e a inicial (nivel 1) ou o prenome inteiro (nivel 2).
+%
+% QUEM DECIDE O NIVEL E O ESTILO, e nao o biber. A norma so acrescenta o prenome
+% quando o ANO tambem coincide (NBR 10520:2023, 6.1.5), e a opcao do biblatex
+% que faz isso, uniquename=minyearfull, so existe desde a 3.20, de marco de
+% 2024: no TeX Live 2023, que vem no Ubuntu 24.04, ela era erro em TODO
+% documento. O minfull, que existe em todas, nao olha o ano e escrevia
+% "(Braga, Oscar, 1966)" e "(Braga, R., 1970)" onde a norma quer
+% "(Braga, O., 1966)" e "(Braga, 1970)". O calculo daqui vale igual em qualquer
+% versao:
+%
+%   * o grupo de uma obra e a sequencia de sobrenomes que a chamada mostra, mais
+%     o ano (e o "et al.", se houver), dentro da mesma refsection;
+%   * em cada posicao do grupo, se so ha um prenome, nivel 0; se ha outro com
+%     iniciais diferentes, nivel 1; se ha outro com as mesmas iniciais, nivel 2.
+%
+% O minfull continua ligado por causa da letra do ano: e por ele que o biber sabe
+% que dois Bragas de 1966 sao pessoas diferentes, e nao escreve 1966a e 1966b.
+\ExecuteBibliographyOptions{uniquename=minfull}
+\ExplSyntaxOn
+\tl_new:N \l__ufrj_hom_chave_tl
+\tl_new:N \l__ufrj_hom_grupo_tl
+\tl_new:N \l__ufrj_hom_inicial_tl
+\tl_new:N \l__ufrj_hom_prenome_tl
+\int_new:N \l__ufrj_hom_nivel_int
+\seq_new:N \g__ufrj_hom_obras_seq
+\seq_new:N \g__ufrj_hom_sobrenomes_seq
+\seq_new:N \g__ufrj_hom_prenomes_seq
+\prop_new:N \g__ufrj_hom_chave_prop
+\cs_generate_variant:Nn \prop_gput:Nnn { Nxx }
+\cs_generate_variant:Nn \prop_get:NnNT { NxNT }
+\cs_new:Npn \__ufrj_hom_obras:
+  { g__ufrj_hom_obras_ \int_use:c { c@refsection } _seq }
+% Os nomes que a chamada mostra, recolhidos sem compor nada. As listas sao
+% globais porque o biblatex percorre os nomes dentro de um grupo.
+\DeclareIndexNameFormat{ufrjhomonimo}{%
+  \nameparts{#1}
+  \seq_gput_right:Nx \g__ufrj_hom_sobrenomes_seq
+    { \exp_not:o { \namepartprefix } | \exp_not:o { \namepartfamily } }
+  \seq_gput_right:Nx \g__ufrj_hom_prenomes_seq
+    { { \exp_not:o { \namepartgiveni } } { \exp_not:o { \namepartgiven } } } }
+% Ao ler o .bbl so se guardam as chaves: ali os nomes ainda nao estao a mao. A
+% primeira chamada de cada refsection registra todas as obras dela.
+\AtDataInput
+  {
+    \seq_if_exist:cF { \__ufrj_hom_obras: } { \seq_new:c { \__ufrj_hom_obras: } }
+    \seq_gput_right:cx { \__ufrj_hom_obras: } { \thefield{entrykey} }
+  }
+\cs_new_protected:Npn \ufrj_homonimo_prepara:
+  {
+    \seq_if_exist:cT { \__ufrj_hom_obras: }
+      {
+        \seq_if_empty:cF { \__ufrj_hom_obras: }
+          {
+            \group_begin:
+              \seq_gset_eq:Nc \g__ufrj_hom_obras_seq { \__ufrj_hom_obras: }
+              \seq_gclear:c { \__ufrj_hom_obras: }
+              \seq_map_inline:Nn \g__ufrj_hom_obras_seq
+                { \entrydata{##1}{ \__ufrj_hom_registra: } }
+            \group_end:
+          }
+      }
+  }
+\cs_new_protected:Npn \__ufrj_hom_registra:
+  {
+    \seq_gclear:N \g__ufrj_hom_sobrenomes_seq
+    \seq_gclear:N \g__ufrj_hom_prenomes_seq
+    \indexnames[ufrjhomonimo]{labelname}
+    \tl_set:Nx \l__ufrj_hom_chave_tl
+      {
+        \int_use:c { c@refsection } / \thefield{labelyear} /
+        \seq_use:Nn \g__ufrj_hom_sobrenomes_seq { ; } / \ifmorenames { + } { }
+      }
+    \tl_set:Nx \l__ufrj_hom_chave_tl { \tl_to_str:N \l__ufrj_hom_chave_tl }
+    \prop_gput:Nxx \g__ufrj_hom_chave_prop
+      { \int_use:c { c@refsection } / \thefield{entrykey} }
+      { \l__ufrj_hom_chave_tl }
+    \seq_map_indexed_inline:Nn \g__ufrj_hom_prenomes_seq
+      {
+        \tl_set:Nx \l__ufrj_hom_grupo_tl
+          { g__ufrj_hom_ \l__ufrj_hom_chave_tl / ##1 _seq }
+        \seq_if_exist:cF { \l__ufrj_hom_grupo_tl }
+          { \seq_new:c { \l__ufrj_hom_grupo_tl } }
+        \seq_if_in:cnF { \l__ufrj_hom_grupo_tl } {##2}
+          { \seq_gput_right:cn { \l__ufrj_hom_grupo_tl } {##2} }
+      }
+  }
+% O nivel do nome que se esta compondo, depois do \nameparts.
+\cs_new_protected:Npn \ufrj_homonimo_nivel:
+  {
+    \int_zero:N \l__ufrj_hom_nivel_int
+    \prop_get:NxNT \g__ufrj_hom_chave_prop
+      { \int_use:c { c@refsection } / \thefield{entrykey} }
+      \l__ufrj_hom_chave_tl
+      {
+        \tl_set:Nx \l__ufrj_hom_grupo_tl
+          { g__ufrj_hom_ \l__ufrj_hom_chave_tl / \int_use:N \value{listcount} _seq }
+        \seq_if_exist:cT { \l__ufrj_hom_grupo_tl }
+          {
+            \seq_map_inline:cn { \l__ufrj_hom_grupo_tl }
+              { \__ufrj_hom_compara:nn ##1 }
+          }
+      }
+  }
+\cs_new_protected:Npn \__ufrj_hom_compara:nn #1#2
+  {
+    \tl_set:Nn \l__ufrj_hom_inicial_tl {#1}
+    \tl_set:Nn \l__ufrj_hom_prenome_tl {#2}
+    \tl_if_eq:NNF \l__ufrj_hom_prenome_tl \namepartgiven
+      {
+        \int_set:Nn \l__ufrj_hom_nivel_int
+          {
+            \int_max:nn { \l__ufrj_hom_nivel_int }
+              { \tl_if_eq:NNTF \l__ufrj_hom_inicial_tl \namepartgiveni { 2 } { 1 } }
+          }
+      }
+  }
+\cs_new_eq:NN \ufrj@homonimoprepara \ufrj_homonimo_prepara:
+\cs_new_eq:NN \ufrj@homonimonivel \ufrj_homonimo_nivel:
+\cs_new:Npn \ufrj@homonimo { \l__ufrj_hom_nivel_int }
+\ExplSyntaxOff
 \DeclareNameFormat{labelname}{%
+  \ufrj@homonimoprepara
   \nameparts{#1}%
   \ifdefvoid{\namepartgiven}
     {\ufrj@sehierarquia\namepartfamily
@@ -12144,7 +12263,8 @@ postamble
           {\namepartgiven}{\namepartprefix}{\namepartsuffix}}%
        {\usebibmacro{name:family}{\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}}}%
     {\usebibmacro{name:family}{\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}}%
-  \ifcase\value{uniquename}%
+  \ufrj@homonimonivel
+  \ifcase\ufrj@homonimo\relax
   \or
     \addcomma\space\namepartgiveni
   \or
