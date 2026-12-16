@@ -15,7 +15,8 @@ a classe; não falta documento normativo.
 ## Branch `ideando` (5.1) — o que falta antes de fundir
 
 - Rodar no Windows do Jerry `build-check.ps1 prova`, `docs` e `regressivo`
-  (o `rtu22` só vale de verdade no MiKTeX, que é o ambiente-alvo) e conferir no
+  (o `rtu22` só vale de verdade no MiKTeX, que é o ambiente-alvo; a versão de
+  referência ele tira do git, e anda sozinha a cada fusão do `master`) e conferir no
   Overleaf um projeto de teste com `\ufrjsetup`.
 - Validar no veraPDF um PDF com `fonte/texto=tgheros`, `tgtermes` e
   `libertinus`.
