@@ -200,7 +200,7 @@ $env:COPPE_SRC = "C:\rascunho\src"; python tests/regressivo/rt38-referencias-ali
 | `rt55-doi` | #136 | DOI em versalete, sem https://doi.org, e aviso de fonte (4.2.3.5). | |
 | `rt56-tese-e-dissertacao` | #137 | `@mastersthesis`/`@phdthesis` sem grau e sem travessão; "( em" com tipo digitado (4.3.8.3). | |
 | `rt57-citacao-pela-entrada-de-titulo` | #138 | Chamada pelo título em itálico e sem vírgula (4.1.1.1.2), e com o título inteiro: a NBR 10520:2023 (6.1.1.4) o corta — "(Anteprojeto [...], 1987)", "(A flor [...], 1995)". Cobra também a caixa alta da entrada na lista, com o artigo ou o monossílabo inicial. | |
-| `rt58-mesmo-sobrenome-mesmo-ano` | #139 | "(Orlando Braga, 1987)" no lugar de "(Braga, Orlando, 1987)" (4.1.1.2b). | ✓ |
+| `rt58-mesmo-sobrenome-mesmo-ano` | #139 | "(Orlando Braga, 1987)" no lugar de "(Braga, Orlando, 1987)" (4.1.1.2b). Na 5.1 o cálculo passou do biblatex para o `ufrj.cbx`, porque o `minyearfull` não existe antes da 3.20; cobra também dois autores, *et al.*, a letra do ano e o autor no texto. | ✓ |
 | `rt59-sistema-numerico` | #140 | Chamada numérica entre colchetes; nenhum aviso com nota de rodapé (4.1.1.1.1). | ✓ |
 | `rt60-ordem-alfabetica-sem-artigo` | #141 | O artigo e o monossílabo iniciais contam na alfabetação (4.2). Cobra também que as duas listas de palavras do `ufrj.bbx` — a do TeX e a do mapa do biber — sejam iguais. | ✓ |
 | `rt61-periodico-em-curso` | #142 | Periódico corrente "1950/." no lugar de "1950- ." (4.3.5.5.1). | ✓ |
