@@ -20,7 +20,7 @@
       <p class="eyebrow"><span></span> PERGUNTAS FREQUENTES</p>
       <h1 id="titulo-faq">O que parece fixo,<br><em>quase sempre é uma opção.</em></h1>
       <p class="intro">A capa, a folha de rosto e as folhas do fim são compostas pela classe a partir dos seus dados, e por isso parecem não ter onde mexer. Quase tudo se muda com <strong>uma palavra no <code>\documentclass</code></strong> ou com um comando no seu arquivo <code>inicio</code>. Aqui estão as dúvidas mais comuns.</p>
-      <nav class="faq-toc" aria-label="Assuntos desta página"><a href="#comecar">Começar</a><a href="#fixo">O que parece fixo</a><a href="#folhas">Folha adicional e aviso</a><a href="#texto">Figuras e referências</a><a href="#problemas">Quando dá erro</a></nav>
+      <nav class="faq-toc" aria-label="Assuntos desta página"><a href="#comecar">Começar</a><a href="#fixo">O que parece fixo</a><a href="#folhas">Folha adicional e aviso</a><a href="#texto">Figuras e referências</a><a href="#versoes">Versões e atualização</a><a href="#problemas">Quando dá erro</a></nav>
     </section>
 
     <section class="section wrap faq" id="comecar" aria-labelledby="t-comecar">
@@ -84,6 +84,19 @@ gswin64c -dNOPAUSE -dBATCH -sDEVICE=png16m -r300 -sOutputFile=ficha.png ficha.pd
       <details><summary>Qual a diferença entre apêndice e anexo?</summary><div><p>Apêndice é texto seu, que complementa o trabalho; anexo é documento de outra pessoa, que fundamenta ou comprova. No arquivo <code>inicio</code>, os apêndices vêm depois de <code>\appendix</code> e os anexos depois de <code>\annex</code>, sempre nessa ordem.</p></div></details>
     </section>
 
+    <section class="section wrap faq" id="versoes" aria-labelledby="t-versoes">
+      <h2 id="t-versoes">Versões e atualização</h2>
+      <p class="faq-note">São duas versões diferentes: a do seu LaTeX (MiKTeX, TeX Live, Overleaf) e a da classe CoppeTeX.</p>
+      <details><summary>De que versão do LaTeX eu preciso?</summary><div><p>De um MiKTeX atualizado ou de um <strong>TeX Live 2024 ou mais novo</strong>. A partir da 5.1 a classe também compila no TeX Live 2023, o que vem no Ubuntu 24.04. Versões mais antigas do que essa não são testadas.</p></div></details>
+      <details><summary>O trabalho sai igual em computadores diferentes?</summary><div><p>Deve sair, com o mesmo motor. Comparamos os quatro exemplos da COPPE e da Poli no MiKTeX atual e no TeX Live 2023: o mesmo texto, nas mesmas folhas. O que pode mudar uma quebra de linha ou de folha: trocar o <code>pdflatex</code> pelo <code>lualatex</code>, e os pacotes que você mesmo carrega, que têm as suas versões. Se várias pessoas escrevem, combinem a mesma versão, e gere o PDF do depósito sempre no mesmo lugar.</p></div></details>
+      <details><summary>Uso o Overleaf. Que versão ele usa?</summary><div><p>A que está escolhida nas configurações do projeto, em <strong>TeX Live version</strong>. Um projeto antigo continua na versão com que foi criado, e uma cópia dele também. Se aparecer um erro que os outros não têm, comece por escolher ali a versão mais nova.</p></div></details>
+      <details id="minyearfull"><summary>“Option 'uniquename=minyearfull' invalid” ou “Unknown logo 'LATEX'”.</summary><div><p>É um TeX Live de 2023 ou anterior com uma CoppeTeX anterior à 5.1. Atualize a classe para a 5.1, como está abaixo, ou use um TeX Live mais novo.</p></div></details>
+      <details><summary>Que versão da CoppeTeX eu estou usando?</summary><div><p>Procure no <code>.log</code> a linha que começa por <code>Document Class: ufrj</code>: ela traz a data e o número. O que mudou em cada versão está no <a href="https://github.com/COPPE-UFRJ/CoppeTeX/blob/master/CHANGELOG.md">CHANGELOG</a>.</p></div></details>
+      <details id="atualizar"><summary>Como atualizo a CoppeTeX no meio da tese?</summary><div><p>Você troca os arquivos <strong>da classe</strong> e não toca nos <strong>seus</strong>.</p><ol><li>Guarde uma cópia da pasta inteira e o último PDF. No Overleaf, dê um nome à versão atual no histórico.</li><li>Baixe o <code>.zip</code> novo e abra-o em <strong>outra pasta</strong>. Não o descompacte por cima da tese: ele traz <code>capitulos/introducao.tex</code> e <code>referencias.bib</code> de exemplo, com os mesmos nomes dos seus.</li><li>Copie para a tese, substituindo, só isto: <code>ufrj.cls</code>, <code>ufrj-coppe.sty</code> (ou <code>ufrj-poli.sty</code>), <code>ufrj.ist</code>, <code>latexmkrc</code> e a pasta <code>coppetex/</code> inteira.</li><li>Apague os arquivos auxiliares, que são da classe antiga: <code>latexmk -C</code>, ou, no Overleaf, recompile do zero.</li><li>Compile e compare com o PDF guardado: número de folhas, sumário, folha de rosto e referências. Leia os avisos novos do <code>.log</code>.</li></ol><p>Se algo sair errado, volte à cópia e <a href="https://github.com/COPPE-UFRJ/CoppeTeX/issues">abra uma issue</a>.</p></div></details>
+      <details><summary>Vale a pena atualizar? Quando?</summary><div><p>Atualize quando o CHANGELOG trouxer uma correção que afeta você ou uma exigência nova, e sempre longe de um prazo. Uma boa hora é entre um capítulo e outro, ou logo depois da qualificação. Na semana do depósito, só para corrigir um erro que impeça a entrega.</p></div></details>
+      <details><summary>Mudei o <code>ufrj.cls</code>. Perco a mudança ao atualizar?</summary><div><p>Perde. Por isso não edite os arquivos da classe: ponha os seus comandos e pacotes num arquivo seu, por exemplo <code>meuscomandos.sty</code>, carregado com <code>\usepackage{meuscomandos}</code> depois do <code>\usepackage{ufrj-coppe}</code>. Para a aparência, use o <a href="#ufrjsetup"><code>\ufrjsetup</code></a>.</p></div></details>
+    </section>
+
     <section class="section wrap faq" id="problemas" aria-labelledby="t-problemas">
       <h2 id="t-problemas">Quando dá erro</h2>
       <details><summary>As citações saem em negrito, com a chave.</summary><div><p>Faltou rodar o <strong>biber</strong> (e não o BibTeX). Com o <code>latexmk</code> ou no Overleaf isso é automático; à mão, a sequência é <code>pdflatex</code> → <code>biber</code> → <code>pdflatex</code> → <code>pdflatex</code>.</p></div></details>
@@ -96,6 +109,6 @@ gswin64c -dNOPAUSE -dBATCH -sDEVICE=png16m -r300 -sOutputFile=ficha.png ficha.pd
     </section>
   </main>
   <footer class="wrap footer"><div><a class="brand" href="index.html"><img class="brand-logo" src="assets/coppetex-logo.png" alt="COPPETeX." width="1677" height="376"></a><p>LaTeX para o conhecimento que vem da UFRJ.</p></div><div class="footer-links"><a href="index.html">Início</a><a href="uso-de-ia.html">Uso de IA</a><a href="https://github.com/COPPE-UFRJ/CoppeTeX">GitHub ↗</a><a href="https://github.com/COPPE-UFRJ/CoppeTeX/blob/HEAD/COPYING.txt">Licença GPLv3 ↗</a></div></footer>
-  <p class="page-version wrap">Versão da página: 2026.12.16.01</p>
+  <p class="page-version wrap">Versão da página: 2026.12.16.02</p>
 </body>
 </html>
