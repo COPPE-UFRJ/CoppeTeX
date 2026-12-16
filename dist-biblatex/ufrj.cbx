@@ -32,7 +32,7 @@
 %%            Geraldo Xexéo
 %%            Eduardo Mangeli
 %% 
-\ProvidesFile{ufrj.cbx}[2026/12/15 v5.0.4 CoppeTeX ABNT author-date citations]
+\ProvidesFile{ufrj.cbx}[2026/12/16 v5.1 CoppeTeX ABNT author-date citations]
 \RequireCitationStyle{authoryear-comp}
 \AtEveryCite{%
   \let\mkbibdatelong\ufrj@abntdate
@@ -102,8 +102,106 @@
 \cs_set_eq:NN \ufrj@sehierarquia \ufrj_se_hierarquia:NTF
 \ExplSyntaxOff
 
-\ExecuteBibliographyOptions{uniquename=minyearfull}
+\ExecuteBibliographyOptions{uniquename=minfull}
+\ExplSyntaxOn
+\tl_new:N \l__ufrj_hom_chave_tl
+\tl_new:N \l__ufrj_hom_grupo_tl
+\tl_new:N \l__ufrj_hom_inicial_tl
+\tl_new:N \l__ufrj_hom_prenome_tl
+\int_new:N \l__ufrj_hom_nivel_int
+\seq_new:N \g__ufrj_hom_obras_seq
+\seq_new:N \g__ufrj_hom_sobrenomes_seq
+\seq_new:N \g__ufrj_hom_prenomes_seq
+\prop_new:N \g__ufrj_hom_chave_prop
+\cs_generate_variant:Nn \prop_gput:Nnn { Nxx }
+\cs_generate_variant:Nn \prop_get:NnNT { NxNT }
+\cs_new:Npn \__ufrj_hom_obras:
+  { g__ufrj_hom_obras_ \int_use:c { c@refsection } _seq }
+\DeclareIndexNameFormat{ufrjhomonimo}{%
+  \nameparts{#1}
+  \seq_gput_right:Nx \g__ufrj_hom_sobrenomes_seq
+    { \exp_not:o { \namepartprefix } | \exp_not:o { \namepartfamily } }
+  \seq_gput_right:Nx \g__ufrj_hom_prenomes_seq
+    { { \exp_not:o { \namepartgiveni } } { \exp_not:o { \namepartgiven } } } }
+\AtDataInput
+  {
+    \seq_if_exist:cF { \__ufrj_hom_obras: } { \seq_new:c { \__ufrj_hom_obras: } }
+    \seq_gput_right:cx { \__ufrj_hom_obras: } { \thefield{entrykey} }
+  }
+\cs_new_protected:Npn \ufrj_homonimo_prepara:
+  {
+    \seq_if_exist:cT { \__ufrj_hom_obras: }
+      {
+        \seq_if_empty:cF { \__ufrj_hom_obras: }
+          {
+            \group_begin:
+              \seq_gset_eq:Nc \g__ufrj_hom_obras_seq { \__ufrj_hom_obras: }
+              \seq_gclear:c { \__ufrj_hom_obras: }
+              \seq_map_inline:Nn \g__ufrj_hom_obras_seq
+                { \entrydata{##1}{ \__ufrj_hom_registra: } }
+            \group_end:
+          }
+      }
+  }
+\cs_new_protected:Npn \__ufrj_hom_registra:
+  {
+    \seq_gclear:N \g__ufrj_hom_sobrenomes_seq
+    \seq_gclear:N \g__ufrj_hom_prenomes_seq
+    \indexnames[ufrjhomonimo]{labelname}
+    \tl_set:Nx \l__ufrj_hom_chave_tl
+      {
+        \int_use:c { c@refsection } / \thefield{labelyear} /
+        \seq_use:Nn \g__ufrj_hom_sobrenomes_seq { ; } / \ifmorenames { + } { }
+      }
+    \tl_set:Nx \l__ufrj_hom_chave_tl { \tl_to_str:N \l__ufrj_hom_chave_tl }
+    \prop_gput:Nxx \g__ufrj_hom_chave_prop
+      { \int_use:c { c@refsection } / \thefield{entrykey} }
+      { \l__ufrj_hom_chave_tl }
+    \seq_map_indexed_inline:Nn \g__ufrj_hom_prenomes_seq
+      {
+        \tl_set:Nx \l__ufrj_hom_grupo_tl
+          { g__ufrj_hom_ \l__ufrj_hom_chave_tl / ##1 _seq }
+        \seq_if_exist:cF { \l__ufrj_hom_grupo_tl }
+          { \seq_new:c { \l__ufrj_hom_grupo_tl } }
+        \seq_if_in:cnF { \l__ufrj_hom_grupo_tl } {##2}
+          { \seq_gput_right:cn { \l__ufrj_hom_grupo_tl } {##2} }
+      }
+  }
+\cs_new_protected:Npn \ufrj_homonimo_nivel:
+  {
+    \int_zero:N \l__ufrj_hom_nivel_int
+    \prop_get:NxNT \g__ufrj_hom_chave_prop
+      { \int_use:c { c@refsection } / \thefield{entrykey} }
+      \l__ufrj_hom_chave_tl
+      {
+        \tl_set:Nx \l__ufrj_hom_grupo_tl
+          { g__ufrj_hom_ \l__ufrj_hom_chave_tl / \int_use:N \value{listcount} _seq }
+        \seq_if_exist:cT { \l__ufrj_hom_grupo_tl }
+          {
+            \seq_map_inline:cn { \l__ufrj_hom_grupo_tl }
+              { \__ufrj_hom_compara:nn ##1 }
+          }
+      }
+  }
+\cs_new_protected:Npn \__ufrj_hom_compara:nn #1#2
+  {
+    \tl_set:Nn \l__ufrj_hom_inicial_tl {#1}
+    \tl_set:Nn \l__ufrj_hom_prenome_tl {#2}
+    \tl_if_eq:NNF \l__ufrj_hom_prenome_tl \namepartgiven
+      {
+        \int_set:Nn \l__ufrj_hom_nivel_int
+          {
+            \int_max:nn { \l__ufrj_hom_nivel_int }
+              { \tl_if_eq:NNTF \l__ufrj_hom_inicial_tl \namepartgiveni { 2 } { 1 } }
+          }
+      }
+  }
+\cs_new_eq:NN \ufrj@homonimoprepara \ufrj_homonimo_prepara:
+\cs_new_eq:NN \ufrj@homonimonivel \ufrj_homonimo_nivel:
+\cs_new:Npn \ufrj@homonimo { \l__ufrj_hom_nivel_int }
+\ExplSyntaxOff
 \DeclareNameFormat{labelname}{%
+  \ufrj@homonimoprepara
   \nameparts{#1}%
   \ifdefvoid{\namepartgiven}
     {\ufrj@sehierarquia\namepartfamily
@@ -111,7 +209,8 @@
           {\namepartgiven}{\namepartprefix}{\namepartsuffix}}%
        {\usebibmacro{name:family}{\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}}}%
     {\usebibmacro{name:family}{\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}}%
-  \ifcase\value{uniquename}%
+  \ufrj@homonimonivel
+  \ifcase\ufrj@homonimo\relax
   \or
     \addcomma\space\namepartgiveni
   \or
