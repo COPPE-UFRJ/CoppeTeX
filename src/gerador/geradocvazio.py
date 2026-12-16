@@ -523,7 +523,7 @@ def monta_tex(v, nome_bib):
     A("  %% \\semusodeia.")
     A("  \\begin{declaracaoia}")
     A("    \\sistemaia{Nome e vers\u00e3o do sistema}")
-    A("      {Para que foi usado, e como o resultado foi conferido.}")
+    A("      {Em que fase e para que foi usado, e como o resultado foi conferido.}")
     A("  \\end{declaracaoia}")
     A("")
     if v["indice"]:
