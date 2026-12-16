@@ -72,7 +72,12 @@ PADRAO_LATEX = {
     # pdfx, \thepage so na folha adicional, \theHchapter so nos anexos, e o
     # \contentsline so na leitura do .toc de OUTRO volume, para a linha sair
     # sem o destino do hyperref (#126)
+    # longtable: tipo da legenda redefinido localmente em quadrolongo/longframe.
+    "LTcaptype",
     "PackageWarning", "thepage", "theHchapter", "contentsline",
+    # so dentro da declaracao de uso de IA: a nota de rodape nas celulas da
+    # tabela, e a entrada do sumario quando ela nao deve sair.
+    "footnote", "addcontentsline",
     # nomes do babel: "ver"/"ver tambem" nas remissivas do indice (NBR 6034)
     "seename", "alsoname",
     # 5.1: a remissao por secao troca os nomes do hyperref; o \ttdefault e o

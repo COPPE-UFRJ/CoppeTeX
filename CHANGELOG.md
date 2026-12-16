@@ -46,6 +46,56 @@ palavras, posições e fontes idênticas.
   prioridade — um artigo não tem capa nem folhas pré-textuais, e pede outro
   `\maketitle`; fica para depois, com a norma em mãos.
 
+## [5.0.4] — 2026-12-15 — Declaração de uso de IA (Portaria CAPES 494/2026)
+
+- **Novo ambiente `declaracaoia`** (em inglês `aideclaration`), com um
+  `\sistemaia{sistema}{finalidade}` (`\aisystem`) por linha: a declaração que o
+  art. 14 da Portaria CAPES 494/2026 exige, no modelo da CPGP. Título, texto com
+  o nome do autor, tabela numerada e entrada no sumário saem sozinhos. A tabela
+  não entra em lista nenhuma e atravessa folhas, mesmo no meio de uma finalidade
+  longa.
+- **Aviso, nunca erro, quando a declaração falta**, em todo tipo de trabalho,
+  inclusive os exames e a graduação. Quem não usou IA escreve `\semusodeia`
+  (`\noaiuse`), que não imprime nada e desliga o aviso.
+- **Configuração** por `\configuradeclaracaoia{...}` (`\setupaideclaration`) ou no
+  argumento opcional do ambiente: `numerada`, `tipo` (`avulsa`, `capitulo`,
+  `apendice`, `anexo`), `sumario`, `obrigatoria`, `texto` e `largura`. O padrão é
+  folha numerada e contada, seção sem número nem letra, com entrada no sumário.
+- **O texto pode ser outro**: a chave `texto` o troca, e `\nomedoautor`
+  (`\authorfullname`) escreve o nome do autor. A classe tem um texto padrão nos
+  cinco idiomas, e o `ufrj-coppe` declara o da COPPE, hoje igual.
+- Exemplos, modelos `inicio`, guias, folhas de consulta e manuais trazem a
+  declaração, com a regra do CNPq (versão da ferramenta e fase da pesquisa).
+- **Nova página no site, [Uso de IA](docs/uso-de-ia.html)**: o que pedem a CAPES,
+  o CNPq, o CNE e a UFRJ, com os links das normas, e como declarar.
+- **Correção: sumário vazio em núcleos antigos do LaTeX**, como o do TeX Live
+  2023. Quatro macros vazias nasciam `\long` e não eram iguais a `\@empty`; a
+  classe tomava todo trabalho por uma obra em vários volumes. O mesmo defeito
+  atingia o campo da folha de rosto de `\titlepageconcentrationarea`.
+- **Correção: a folha do aviso do Registro contava no total de folhas.** As
+  folhas finais (o aviso e, com `folhaadicionalnofim`, a folha adicional) não
+  têm fólio nem contam, mas cada uma somava uma folha ao total que a ficha de
+  rascunho imprime.
+
+## [5.0.3] — 2026-12-12 — Quadro longo e aviso de tabela com borda lateral (#175)
+
+- Os exemplos e modelos iniciais da COPPE e da Escola Politécnica usam janeiro de 2027 nas datas de depósito e aprovação.
+- **Novo ambiente `quadrolongo`** (em inglês `longframe`): um `longtable`
+  cuja legenda sai como “Quadro N”, avança o contador de quadros e entra na
+  Lista de Quadros. Aceita `\endfirsthead`, `\endhead`, `\endfoot` e
+  `\endlastfoot`; no cabeçalho das folhas seguintes, use
+  `\quadroname\ \thequadro{} (continuação)`.
+- **Aviso, nunca erro, para tabela com borda lateral**: pelo Manual da UFRJ
+  (2.11, nota do IBGE), a tabela tem linha só no topo e na base, e o quadro em
+  todas as bordas. Um `table` ou `longtable` cuja especificação de colunas
+  começa ou termina com `|` é um quadro com legenda de tabela, e a classe avisa
+  no `.log`. Nada muda no documento: o autor decide. `\semavisoquadro`
+  (`\noframewarning`), no preâmbulo, desliga o aviso.
+- **Exemplo máximo da COPPE**: a antiga Tabela 4.6 (tabela longa) passa a ser
+  o “Exemplo de Quadro Longo”, com `quadrolongo`, e as antigas Tabelas 5.1 e 5.2
+  passam a ser quadros, pois comparam formas de citação por tipo de publicação.
+  O texto do exemplo explica a distinção.
+
 ## [5.0.2] — 2026-12-08 — Capítulos com `\include` e a ficha catalográfica no PDF/A
 
 - **O arquivo `inicio` traz os capítulos, o apêndice e o anexo com `\include`**,

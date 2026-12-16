@@ -8,7 +8,7 @@
 %
 % Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
 %                         Geraldo Xexéo and Eduardo Mangeli.
-% CoppeTeX 5.0.2.
+% CoppeTeX 5.0.4.
 %
 % This program is free software; you can redistribute it and/or modify
 % it under the terms of the GNU General Public License version 3 as
@@ -57,12 +57,13 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % de porcentagem e documentacao, linha sem ele e codigo, e os guardas de modulo
 % dizem para qual arquivo gerado cada trecho vai. O ufrj-coppe.ins diz o resto.
 % \fi
+% \changes{v5.0.4}{2026/12/15}{The style declares the defaults and the text of the declaration of AI use (CAPES Portaria 494/2026), those of the CPGP model and today the same as the class, so that COPPE may change them here. The examples and the starting documents carry the declaration.}
 % \changes{v5.0.2}{2026/12/08}{The starting documents bring each chapter, the appendix and the annex with include instead of input, so each one opens a new sheet as the norm requires and includeonly works; the guide, the quick reference and the examples say so. The catalogue card is converted by hand before it is included (Ghostscript or Acrobat), since the SiBI generator does not embed its fonts and the work stops being PDF/A (\#172).}
 % \changes{v5.0.1}{2026/12/08}{New iniciomsc.tex and iniciodsc.tex: the starting point of a COPPE dissertation or thesis, with the chapters, appendix, annex, figure and database of the shared model in capitulos/, imagens/ and referencias.bib.}
 % \changes{v5.0.1}{2026/12/08}{A closing sheet with the notice of the COPPE Registro: the work must include the folha adicional for the Coleta CAPES, available on the Registro webpage and filled by the Coordenacao of the Programa. On by default; the style options semaviso and nowarning, or the same names as class options, leave it out, and aviso turns it back on.}
 % \changes{v5.0}{2026/09/15}{First version of the COPPE unit style, split out of the class: the institute, the thirteen Programas, the right-hand logo, the COPPE phrases of the abstract header and the COPPE norm in the colophon, plus the names the class had until v4.1, the coppe compatibility class and the example documents, which all use this style.}
 %
-% \ProvidesFile{ufrj-coppe.dtx}[2026/12/08 v5.0.2 CoppeTeX]
+% \ProvidesFile{ufrj-coppe.dtx}[2026/12/15 v5.0.4 CoppeTeX]
 % \GetFileInfo{ufrj-coppe.dtx}
 %
 % \title{O estilo \texttt{ufrj-coppe}\\
@@ -134,6 +135,16 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 % rosto (o padrão), no fim, ou em lugar nenhum: são as opções |folhaadicional|,
 % |folhaadicionalnofim| e |semfolhaadicional| (|capesform|, |endcapesform| e
 % |nocapesform|), descritas no manual da classe. Escreva só uma delas.
+%
+% \subsection{A declaração de uso de IA}\label{sec:iacoppe}
+%
+% A classe compõe a declaração que a Portaria CAPES 494/2026 exige, com o
+% ambiente |declaracaoia| (veja o manual da classe). O estilo da COPPE repete os
+% padrões dela --- folha numerada, seção sem número nem letra, entrada no sumário
+% e aviso quando falta --- e declara o texto do modelo da CPGP, em português e em
+% inglês. Hoje os dois são iguais aos da classe; estão aqui para que a COPPE possa
+% mudá-los sem mexer nela. O autor muda qualquer um com |\configuradeclaracaoia|
+% ou no argumento opcional do ambiente.
 %
 % \section{O que o estilo declara}
 %
@@ -413,11 +424,11 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \examiner{Nome do Quarto membro da banca Sobrenome}{D.Sc.}{UNICAMP}
   \examiner{Nome do Quinto membro da banca Sobrenome}{D.Sc.}{PUC-Rio}
   \department{PESC}
-  \date{06}{2026}
+  \date{01}{2027}
   % Data da defesa, na folha de aprovacao (3.1.2.1.3d). Sem esta linha a folha
   % sai com "a ser determinada", que e o que se quer enquanto a data nao
   % existe; o r10 do regressivo cobra esse caso.
-  \approvaldate{1 de janeiro de 2026}
+  \approvaldate{1 de janeiro de 2027}
   %
 
   \keyword{primeira palavra-chave}
@@ -921,28 +932,30 @@ Item 4 & Item 5 & Item 6 \\
 \source{Elaboração própria.}
 \end{sidewaystable}
 
-Se a tabela for muito longa, o ambiente \verb|longtable| é o ideal. Ele fornece comandos para \textit{headers}, cabeçalhos, e \textit{footers} tanto no ínicio e no fim da tabela, como em todas as páginas. A \autoref{tab:longa} fornece um exemplo de 3 páginas.
+Se a tabela for muito longa, o ambiente \verb|longtable| é o ideal. Ele fornece comandos para \textit{headers}, cabeçalhos, e \textit{footers} tanto no ínicio e no fim da tabela, como em todas as páginas. Para um quadro longo, fechado em todas as bordas, o ambiente é \verb|quadrolongo|, com os mesmos comandos do \verb|longtable|: a legenda sai como Quadro e vai para a lista de quadros. Um \verb|longtable| com linhas nas laterais seria um quadro com legenda de tabela, e a classe avisa no \texttt{.log}. O \autoref{qua:longa} fornece um exemplo de 3 páginas.
 
-%% Exemplo de tabela longa que se estende por várias páginas
-\begin{longtable}{|c|c|c|}
+%% Exemplo de quadro longo que se estende por várias páginas. As linhas em
+%% todas as bordas fazem dele um quadro (Manual, 2.11): por isso quadrolongo,
+%% e não longtable.
+\begin{quadrolongo}{|c|c|c|}
 %% primeiro cabeçalho (é o caption)
-\caption{Exemplo de Tabela Longa}\label{tab:longa} \\
+\caption{Exemplo de Quadro Longo}\label{qua:longa} \\
 \hline \textbf{Col. 1} & \textbf{Col. 2} & \textbf{Col. 3} \\ \hline
 \endfirsthead
-%% cabeçalho das folhas seguintes: repete o número e diz que a tabela continua
+%% cabeçalho das folhas seguintes: repete o número e diz que o quadro continua
 %% de antes. Os termos (continua), (continuação) e (conclusão) são os das
 %% Normas de Apresentação Tabular do IBGE, que o Manual segue para as tabelas.
-\multicolumn{3}{r}{{\tablename\ \thetable{} (continuação)}} \\
+\multicolumn{3}{r}{{\quadroname\ \thequadro{} (continuação)}} \\
 \hline \textbf{Col. 1} & \textbf{Col. 2} & \textbf{Col. 3} \\ \hline
 \endhead
-%% pé das folhas em que a tabela não acaba
+%% pé das folhas em que o quadro não acaba
 \hline \multicolumn{3}{r}{{(continua)}} \\
 \endfoot
-%% pé da última folha: o fim da tabela
+%% pé da última folha: o fim do quadro
 \hline \multicolumn{3}{r}{{(conclusão)}} \\
 \endlastfoot
 
-%% Conteúdo da tabela
+%% Conteúdo do quadro
 1 & 2 & 3 \\
 4 & 5 & 6 \\
 1 & 2 & 3 \\
@@ -1051,9 +1064,9 @@ Se a tabela for muito longa, o ambiente \verb|longtable| é o ideal. Ele fornece
 1 & 2 & 3 \\
 4 & 5 & 6 \\
 
-%% Repetir linhas semelhantes conforme necessário para estender a tabela por 3 páginas
-\end{longtable}
-\source{Elaboração própria.}% a longtable não é float: a fonte vem após o ambiente
+%% Repetir linhas semelhantes conforme necessário para estender o quadro por 3 páginas
+\end{quadrolongo}
+\source{Elaboração própria.}% o quadrolongo não é float: a fonte vem após o ambiente
 
 \section{Subfiguras (subcaption)}
 
@@ -1143,14 +1156,14 @@ Colocar a tabela ou imagem dentro de \verb|figure|/\verb|table| (um \emph{float}
 
   \textbf{É obrigatório compilar com \texttt{biber}} (e não com \hologo{BibTeX}). A sequência de compilação é: \hologo{LaTeX}, depois \texttt{biber}, e mais duas vezes \hologo{LaTeX}. Em editores como o \hologo{TeX}studio ou o Overleaf, configure o \emph{bibliography backend} como \texttt{biber} (veja o capítulo sobre \texttt{latexmkrc}).
 
-  Os comandos do \texttt{natbib} (\verb|\citet|, \verb|\citep|) continuam disponíveis porque a classe carrega o BibLaTeX com a opção \texttt{natbib=true}; assim, você pode usar tanto os comandos nativos do BibLaTeX (\verb|\autocite|, \verb|\textcite|) quanto os do \texttt{natbib}. As Tabelas~\ref{tab:citation} e~\ref{tab:citation1} apresentam \verb|\cite| e \verb|\citet| para vários tipos de obra contidos na norma da CPGP (a primeira com regras manuais, a segunda com \texttt{booktabs}), no estilo numérico. Tirando o parâmetro opcional numérico da classe, as citações passam de numéricas para autor-data.
+  Os comandos do \texttt{natbib} (\verb|\citet|, \verb|\citep|) continuam disponíveis porque a classe carrega o BibLaTeX com a opção \texttt{natbib=true}; assim, você pode usar tanto os comandos nativos do BibLaTeX (\verb|\autocite|, \verb|\textcite|) quanto os do \texttt{natbib}. O \autoref{qua:citation} e o \autoref{qua:citation1} apresentam \verb|\cite| e \verb|\citet| para vários tipos de obra contidos na norma da CPGP, no estilo numérico. Os dois são quadros porque comparam exemplos de citações por tipo de publicação. As tabelas apresentam informações tratadas estatisticamente (Manual, 2.11). Tirando o parâmetro opcional numérico da classe, as citações passam de numéricas para autor-data.
 
-  \begin{table}[htb]
+  \begin{quadro}[htb]
   \caption{Exemplos de citações utilizando o comando padrão
     \texttt{\textbackslash cite} do \LaTeX\ e
     o comando \texttt{\textbackslash citep},
     disponível pela opção \texttt{natbib} do BibLaTeX.}
-  \label{tab:citation}
+  \label{qua:citation}
   \centering
   {\footnotesize
   \begin{tabular}{|c|c|c|}
@@ -1171,20 +1184,20 @@ Colocar a tabela ou imagem dentro de \verb|figure|/\verb|table| (um \emph{float}
     \hline
   \end{tabular}}
   \source{Elaboração própria.}
-  \end{table}
+  \end{quadro}
 
- \begin{table}[htb]
+ \begin{quadro}[htb]
   \caption{Exemplos de citações utilizando o comando padrão
     \texttt{\textbackslash cite} do \LaTeX\ e
     o comando \texttt{\textbackslash citet},
-    disponível pela opção \texttt{natbib} do BibLaTeX. Além disso, usando o booktabs.}
-  \label{tab:citation1}
+    disponível pela opção \texttt{natbib} do BibLaTeX.}
+  \label{qua:citation1}
   \centering
   {\footnotesize
-  \begin{tabular}{ccc}
-    \toprule
+  \begin{tabular}{|c|c|c|}
+    \hline
     Tipo da Publicação & \verb|\cite| & \verb|\citet|\\
-    \midrule
+    \hline
     Livro & \cite{book-example} & \citet{book-example}\\
     Artigo & \cite{article-example} & \citet{article-example}\\
     Relatório & \cite{techreport-example} & \citet{techreport-example}\\
@@ -1196,10 +1209,10 @@ Colocar a tabela ou imagem dentro de \verb|figure|/\verb|table| (um \emph{float}
     Dissertação de mestrado & \cite{mastersthesis-example} &
       \citet{mastersthesis-example}\\
     Tese de doutorado & \cite{phdthesis-example} & \citet{phdthesis-example}\\
-    \bottomrule
+    \hline
   \end{tabular}}
   \source{Elaboração própria.}
-  \end{table}
+  \end{quadro}
 
   \section{Comandos de citação}
 
@@ -1874,6 +1887,23 @@ No modelo \CoppeTeX{} os anexos devem obrigatoriamente vir depois dos apêndices
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
+%% Declaração de uso de IA (Portaria CAPES 494/2026, art. 14). Cada \sistemaia é
+%% uma linha da tabela, que a classe numera e que pode atravessar folhas. O
+%% argumento opcional muda o padrão só aqui: [tipo=apendice], [sumario=nao],
+%% [numerada=nao] ou [texto={...}], com \nomedoautor no lugar do nome. Para o
+%% trabalho todo, \configuradeclaracaoia{...}. Quem não usou IA escreve
+%% \semusodeia, que não imprime nada.
+\begin{declaracaoia}
+  \sistemaia{ChatGPT Astra 6.1, 6.2, 6.3, Sol 5.1, 5.2}
+    {Revisão ortográfica e gramatical do texto em português. As sugestões foram
+     conferidas pelo autor, e as que mudavam o sentido foram recusadas.}
+  \sistemaia{Claude Opus 5.5}
+    {Apoio à escrita do código de análise. Todo trecho foi lido e testado pelo
+     autor antes de ser usado.}
+  \sistemaia{DeepL}
+    {Tradução do resumo para o inglês, revista pelo autor.}
+\end{declaracaoia}
+
 %% Índice (3.1.4.5), o último elemento do trabalho. Os termos são marcados no
 %% texto com \index; a classe roda o makeindex no fim de cada compilação. O
 %% título diz a função do índice, como pede a NBR 6034.
@@ -1919,7 +1949,9 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 %%  - foreignabstract ..... resumo em língua estrangeira (3.1.2.1.5);
 %%  - \tableofcontents .... sumário (3.1.2.1.6), o único obrigatório das listas;
 %%  - introdução, desenvolvimento e conclusão (3.1.3);
-%%  - \printbibliography .. referências, o único pós-textual obrigatório (3.1.4).
+%%  - \printbibliography .. referências, o único pós-textual obrigatório (3.1.4);
+%%  - declaracaoia ........ a declaração de uso de IA (Portaria CAPES 494/2026,
+%%    art. 14), ou \semusodeia, se nenhuma foi usada.
 %%
 %% O que NÃO está, por ser opcional: dedicatória, agradecimentos, epígrafe,
 %% todas as listas além do sumário, coorientador, linha de pesquisa,
@@ -1946,9 +1978,9 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   \examiner{Nome do Segundo Examinador Sobrenome}{D.Sc.}{UFRJ}
   \examiner{Nome do Terceiro Examinador Sobrenome}{D.Sc.}{UFF}
   \department{PESC}
-  \date{09}{2026}
+  \date{01}{2027}
   % Data da aprovação: obrigatória na folha de aprovação (3.1.2.1.3d).
-  \approvaldate{15 de setembro de 2026}
+  \approvaldate{15 de janeiro de 2027}
 
   % Palavras-chave, ao final de cada resumo (3.1.2.1.4 e 3.1.2.1.5).
   \keyword{primeira palavra-chave}
@@ -2012,6 +2044,15 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   \backmatter
 
   \printbibliography
+
+  %% DECLARAÇÃO DE USO DE IA (Portaria CAPES 494/2026, art. 14): um \sistemaia
+  %% para cada sistema usado, com a finalidade. O título, o texto com o nome do
+  %% autor e a entrada no sumário saem sozinhos. Se você não usou IA, apague o
+  %% ambiente e escreva \semusodeia.
+  \begin{declaracaoia}
+    \sistemaia{Nome e versão do sistema}
+      {Em que fase e para que foi usado, e como o resultado foi conferido.}
+  \end{declaracaoia}
 
 \end{document}
 %</minexemplo>
@@ -2088,8 +2129,8 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
   % A sigla do Programa: PEB, PEC, PEE, PEM, PEMM, PEN, PENO, PENT, PEP, PEQ,
   % PESC, PET ou PPE.
   \department{PESC}
-  \date{12}{2026}
-  \approvaldate{15 de dezembro de 2026}
+  \date{01}{2027}
+  \approvaldate{15 de janeiro de 2027}
 
   % Palavras-chave, ao final de cada resumo (3.1.2.1.4 e 3.1.2.1.5).
   \keyword{problemas difíceis}
@@ -2158,6 +2199,15 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 
   \annex
   \include{capitulos/anexo}
+
+  %% DECLARAÇÃO DE USO DE IA (Portaria CAPES 494/2026, art. 14): um \sistemaia
+  %% para cada sistema usado, com a finalidade. O título, o texto com o nome do
+  %% autor e a entrada no sumário saem sozinhos. Se você não usou IA, apague o
+  %% ambiente e escreva \semusodeia.
+  \begin{declaracaoia}
+    \sistemaia{Nome e versão do sistema}
+      {Em que fase e para que foi usado, e como o resultado foi conferido.}
+  \end{declaracaoia}
 \end{document}
 %</inicio>
 %    \end{macrocode}
@@ -2182,6 +2232,8 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 \documentclass[dsc]{ufrj}
 \usepackage{ufrj-coppe}
 
+% Um guia nao e trabalho academico: a falta da declaracao de IA nao e aviso.
+\configuradeclaracaoia{obrigatoria=nao}
 \begin{document}
   \title{Guia Passo a Passo para Usar o CoppeTeX}
   \subtitle{a montagem do trabalho e o que preencher no \texttt{.tex}, para
@@ -2369,6 +2421,7 @@ minha-dissertacao/
   \include{capitulos/apendice}
   \annex
   \include{capitulos/anexo}
+  \begin{declaracaoia}  ...  \end{declaracaoia}
 \end{document}   % a classe poe aqui as folhas finais
 \end{verbatim}
 
@@ -2507,7 +2560,12 @@ gswin64c -dNOPAUSE -dBATCH -sDEVICE=png16m -r300 -sOutputFile=ficha.png ficha.pd
   \textbf{Pós-textual} --- depois do \verb|\backmatter|: as referências
   (\verb|\printbibliography|), e então os apêndices (depois de \verb|\appendix|) e
   os anexos (depois de \verb|\annex|). Apêndice é material do autor; anexo é
-  material de terceiros. O índice remissivo, se houver, é o último. Depois
+  material de terceiros. Em seguida vem a declaração de uso de IA, que a Portaria
+  CAPES 494/2026 exige: o ambiente \verb|declaracaoia|, com um
+  \verb|\sistemaia{sistema}{finalidade}| para cada sistema. Quem não usou IA
+  escreve \verb|\semusodeia| no lugar; sem um dos dois, a classe avisa no
+  \texttt{.log}. As normas estão em
+  \url{https://coppe-ufrj.github.io/CoppeTeX/uso-de-ia.html}. O índice remissivo, se houver, é o último. Depois
   dele, no \verb|\end{document}|, a classe põe sozinha a folha adicional, se
   você a mandou para o fim, e a folha com o aviso do Registro.
 
@@ -2633,7 +2691,7 @@ latexmk -pdf tese
 %    \begin{macrocode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{ufrj-coppe}[2026/12/08 v5.0.2 CoppeTeX COPPE/UFRJ unit style]
+\ProvidesPackage{ufrj-coppe}[2026/12/15 v5.0.4 CoppeTeX COPPE/UFRJ unit style]
 % O estilo so faz sentido com a classe: o que ele declara, e a classe que le.
 % Sem ela os comandos de declaracao nem existem, e o erro seria um "Undefined
 % control sequence" na primeira declaracao, sem dizer o que falta.
@@ -2716,6 +2774,27 @@ latexmk -pdf tese
     \end{minipage}%
     \end{otherlanguage}}
 \fi
+% A DECLARACAO DE USO DE IA (Portaria CAPES 494/2026, art. 14). Os padroes sao os
+% da classe, repetidos aqui de proposito: a COPPE muda o que quiser nesta linha.
+% O texto e o do modelo da CPGP de 15/12/2026, hoje igual ao da classe. O autor
+% ainda troca os dois, com \configuradeclaracaoia ou no proprio ambiente.
+\setupaideclaration{numerada=sim, tipo=avulsa, sumario=sim, obrigatoria=sim}
+\ufrjdefunitstring{brazilian}{aistatement}{Eu, \authorfullname, declaro que
+  usei ferramentas de Inteligência Artificial na elaboração deste trabalho,
+  conforme descrito a seguir. Dados sensíveis, pessoais ou protegidos não foram
+  inseridos nas ferramentas de IA. Assumo integral responsabilidade pelo
+  conteúdo do trabalho, tendo verificado, adaptado e complementado todas as
+  saídas geradas pelas ferramentas. O uso de IA não substituiu (a)~o pensamento
+  crítico, (b)~a análise dos dados primários e (c)~a argumentação científica que
+  fundamentam esta pesquisa.}
+\ufrjdefunitstring{english}{aistatement}{I, \authorfullname, declare that I
+  used Artificial Intelligence tools in the preparation of this work, as
+  described below. No sensitive, personal, or protected data were entered into
+  the AI tools. I take full responsibility for the content of this work, having
+  verified, adapted, and supplemented all outputs generated by the tools. The
+  use of AI did not replace (a)~the critical thinking, (b)~the analysis of
+  primary data, or (c)~the scientific argumentation on which this research is
+  based.}
 % Secao 16: a norma que o colofao diz seguir.
 \ufrjdeclarenorm{a}{\emph{Norma para a Elaboração Gráfica de Teses e Dissertações
   da COPPE/UFRJ}}
@@ -2793,7 +2872,7 @@ latexmk -pdf tese
 %    \begin{macrocode}
 %<*compat>
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesClass{coppe}[2026/12/08 v5.0.2 CoppeTeX compatibility class: ufrj with ufrj-coppe]
+\ProvidesClass{coppe}[2026/12/15 v5.0.4 CoppeTeX compatibility class: ufrj with ufrj-coppe]
 \ClassWarningNoLine{coppe}{A classe coppe agora e a classe ufrj com o estilo\MessageBreak
   ufrj-coppe. Este documento compila como esta, mas troque\MessageBreak
   \string\documentclass[...]{coppe} por\MessageBreak
@@ -2837,7 +2916,7 @@ latexmk -pdf tese
   \examiner{Primeiro Examinador}{D.Sc.}{UFRJ}
   \examiner{Segundo Examinador}{D.Sc.}{UFRJ}
   \department{PESC}
-  \date{05}{2026}
+  \date{01}{2027}
   \keyword{multilíngue}
   \keyword{demonstração}
   %% palavras-chave do resumo em idioma estrangeiro (3.1.2.1.5, Anexo F)
@@ -2895,6 +2974,10 @@ latexmk -pdf tese
   vários índices e sem glossário.
   \section{Expressões da citação}
   As expressões da NBR 10520:2023 saem no idioma do trabalho: \citep[p.~5, \grifonosso]{book-example}, \citep[\traducaonossa]{article-example}. Uma nota de referência sai no rodapé.\citenota[p.~10]{book-example} A mesma obra, logo depois, vira \emph{Ibid.}\citenota[p.~12]{book-example}
+
+  \begin{declaracaoia}
+    \sistemaia{DeepL}{Tradução do resumo, revista pelo autor.}
+  \end{declaracaoia}
 \end{document}
 %</examplept>
 % \fi
@@ -2918,7 +3001,7 @@ latexmk -pdf tese
   \examiner{First Examiner}{D.Sc.}{UFRJ}
   \examiner{Second Examiner}{D.Sc.}{UFRJ}
   \department{PESC}
-  \date{05}{2026}
+  \date{01}{2027}
   \keyword{Multilingual}
   \keyword{Demonstration}
   %% palavras-chave do resumo em português, a língua vernácula (3.1.2.1.4)
@@ -2978,6 +3061,10 @@ latexmk -pdf tese
   multiple indexes and no glossary.
   \section{Citation phrases}
   The NBR 10520:2023 phrases follow the language of the work: \citep[p.~5, \grifonosso]{book-example}, \citep[\traducaonossa]{article-example}. A reference note goes to the foot of the page.\citenota[p.~10]{book-example} The same work right after becomes \emph{Ibid.}\citenota[p.~12]{book-example}
+
+  \begin{aideclaration}
+    \aisystem{DeepL}{Translation of the abstract, revised by the author.}
+  \end{aideclaration}
 \end{document}
 %</exampleen>
 % \fi
@@ -3005,7 +3092,7 @@ latexmk -pdf tese
   \examiner{Primer Examinador}{D.Sc.}{UFRJ}
   \examiner{Segundo Examinador}{D.Sc.}{UFRJ}
   \department{PESC}
-  \date{05}{2026}
+  \date{01}{2027}
   \keyword{Multilenguaje}
   \keyword{Demostración}
   %% palavras-chave do resumo em idioma estrangeiro (3.1.2.1.5, Anexo F)
@@ -3076,6 +3163,10 @@ latexmk -pdf tese
   alfabético, sin varios índices y sin glosario.
   \section{Expresiones de la cita}
   Las expresiones de la NBR 10520:2023 siguen el idioma del trabajo: \citep[p.~5, \grifonosso]{book-example}, \citep[\traducaonossa]{article-example}. Una nota de referencia va al pie de página.\citenota[p.~10]{book-example} La misma obra, enseguida, se vuelve \emph{Ibid.}\citenota[p.~12]{book-example}
+
+  \begin{declaracaoia}
+    \sistemaia{DeepL}{Traducción del resumen, revisada por el autor.}
+  \end{declaracaoia}
 \end{document}
 %</examplees>
 % \fi
@@ -3103,7 +3194,7 @@ latexmk -pdf tese
   \examiner{Premier Examinateur}{D.Sc.}{UFRJ}
   \examiner{Deuxième Examinateur}{D.Sc.}{UFRJ}
   \department{PESC}
-  \date{05}{2026}
+  \date{01}{2027}
   \keyword{Multilingue}
   \keyword{Démonstration}
   %% palavras-chave do resumo em idioma estrangeiro (3.1.2.1.5, Anexo F)
@@ -3175,6 +3266,10 @@ latexmk -pdf tese
   sans index multiples et sans glossaire.
   \section{Expressions de la citation}
   Les expressions de la NBR 10520:2023 suivent la langue du travail : \citep[p.~5, \grifonosso]{book-example}, \citep[\traducaonossa]{article-example}. Une note de référence va en bas de page.\citenota[p.~10]{book-example} Le même ouvrage, juste après, devient \emph{Ibid.}\citenota[p.~12]{book-example}
+
+  \begin{declaracaoia}
+    \sistemaia{DeepL}{Traduction du résumé, revue par l'auteur.}
+  \end{declaracaoia}
 \end{document}
 %</examplefr>
 % \fi
@@ -3202,7 +3297,7 @@ latexmk -pdf tese
   \examiner{Primo Esaminatore}{D.Sc.}{UFRJ}
   \examiner{Secondo Esaminatore}{D.Sc.}{UFRJ}
   \department{PESC}
-  \date{05}{2026}
+  \date{01}{2027}
   \keyword{Multilingue}
   \keyword{Dimostrazione}
   %% palavras-chave do resumo em idioma estrangeiro (3.1.2.1.5, Anexo F)
@@ -3274,6 +3369,10 @@ latexmk -pdf tese
   indice analitico, senza più indici e senza glossario.
   \section{Espressioni della citazione}
   Le espressioni della NBR 10520:2023 seguono la lingua del lavoro: \citep[p.~5, \grifonosso]{book-example}, \citep[\traducaonossa]{article-example}. Una nota di riferimento va a piè di pagina.\citenota[p.~10]{book-example} La stessa opera, subito dopo, diventa \emph{Ibid.}\citenota[p.~12]{book-example}
+
+  \begin{declaracaoia}
+    \sistemaia{DeepL}{Traduzione del riassunto, rivista dall'autore.}
+  \end{declaracaoia}
 \end{document}
 %</exampleit>
 % \fi
@@ -3377,7 +3476,7 @@ da classe;
 \usepackage{xcolor}
 \usepackage[colorlinks=true,allbordercolors=white]{hyperref}
 
-\newcommand\ufrjversion{v5.0.2}
+\newcommand\ufrjversion{v5.0.4}
 
 \newcolumntype{C}{>{\ttfamily\raggedright\arraybackslash}p{0.17\textwidth}}
 \newcolumntype{D}{>{\raggedright\arraybackslash}p{0.44\textwidth}}
@@ -3472,6 +3571,15 @@ back on. Where the folha adicional itself goes is a class option:
 \texttt{folhaadicionalnofim} (at the end) or \texttt{semfolhaadicional}
 (none); in English \texttt{capesform}, \texttt{endcapesform},
 \texttt{nocapesform}.
+
+\medskip
+\textbf{The declaration of AI use.} The style keeps the defaults of the class
+--- numbered sheet, unnumbered section, entry in the table of contents, warning
+when it is missing --- and declares the text of the CPGP model, in Portuguese
+and in English. Write it with \verb|\begin{declaracaoia}| and one
+\verb|\sistemaia{system}{purpose}| per row (version and research phase too, for
+CNPq grantees), or \verb|\semusodeia| if no AI was
+used; \verb|\configuradeclaracaoia| and the key \texttt{texto} change it.
 
 \medskip
 \textbf{A thesis begun before v4.1} compiles as it is: \texttt{coppe.cls} is a

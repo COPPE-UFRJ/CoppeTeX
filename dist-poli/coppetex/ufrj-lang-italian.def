@@ -37,7 +37,7 @@
 %% language option for Italian is spelled "italiano" -- that's the
 %% spelling algorithm2e ships, even though babel calls the language
 %% "italian".
-\ProvidesFile{ufrj-lang-italian.def}[2026/12/08 v5.0.2 CoppeTeX italian class strings]
+\ProvidesFile{ufrj-lang-italian.def}[2026/12/15 v5.0.4 CoppeTeX italian class strings]
 %% --- A folha de resumo ------------------------------------------------------
 %% Tudo o que a classe escreve numa folha de resumo sai no idioma daquela folha.
 %% A frase de abertura e montada de pedacos porque a concordancia muda de idioma
@@ -62,6 +62,20 @@
 \ufrjdefstring{italian}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{italian}{degnamemsc}  {Magistrale}
 \ufrjdefstring{italian}{degnamedsc}  {Dottore}
+\ufrjdefstring{italian}{aititle}{Dichiarazione di utilizzo di strumenti di
+  Intelligenza Artificiale (IA)}
+\ufrjdefstring{italian}{aistatement}{Io, \authorfullname, dichiaro di aver
+  utilizzato strumenti di Intelligenza Artificiale nell'elaborazione di questo
+  lavoro, come descritto di seguito. Nessun dato sensibile, personale o protetto
+  è stato inserito negli strumenti di IA. Mi assumo la piena responsabilità del
+  contenuto del lavoro, avendo verificato, adattato e integrato tutti i
+  risultati generati dagli strumenti. L'uso dell'IA non ha sostituito (a)~il
+  pensiero critico, (b)~l'analisi dei dati primari né (c)~l'argomentazione
+  scientifica su cui si fonda questa ricerca.}
+\ufrjdefstring{italian}{ailead}{Strumento di IA utilizzato e sua finalità:}
+\ufrjdefstring{italian}{aisystem}{Sistema di IA utilizzato}
+\ufrjdefstring{italian}{aipurpose}{Finalità}
+\ufrjdefstring{italian}{aicontinued}{(continua)}
 \ufrjdefstring{italian}{appendix}        {Appendice}
 \ufrjdefstring{italian}{annex}           {Allegato}
 \ufrjdefstring{italian}{frame}           {Riquadro}

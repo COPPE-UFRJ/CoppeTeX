@@ -56,6 +56,8 @@ The file consists of:
     `tounit` is the class's value with no unit, *to UFRJ* in your language
     with the right article (`a la UFRJ`, `à l'UFRJ`); a unit style replaces
     it with its own.
+  - **The declaration of AI use:** `aititle`, `aistatement` (the author's name is
+    `\authorfullname`), `ailead`, `aisystem`, `aipurpose`, `aicontinued`
   - **Months:** `monthname1` through `monthname12`
   - **Engine-specific:** `algorithm2eopt` (the language name that
     `algorithm2e` expects — careful: not always the same Babel calls it,

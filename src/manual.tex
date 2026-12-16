@@ -47,6 +47,8 @@
 \defineacronym{cpgp}{CPGP}{Comissão de Programas de Pós-Graduação e Pesquisa de
   Engenharia}
 
+% Um manual nao e trabalho academico: a falta da declaracao de IA nao e aviso.
+\configuradeclaracaoia{obrigatoria=nao}
 \begin{document}
 
   \title{Manual de elaboração gráfica de teses e dissertações}
@@ -660,12 +662,23 @@
     \source{Elaboração própria.}
   \end{framefloat}
 
+  As tabelas apresentam informações tratadas estatisticamente (Manual, 2.11). A classe só verifica as bordas. Um \verb|table| com linhas nas laterais (a
+  especificação de colunas começando ou terminando com \verb+|+) é um quadro com
+  legenda de tabela, e a classe avisa no \texttt{.log}, sem mudar nada:
+  troque por \verb|quadro|, ou desligue o aviso com \verb|\semavisoquadro|
+  no preâmbulo.
+
   \section{Tabelas que não cabem}
 
   Uma tabela mais alta que a folha atravessa folhas, e nesse caso o cabeçalho se
   repete e a legenda aparece uma vez só, na primeira parte; nas seguintes, indica-se
   a continuação. Uma tabela mais larga que a mancha pode ser girada, ou reduzida,
   mas não a ponto de o corpo ficar ilegível.
+
+  Para a tabela, o ambiente é o \verb|longtable|; para o quadro, o
+  \verb|quadrolongo|, com os mesmos comandos de cabeçalho e pé. A legenda do
+  \verb|quadrolongo| sai como Quadro e entra na lista de quadros; no cabeçalho
+  das folhas seguintes, escreva \verb|\quadroname\ \thequadro{} (continuação)|.
 
   \section{Criar um tipo de ilustração novo}
 
@@ -869,6 +882,51 @@ Na \useacronym{ufrj}, o programa ...  % depois: so a sigla
 \begin{verbatim}
 \abbrev[IOT]{IoT}{Internet das Coisas}
 \end{verbatim}
+
+  \chapter{A declaração de uso de IA}\label{cap:declaracaoia}
+
+  A Portaria CAPES n.º 494/2026 manda declarar, \textbf{no próprio trabalho}, os
+  sistemas de inteligência artificial usados na elaboração e a finalidade de cada
+  um (art.~14). Se você tem bolsa ou projeto do CNPq, a Portaria CNPq
+  n.º 3.004/2026 (art.~4.º) pede também a versão da ferramenta e a fase da
+  pesquisa: escreva a versão junto do sistema e a fase junto da finalidade. Os
+  trechos das normas, com os links, estão em
+  \url{https://coppe-ufrj.github.io/CoppeTeX/uso-de-ia.html}.
+  A classe compõe a declaração e avisa no \texttt{.log} quando ela
+  falta. O aviso não impede a compilação.
+
+  Escreva o ambiente no fim do trabalho, depois dos apêndices e dos anexos, com
+  um \verb|\sistemaia| para cada sistema:
+
+\begin{verbatim}
+\begin{declaracaoia}
+  \sistemaia{ChatGPT Astra 6.1, 6.2}
+    {Redacao: revisao ortografica do texto, conferida pelo autor.}
+  \sistemaia{DeepL}{Redacao: traducao do resumo.}
+\end{declaracaoia}
+\end{verbatim}
+
+  O título, o texto com o seu nome, os números das linhas e a entrada no sumário
+  saem sozinhos, e a tabela atravessa folhas se for preciso.
+
+  \textbf{Não usou IA?} Escreva \verb|\semusodeia|. Nada sai no trabalho, e o aviso
+  some.
+
+  \textbf{O texto não serve para o seu caso?} Ele afirma, por exemplo, que nenhum
+  dado sensível foi inserido nas ferramentas. Leia-o antes de depositar, porque é
+  você quem o declara, e troque-o se for preciso; \verb|\nomedoautor| escreve o seu
+  nome:
+
+\begin{verbatim}
+\begin{declaracaoia}[texto={Eu, \nomedoautor, declaro que ...}]
+  ...
+\end{declaracaoia}
+\end{verbatim}
+
+  \textbf{Outro lugar ou outra forma.} O mesmo argumento aceita
+  \verb|tipo=apendice|, \verb|tipo=capitulo|, \verb|sumario=nao| e
+  \verb|numerada=nao|. A seção sobre a declaração, no \texttt{ufrj.pdf}, descreve
+  cada chave.
 
   \chapter{Glossário e índice}\label{cap:glossarioindice}
 
@@ -1190,6 +1248,8 @@ public class Saudacao {
     \item listas: ambiente \verb|alineas|, \verb|\listofprograms|,
       \verb|\listofalgorithms|, \verb|\printloabbreviations|,
       \verb|\printloacronyms|, \verb|\printlosymbols|;
+    \item declaração de uso de IA: ambiente \verb|declaracaoia|,
+      \verb|\sistemaia|, \verb|\semusodeia|, \verb|\configuradeclaracaoia|;
     \item glossário e índice: \verb|\makeglossarylist|, \verb|\glossaryterm|,
       \verb|\printglossarylist|, \verb|\index|, \verb|\printindex|;
     \item citações: \verb|\enquote|, ambiente \verb|longquote|, \verb|\citet|,
@@ -1213,6 +1273,8 @@ public class Saudacao {
     \item toda ilustração tem legenda no topo e fonte abaixo;
     \item as listas pré-textuais vêm antes do sumário;
     \item as referências estão em ordem, sob o título ``Referências'';
+    \item a declaração de uso de IA está no trabalho, se alguma IA foi usada, e o
+      texto dela é verdadeiro no seu caso;
     \item o arquivo está em PDF/A e abre sem aviso.
   \end{alineas}
 

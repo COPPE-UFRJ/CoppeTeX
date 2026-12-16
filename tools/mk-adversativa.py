@@ -202,6 +202,9 @@ def doc(i, linha, tiponome):
     A("%% Documento da revisao adversativa -- GERADO por tools/mk-adversativa.py.")
     A("%%%% tipo=%s idioma=%s programa=%s" % (tipo, lang, dept))
     A("%% Opcoes: " + ", ".join(opts))
+    # Os campos da Coleta CAPES so saem com a opcao, e so em tese e dissertacao.
+    if tipo in ("msc", "dsc"):
+        opts = opts + ["dadoscoleta"]
     A("\\documentclass[" + ",".join(opts) + "]{ufrj}")
     A("\\usepackage{ufrj-coppe}")
     A("")
@@ -623,6 +626,15 @@ def doc(i, linha, tiponome):
         A("  original; o \\texttt{pagecommand} devolve o estilo da página, senão as")
         A("  folhas inseridas sairiam sem fólio, contrariando a 2.7.")
         A("  \\includepdf[pages=-,scale=0.85,pagecommand={\\thispagestyle{fancy}}]{coppe-logo.pdf}")
+    A("")
+    # A declaracao de uso de IA: uma finalidade curta e, no documento extenso,
+    # uma maior do que a folha, que tem de se repartir sem perder linha.
+    A("  \\begin{declaracaoia}")
+    A("    \\sistemaia{Sistema 1.0, 1.1, 2.0}{%s}" % d["body"])
+    if ext:
+        A("    \\sistemaia{Sistema 3.0}{%s}" % "\n\n      ".join([d["body"]] * 24))
+    A("    \\sistemaia{Sistema 4.0}{%s}" % d["body"])
+    A("  \\end{declaracaoia}")
     A("")
     A("  \\printindex")
     A("  \\ufrjfinalpage")
