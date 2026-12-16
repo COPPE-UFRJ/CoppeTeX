@@ -130,6 +130,21 @@ latexmk -pdf poli-max-exemplo
 ou `pdflatex` → `biber` → `pdflatex` → `pdflatex`. No **Overleaf**, suba os
 arquivos da raiz e a pasta `coppetex/` junto com o seu `.tex`.
 
+## Atualizar a classe no meio do trabalho
+
+Troque os arquivos da classe e não toque nos seus:
+
+1. Guarde uma cópia da pasta e o último PDF.
+2. Abra o `.zip` novo em **outra pasta**. Por cima do trabalho, ele apagaria os
+   seus `capitulos/` e `referencias.bib`, que têm os mesmos nomes dos de exemplo.
+3. Copie, substituindo, só `ufrj.cls`, `ufrj-poli.sty`, `ufrj.ist`, `latexmkrc` e a
+   pasta `coppetex/` inteira.
+4. Apague os auxiliares (`latexmk -C`), compile e compare com o PDF guardado.
+
+Não edite esses arquivos: a atualização os substitui. Os seus comandos ficam num
+`.sty` seu. Mais em
+[Versões e atualização](https://coppe-ufrj.github.io/CoppeTeX/faq.html#versoes).
+
 ## Antes de depositar
 
 - **Declaração de uso de IA** (Portaria CAPES 494/2026): no fim do trabalho,
