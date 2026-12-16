@@ -54,6 +54,9 @@ fontes idênticas.
 - **FAQ: nova seção "Versões e atualização"** — que versão do LaTeX usar, o que
   pode mudar entre uma e outra, e como trocar a classe no meio da tese sem
   perder os próprios arquivos. Os READMEs da COPPE e da Poli trazem o resumo.
+- **Suíte regressiva mais rápida**: o `rtu22` virou oito testes, um por
+  documento, que correm em paralelo e entram primeiro na fila; o PDF da versão de
+  referência fica no cache. O rodador escreve cada resultado assim que sai.
 - Testes `rtu22` a `rtu29`, `rtu33` e `rtu34`. O `rtu22` acha sozinho a versão de referência: o
   último commit do `master` que o branch contém. O rodador da suíte passa a
   mostrar, como aviso, o que um teste `.py` pulou.
