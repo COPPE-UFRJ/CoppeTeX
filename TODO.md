@@ -12,6 +12,21 @@ a classe; não falta documento normativo.
 
 ---
 
+## 5.1 — o que ficou aberto
+
+- Conferir no Overleaf um projeto de teste com `\ufrjsetup`.
+- Validar no veraPDF um PDF com `fonte/texto=tgheros`, `tgtermes` e
+  `libertinus`.
+- O tipo `relatorio` avisa que falta a declaração de IA; a Portaria CAPES
+  494/2026 fala de trabalho acadêmico. Decidir se o aviso vale para ele.
+- Tipo `artigo` (NBR 6022:2018): não implementado; precisa de um `\maketitle`
+  próprio, sem capa nem folhas pré-textuais.
+- Exemplo de relatório técnico do PESC (`coppe-relatorio-exemplo.tex`) e a
+  série que a unidade declararia por `\ufrjdefunitstring`.
+- Decidido e ainda não feito: as opções de classe também como chaves do
+  `\ufrjsetup`; estilos por nível separados para o título e para a entrada do
+  sumário; `norma=ufrj/livre`; o tamanho do corpo como propriedade.
+
 ## 0.0. Regressão sob Git Bash (pdftotext) — quase resolvido
 
 > ✅ **O conserto do pdftotext entrou** (2026-11-06): o `medidas.py` acha o
@@ -62,14 +77,13 @@ um — o que cada um confere:
 - `rt74-legenda-e-fonte-a-esquerda` — legenda/fonte alinhadas à esquerda (margem da ilustração).
 - `rtu16-capa-espaco-entre-blocos` — espaçamento do bloco institucional da capa.
 
-## 0. Depois da 5.0.1
+## 0. Levar o `V05-unificada` ao `master`
 
-- O `V05-unificada` já está no `master` (aprovado pela CPGP), e a 5.0.1 saiu em
-  2026-12-08: folha adicional em três lugares, aviso do Registro da COPPE e o
-  arquivo `inicio`. Falta **rodar a suíte regressiva no Windows**
-  (`python tests\regressivo\run-regressivo.py`, pelo PowerShell): os testes
-  novos `rtu19`, `rtu20` e `rtu21` e os cinco que passaram a usar `semaviso`
-  (`r03`, `r17`, `r27`, `r28`, `rt76`) só rodaram no TeX Live 2023 do Linux.
+- **A conferência de 16/09 (#112) está junta com a 5.0 e corrigida**, no ramo
+  `V05-unificada`: o `goufrj` mais o `conformidade-manual-2026`, com as issues
+  #113 a #153 fechadas uma por commit, e as achadas no caminho (#155, #156).
+  Nenhum teste `rt` está marcado `ABERTO`. Falta publicar o ramo, abrir o PR
+  para o `master` e decidir se a 5.0 vai à CPGP (item do fim da seção 3).
 - **Testes: uma compilação para muitos testes** (#154) — o principal que
   descobre os testes, agrupa os documentos compatíveis e injeta o documento já
   compilado, para a suíte rodar inteira em uma fração do tempo.

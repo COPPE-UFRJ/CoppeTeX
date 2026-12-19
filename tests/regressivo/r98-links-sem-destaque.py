@@ -25,7 +25,11 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 SRC = os.path.join(RAIZ, "build")  # a classe gerada
 
-DOC = r"""\documentclass[dsc,%(opcoes)s]{ufrj}
+# As molduras sao lidas dos bytes do PDF. O TeX Live guarda os objetos em fluxos
+# comprimidos, onde o /Border nao aparece: sem desligar isso, o teste nao via
+# moldura nenhuma -- nem a que ele mesmo pede.
+DOC = r"""\pdfobjcompresslevel=0
+\documentclass[dsc,%(opcoes)s]{ufrj}
 \usepackage{ufrj-coppe}
 %(preambulo)s
 \title{Links}

@@ -56,9 +56,9 @@ nav a[aria-current="page"]{color:var(--wine)}
 .faq h2{margin-bottom:18px}
 .faq-note{font-size:13px;color:var(--muted);max-width:760px;margin:0 0 16px}
 .faq details{border-bottom:1px solid var(--line);background:#fff;padding:0 20px;margin-bottom:8px;border-radius:4px}
-.faq summary{cursor:pointer;padding:16px 0;font-family:'Poppins',Verdana,sans-serif;font-weight:500;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary{cursor:pointer;padding:16px 0;font-family:'Poppins',Verdana,sans-serif;font-weight:500;font-size:15px;list-style:none;display:block;position:relative;padding-right:36px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';color:var(--wine);font-size:20px;line-height:1}
+.faq summary::after{content:'+';position:absolute;right:0;top:16px;color:var(--wine);font-size:20px;line-height:1}
 .faq details[open] summary::after{content:'−'}
 .faq details>div{padding:0 0 16px;font-size:14px;max-width:820px}
 .faq details p{margin:0 0 10px}
@@ -75,3 +75,4 @@ nav a[aria-current="page"]{color:var(--wine)}
 .norma-ref a,#declarar>p a{color:var(--wine);border-bottom:1px solid #cdbfc0}
 .norma q{font-weight:600;quotes:'“' '”' '‘' '’'}
 #declarar>p{max-width:820px}
+.filename a{color:var(--wine);text-decoration:underline}

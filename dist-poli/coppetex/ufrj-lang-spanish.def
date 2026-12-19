@@ -39,7 +39,7 @@
 %% Nothing institutional lives here: the names of the university, the unit and
 %% the Programa do not translate, and a unit style declares its own texts with
 %% \ufrjdefunitstring, which takes precedence over this table.
-\ProvidesFile{ufrj-lang-spanish.def}[2026/12/15 v5.0.4 CoppeTeX spanish class strings]
+\ProvidesFile{ufrj-lang-spanish.def}[2026/12/16 v5.1 CoppeTeX spanish class strings]
 %% --- A folha de resumo ------------------------------------------------------
 %% Tudo o que a classe escreve numa folha de resumo sai no idioma daquela folha.
 %% A frase de abertura e montada de pedacos porque a concordancia muda de idioma
@@ -60,6 +60,9 @@
 \ufrjdefstring{spanish}{doctypedsc}  {Tesis}
 \ufrjdefstring{spanish}{doctypeexam} {Examen de Calificación}
 \ufrjdefstring{spanish}{doctypesem}  {Seminario}
+\ufrjdefstring{spanish}{doctypeproj} {Proyecto de Investigación}
+\ufrjdefstring{spanish}{doctyperel}  {Informe Técnico}
+\ufrjdefstring{spanish}{degnamerel}  {}
 \ufrjdefstring{spanish}{doctypegrad} {Trabajo de Conclusión de Curso}
 \ufrjdefstring{spanish}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{spanish}{degnamemsc}  {Maestro}
@@ -84,6 +87,20 @@
 \ufrjdefstring{spanish}{frame}           {Cuadro}
 \ufrjdefstring{spanish}{listframe}       {Lista de Cuadros}
 \ufrjdefstring{spanish}{source}          {Fuente}
+\ufrjdefstring{spanish}{sectionref}{Sección}
+\ufrjdefstring{spanish}{emphasisadded}{énfasis nuestro}
+\ufrjdefstring{spanish}{authorsemphasis}{énfasis del autor}
+\ufrjdefstring{spanish}{ourtranslation}{traducción nuestra}
+\ufrjdefstring{spanish}{selfmade}{Elaboración propia.}
+\ufrjdefstring{spanish}{adaptedfrom}{Adaptado de}
+\ufrjdefstring{spanish}{note}{Nota}
+\ufrjdefstring{spanish}{errata}{Fe de erratas}
+\ufrjdefstring{spanish}{erratasheet}{Hoja}
+\ufrjdefstring{spanish}{erratline}{Línea}
+\ufrjdefstring{spanish}{erratwhere}{Donde dice}
+\ufrjdefstring{spanish}{erratread}{Debe decir}
+\ufrjdefstring{spanish}{appendices}{Apéndices}
+\ufrjdefstring{spanish}{annexes}{Anexos}
 \ufrjdefstring{spanish}{program}         {Programa}
 \ufrjdefstring{spanish}{listprogram}     {Lista de Programas}
 \ufrjdefstring{spanish}{references}      {Referencias}

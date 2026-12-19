@@ -200,7 +200,7 @@ $env:COPPE_SRC = "C:\rascunho\src"; python tests/regressivo/rt38-referencias-ali
 | `rt55-doi` | #136 | DOI em versalete, sem https://doi.org, e aviso de fonte (4.2.3.5). | |
 | `rt56-tese-e-dissertacao` | #137 | `@mastersthesis`/`@phdthesis` sem grau e sem travessão; "( em" com tipo digitado (4.3.8.3). | |
 | `rt57-citacao-pela-entrada-de-titulo` | #138 | Chamada pelo título em itálico e sem vírgula (4.1.1.1.2), e com o título inteiro: a NBR 10520:2023 (6.1.1.4) o corta — "(Anteprojeto [...], 1987)", "(A flor [...], 1995)". Cobra também a caixa alta da entrada na lista, com o artigo ou o monossílabo inicial. | |
-| `rt58-mesmo-sobrenome-mesmo-ano` | #139 | "(Orlando Braga, 1987)" no lugar de "(Braga, Orlando, 1987)" (4.1.1.2b). | ✓ |
+| `rt58-mesmo-sobrenome-mesmo-ano` | #139 | "(Orlando Braga, 1987)" no lugar de "(Braga, Orlando, 1987)" (4.1.1.2b). Na 5.1 o cálculo passou do biblatex para o `ufrj.cbx`, porque o `minyearfull` não existe antes da 3.20; cobra também dois autores, *et al.*, a letra do ano e o autor no texto. | ✓ |
 | `rt59-sistema-numerico` | #140 | Chamada numérica entre colchetes; nenhum aviso com nota de rodapé (4.1.1.1.1). | ✓ |
 | `rt60-ordem-alfabetica-sem-artigo` | #141 | O artigo e o monossílabo iniciais contam na alfabetação (4.2). Cobra também que as duas listas de palavras do `ufrj.bbx` — a do TeX e a do mapa do biber — sejam iguais. | ✓ |
 | `rt61-periodico-em-curso` | #142 | Periódico corrente "1950/." no lugar de "1950- ." (4.3.5.5.1). | ✓ |
@@ -252,6 +252,9 @@ classe `ufrj` e o estilo da unidade.
 | `rtu31-macro-vazia-sem-long` | O sumário saía **vazio** em núcleos do LaTeX mais antigos, como o do TeX Live 2023: `\ufrj@volfiles` nascia `\long`, não era igual a `\@empty`, e todo trabalho passava por uma obra em vários volumes. Cobra, no código gerado, que nenhuma macro vazia comparada com `\@empty` nasça de `\newcommand` sem estrela, e, no PDF, que o sumário traga os capítulos. |
 | `rtu32-folhas-finais-fora-da-contagem` | O aviso do Registro e a folha adicional no fim, que não contam, somavam uma folha cada um ao total que a ficha de rascunho imprime (`LastPage`). Cobra o total igual à última folha numerada, com e sem cada uma delas. |
 | `rtu06-logotipo-da-ufrj-fixo` | Não repara defeito antigo: guarda a divisão dos logotipos da capa (#162). O da UFRJ, à esquerda, é da classe, e a unidade não o troca nem o tira; o da direita é da unidade, declarado com `\ufrjdeclarelogo`. Cobra a classe sem unidade, a COPPE com o logotipo unificado, e a forma antiga `\ufrjdeclarelogos`, que continua aceita com aviso e ignora o logotipo da esquerda. |
+| `rtu22-nada-muda` | Não repara defeito antigo: guarda a regra de que todo recurso novo nasce desligado. Compila os mesmos documentos com a classe de referência e com a atual e exige as mesmas folhas, palavras, posições e fontes. A referência sai do git — o último commit do `master` que o branch contém —, então anda sozinha a cada fusão; `COPPETEX_REFERENCIA=<commit, branch ou tag>` escolhe outra. No `master` sem mudança em `src/` não há o que comparar, e o teste sai como pulado, com aviso. |
+| `rtu33-logotipo-no-titulo` | `\hologo{LaTeX}` num título parava a compilação no TeX Live 2023: o `\MakeUppercase` daquele núcleo punha em caixa alta o **nome** do logotipo ("Unknown logo 'LATEX'"). Cobra, com um logotipo no capítulo e outro na seção, que compile e que os títulos saiam no corpo e no sumário. |
+| `rtu34-zip-de-atualizacao` | Não repara defeito antigo: guarda o `.zip` de atualização. Sem compilar, abre-o por cima de um trabalho de mentira e cobra que toda a classe tenha sido trocada e que os capítulos, as referências e o README do aluno estejam como estavam. |
 
 ### As ferramentas
 
