@@ -56,7 +56,7 @@ with doc() as d:
     if pgs != [n]:
         problemas.append("o aviso deveria estar so na ultima folha (%d); esta em %s"
                          % (n, pgs))
-    elif URL not in d.texto(n).replace("\n", "").replace(" ", ""):
+    elif URL not in d.texto(n).replace("\r", "").replace("\n", "").replace(" ", ""):
         problemas.append("a folha do aviso nao traz o endereco do Registro")
 
 for classe, estilo in (("dsc", "semaviso"), ("dsc", "nowarning"),

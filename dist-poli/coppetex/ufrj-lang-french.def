@@ -35,7 +35,7 @@
 %% ufrj-lang-french.def -- CoppeTeX 4.x French class-string pack.
 %% See ufrj-lang-spanish.def for the structure. Nothing institutional lives
 %% here; only document-content strings translate.
-\ProvidesFile{ufrj-lang-french.def}[2026/12/15 v5.0.4 CoppeTeX french class strings]
+\ProvidesFile{ufrj-lang-french.def}[2026/12/16 v5.1 CoppeTeX french class strings]
 %% --- A folha de resumo ------------------------------------------------------
 %% Tudo o que a classe escreve numa folha de resumo sai no idioma daquela folha.
 %% A frase de abertura e montada de pedacos porque a concordancia muda de idioma
@@ -56,6 +56,9 @@
 \ufrjdefstring{french}{doctypedsc}  {Thèse}
 \ufrjdefstring{french}{doctypeexam} {Examen de Qualification}
 \ufrjdefstring{french}{doctypesem}  {Séminaire}
+\ufrjdefstring{french}{doctypeproj} {Projet de recherche}
+\ufrjdefstring{french}{doctyperel}  {Rapport technique}
+\ufrjdefstring{french}{degnamerel}  {}
 \ufrjdefstring{french}{doctypegrad} {Mémoire de fin d'études}
 \ufrjdefstring{french}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{french}{degnamemsc}  {Maître}
@@ -79,6 +82,20 @@
 \ufrjdefstring{french}{frame}           {Encadré}
 \ufrjdefstring{french}{listframe}       {Liste des encadrés}
 \ufrjdefstring{french}{source}          {Source}
+\ufrjdefstring{french}{sectionref}{Section}
+\ufrjdefstring{french}{emphasisadded}{nous soulignons}
+\ufrjdefstring{french}{authorsemphasis}{souligné par l'auteur}
+\ufrjdefstring{french}{ourtranslation}{notre traduction}
+\ufrjdefstring{french}{selfmade}{Élaboré par l'auteur.}
+\ufrjdefstring{french}{adaptedfrom}{Adapté de}
+\ufrjdefstring{french}{note}{Note}
+\ufrjdefstring{french}{errata}{Errata}
+\ufrjdefstring{french}{erratasheet}{Page}
+\ufrjdefstring{french}{erratline}{Ligne}
+\ufrjdefstring{french}{erratwhere}{Au lieu de}
+\ufrjdefstring{french}{erratread}{Lire}
+\ufrjdefstring{french}{appendices}{Appendices}
+\ufrjdefstring{french}{annexes}{Annexes}
 \ufrjdefstring{french}{program}         {Programme}
 \ufrjdefstring{french}{listprogram}     {Liste des programmes}
 \ufrjdefstring{french}{references}      {Références}

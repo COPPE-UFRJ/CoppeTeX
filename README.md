@@ -3,7 +3,7 @@
 Classe LaTeX para teses, dissertações e Projetos de Graduação da UFRJ, conforme
 o *Manual para Elaboração e Normalização de Trabalhos Acadêmicos* da UFRJ/SiBI
 (9.ª ed. rev., 2026), com os estilos da COPPE e da Escola Politécnica e estilos
-biblatex ABNT. Esta é a CoppeTeX 5.0.4 — *This is CoppeTeX 5.0.4.*
+biblatex ABNT. Esta é a CoppeTeX 5.1 — *This is CoppeTeX 5.1.*
 
 > 🌐 **Site do projeto: <https://coppetex.coppe.ufrj.br>** — a porta de entrada:
 > baixe a sua distribuição, leia os manuais em PDF no navegador e comece por lá.
@@ -20,6 +20,11 @@ para subir no Overleaf).
 | Aluno da **COPPE** (tese ou dissertação) | [`dist-coppe/`](./dist-coppe) ou [`dist-coppe.zip`](./dist-coppe.zip) | [`dist-coppe/README.md`](./dist-coppe/README.md) |
 | Aluno da **Escola Politécnica** (Projeto de Graduação) | [`dist-poli/`](./dist-poli) ou [`dist-poli.zip`](./dist-poli.zip) | [`dist-poli/README.md`](./dist-poli/README.md) |
 | Quem só quer **referências ABNT com biblatex** em outro documento | [`dist-biblatex/`](./dist-biblatex) ou [`dist-biblatex.zip`](./dist-biblatex.zip) | [`dist-biblatex/README.md`](./dist-biblatex/README.md) |
+
+**Já tem o trabalho começado e quer só a versão nova da classe?** Baixe
+[`dist-coppe-atualiza.zip`](./dist-coppe-atualiza.zip) ou
+[`dist-poli-atualiza.zip`](./dist-poli-atualiza.zip) e extraia por cima: ele não
+toca nos seus capítulos nem nas suas referências. O `.zip` completo, sim.
 
 A **norma** de cada unidade não vai na distribuição; ela está no repositório, em
 `specs/` e na fonte `src/normas/`.
@@ -153,6 +158,19 @@ esquecido, biber não rodado) estão na tabela "Se der problema" do
 [`dist-coppe/README.md`](./dist-coppe/README.md). Se o pdfTeX reclamar de
 *No room for a new \write*, instale o pacote `morewrites` ou compile com
 `lualatex`.
+
+## Mudar a aparência sem mudar as regras
+
+Desde a 5.1, `\ufrjsetup{...}`, no preâmbulo, muda o que o
+Manual deixa livre — forma do título do capítulo, destaque das seções, família
+de letra, fonte menor, recuo da citação, *et al.*, alinhamento das ilustrações —
+e cada chave tem como padrão a aparência da 5.0: quem não o usa não vê
+diferença nenhuma (o teste `rtu22` compara as duas versões). A mesma versão traz
+a errata, as expressões da NBR 10520:2023, as notas de referência com *Ibid.* e
+*op. cit.*, atalhos de fonte das ilustrações, a tabela do IBGE, folhas
+separadoras, referências por apêndice, a lombada e os tipos `mscprojeto`,
+`dscprojeto` e `relatorio`. As chaves estão comentadas no preâmbulo do
+`coppe-max-exemplo.tex`; tudo está no manual da classe (`ufrj.pdf`).
 
 ## Os manuais
 
@@ -311,4 +329,4 @@ reproduz e, se houver, o `.log` da compilação.
 GNU General Public License, versão 3 (`COPYING.txt`).
 
 <!-- registro de build -->
-_Último build exportado: 15/12/2026 — versão 5.0.4 (build/, dist-coppe, dist-poli, dist-biblatex, os `.zip` do raiz, o site `docs/` e o pacote CTAN)._
+_Último build exportado: 16/12/2026 — versão 5.1 (build/, dist-coppe, dist-poli, dist-biblatex, os `.zip` do raiz, o site `docs/` e o pacote CTAN)._

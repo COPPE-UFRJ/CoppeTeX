@@ -46,7 +46,7 @@
     .\tools\build-check.ps1 -Scope example
 #>
 param(
-    [ValidateSet("class", "example", "langs", "tests", "docs", "pdfa", "adversativa", "all", "prova")]
+    [ValidateSet("class", "example", "langs", "tests", "docs", "pdfa", "adversativa", "regressivo", "all", "prova")]
     [string]$Scope = "all"
 )
 
@@ -326,6 +326,26 @@ Invoke-Step "regerar" $root { & python (Join-Path $root "tools\distribuicoes.py"
 # harness.
 if (Test-Path (Join-Path $src "latexmkrc")) {
     Add-Line "ok       latexmkrc (de latexmkrc.tex)"
+}
+
+# A suite de regressao (tests\regressivo\), pelo PowerShell -- sob o Git Bash o
+# pdftotext que vem primeiro no PATH e o do Xpdf, sem -bbox. Nao entra no `all':
+# e longa, e o `all' ja e a prova do dia a dia. Na falha, as linhas FALHOU vao
+# para o RESULTADO.txt.
+if ($Scope -eq "regressivo") {
+    if (Get-Command python -ErrorAction SilentlyContinue) {
+        $antes = $script:failed
+        Invoke-Step "regressivo" $root { & python (Join-Path $root "tests\regressivo\run-regressivo.py") }
+        if ($script:failed -gt $antes) {
+            $log = Join-Path $logDir "regressivo.log"
+            if (Test-Path $log) {
+                Get-Content $log | Where-Object { $_ -match "^(FALHOU|        )" } |
+                    Select-Object -First 60 | ForEach-Object { Add-Line "         $_" }
+            }
+        }
+    } else {
+        Add-Line "pulado   regressivo (python nao encontrado)"
+    }
 }
 
 if ($Scope -in @("example", "all")) {

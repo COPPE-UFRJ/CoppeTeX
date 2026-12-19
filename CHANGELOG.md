@@ -4,6 +4,63 @@ Project changes worth noting, newest first. Follows
 [Keep a Changelog](https://keepachangelog.com/) loosely; dates are
 ISO-8601.
 
+## [5.1] — 2026-12-16 — Aparência sem mudar as regras, e o que a norma ainda pedia
+
+Todo padrão é o comportamento da 5.0.4: o teste `rtu22` compila os mesmos documentos com
+ela, lida do git, e com a classe nova, e exige páginas, palavras, posições e
+fontes idênticas.
+
+- **`\ufrjsetup{chave=valor}`** (`\ufrjconfigura`), no preâmbulo, muda o que o
+  Manual deixa livre: forma do título do capítulo (`linha`, `numeroacima`,
+  `filete`, `numerofilete`) e o espaço acima dele, destaque de cada nível de
+  seção (com aviso quando dois níveis vizinhos ficam iguais), família dos
+  títulos, remissão por “Seção” no `\autoref` (NBR 14724:2024), família do
+  texto e do código (lista fechada de fontes vetoriais), tamanho da fonte menor
+  (10 ou 11 pt, uniforme em notas, legendas, citação longa e fólio), recuo da
+  citação longa, limite do *et al.*, alinhamento das ilustrações e referências
+  por apêndice. `\estilodocapitulo` é o atalho da forma do capítulo.
+- **Sumário**: por padrão cada linha segue a grafia do título no corpo (2.6
+  do Manual); `sumario/negrito`, `sumario/italico`, `sumario/caixa` e
+  `sumario/familia` = `nao` desligam cada aspecto só no sumário, com aviso,
+  porque a NBR 6027:2012 (6.2) apenas recomenda.
+- **Citações (NBR 10520:2023)**: ambiente `citacaolonga`; `\grifonosso`,
+  `\grifodoautor`, `\traducaonossa`, `\supressao`, `\interpolacao`, `\sic` e
+  `\passim`, no idioma do trabalho; **notas de referência** com `\citenota`
+  (`\referencenote`): referência completa na primeira vez, depois *Ibid.*,
+  *Id.*, *op. cit.*, *loc. cit.* ou a forma curta (4.1.2.2 do Manual).
+- **Ilustrações**: `\fonteautor`, `\fonteadaptada`, `\nota` e o ambiente
+  `tabelaibge`; o `\source` não muda.
+- **Errata** (ambiente `errata`, `\erro`), **folhas separadoras**
+  (`\folhadeapendices`, `\folhadeanexos`), **referências do apêndice**
+  (`\referenciasdoapendice`) e **lombada** (`\lombada`, NBR 12225, num arquivo à
+  parte).
+- **Tipos novos**: `mscprojeto` e `dscprojeto` (projeto de pesquisa, NBR 15287)
+  e `relatorio` (relatório técnico, NBR 10719, com `\reportnumber`), sem folha
+  de aprovação.
+- **Correção: erro em todo documento no TeX Live 2023** (o do Ubuntu 24.04).
+  A classe usava `uniquename=minyearfull`, que só existe desde o biblatex 3.20,
+  para acrescentar o prenome só quando o sobrenome **e o ano** coincidem (NBR
+  10520:2023, 6.1.5; 4.1.1.2b do Manual). Agora o `ufrj.cbx` decide sozinho, e
+  a chamada sai igual e conforme em qualquer versão do biblatex.
+- **Correção: `\hologo{LaTeX}` num título** parava a compilação no TeX Live
+  2023 ("Unknown logo `LATEX'"): a caixa alta do título atingia o nome do
+  logotipo.
+- Textos novos nos cinco idiomas; manual da classe, referências rápidas, guias,
+  `manual.tex`, READMEs, FAQ e exemplos atualizados — o `coppe-max-exemplo`
+  ganhou o bloco `\ufrjsetup` comentado e um capítulo com os recursos ligados.
+- **`.zip` de atualização** por unidade, `dist-coppe-atualiza.zip` e
+  `dist-poli-atualiza.zip`: só os arquivos da classe, para abrir por cima de um
+  trabalho em andamento sem tocar no texto do aluno. O teste `rtu34` cobra isso.
+- **FAQ: nova seção "Versões e atualização"** — que versão do LaTeX usar, o que
+  pode mudar entre uma e outra, e como trocar a classe no meio da tese sem
+  perder os próprios arquivos. Os READMEs da COPPE e da Poli trazem o resumo.
+- Testes `rtu22` a `rtu29`, `rtu33` e `rtu34`. O `rtu22` acha sozinho a versão de referência: o
+  último commit do `master` que o branch contém. O rodador da suíte passa a
+  mostrar, como aviso, o que um teste `.py` pulou.
+- Não entrou: o tipo `artigo` (NBR 6022), que o plano marcava como de baixa
+  prioridade — um artigo não tem capa nem folhas pré-textuais, e pede outro
+  `\maketitle`; fica para depois, com a norma em mãos.
+
 ## [5.0.4] — 2026-12-15 — Declaração de uso de IA (Portaria CAPES 494/2026)
 
 - **Novo ambiente `declaracaoia`** (em inglês `aideclaration`), com um

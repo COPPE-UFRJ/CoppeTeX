@@ -80,6 +80,13 @@ PADRAO_LATEX = {
     "footnote", "addcontentsline",
     # nomes do babel: "ver"/"ver tambem" nas remissivas do indice (NBR 6034)
     "seename", "alsoname",
+    # 5.1: a remissao por secao troca os nomes do hyperref; o \ttdefault e o
+    # da fonte de codigo; \string aparece no arquivo da lombada que a classe
+    # escreve
+    "chapterautorefname", "sectionautorefname", "subsectionautorefname",
+    "subsubsectionautorefname", "paragraphautorefname", "ttdefault", "string",
+    # os formatos do biblatex, trocados so dentro da nota de referencia
+    "mkbibdatelong", "mkbibdateshort", "mkbibnamefamily", "mkbibnameprefix",
 }
 
 # Ambientes internos do mecanismo de listas, nunca escritos a mao.
@@ -95,6 +102,8 @@ SEM_PAR = {
     "citepapud", "citetapud",
     # ja e o nome portugues de um comando do csquotes (\enquote)
     "citacao",
+    # latim, igual em todo idioma (5.1)
+    "sic", "passim",
     # do proprio LaTeX ou de um pacote: a classe os REDEFINE, e o nome nao e
     # nosso para traduzir
     "title", "author", "date", "appendix", "frontmatter", "mainmatter",

@@ -101,6 +101,26 @@ A classe já carrega o biblatex com os estilos `ufrj` — não escreva
   `exemplo.bib`.
 - O backend é o **biber**, não o BibTeX.
 
+## Mudar a aparência sem mudar as regras
+
+O Manual fixa margens, espaçamento, ordem das folhas e numeração, mas deixa
+livres a forma do título do capítulo, o destaque de cada nível de seção, a
+família de letra e o recuo da citação longa. Mude-os com `\ufrjsetup`, no
+preâmbulo, logo depois do `\usepackage{ufrj-poli}`:
+
+```latex
+\ufrjsetup{capitulo/forma=filete, fonte/texto=lmodern}
+```
+
+Sem o `\ufrjsetup`, a aparência é a de sempre. As chaves mais usadas estão
+comentadas no preâmbulo do `poli-max-exemplo.tex`; a lista inteira, no manual da classe.
+
+A classe também traz a **errata** (ambiente `errata`), as expressões da citação
+(`\grifonosso`, `\traducaonossa`, `\supressao`), as **notas de referência**
+com *Ibid.* e *op. cit.* (`\citenota`), os atalhos de fonte das ilustrações
+(`\fonteautor`, `\fonteadaptada`, `\nota`), a tabela do IBGE (`tabelaibge`),
+as folhas separadoras de apêndices e anexos e a lombada (`\lombada`). Tudo está no manual da classe.
+
 ## Como compilar
 
 ```
@@ -109,6 +129,21 @@ latexmk -pdf poli-max-exemplo
 
 ou `pdflatex` → `biber` → `pdflatex` → `pdflatex`. No **Overleaf**, suba os
 arquivos da raiz e a pasta `coppetex/` junto com o seu `.tex`.
+
+## Atualizar a classe no meio do trabalho
+
+Use o [`dist-poli-atualiza.zip`](https://github.com/COPPE-UFRJ/CoppeTeX/raw/HEAD/dist-poli-atualiza.zip),
+que traz só os arquivos da classe. **Não abra o `.zip` completo por cima do
+trabalho**: ele apagaria os seus `capitulos/` e `referencias.bib`.
+
+1. Guarde uma cópia da pasta e o último PDF.
+2. Extraia o `.zip` de atualização na pasta do trabalho e aceite substituir. No
+   Overleaf, extraia-o no computador e envie os arquivos e a pasta `coppetex/`.
+3. Apague os auxiliares (`latexmk -C`), compile e compare com o PDF guardado.
+
+Não edite os arquivos da classe: a atualização os substitui. Os seus comandos
+ficam num `.sty` seu. Mais em
+[Versões e atualização](https://coppe-ufrj.github.io/CoppeTeX/faq.html#versoes).
 
 ## Antes de depositar
 

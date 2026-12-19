@@ -17,6 +17,7 @@
 \documentclass[grad]{ufrj}
 \usepackage[times]{ufrj-poli}
 
+
 \usepackage{graphicx}
 \usepackage{makeidx}
 
@@ -158,6 +159,22 @@
       \hline
     \end{tabular}
     \source{IBGE (2026).}
+  \end{table}
+
+  A mesma tabela no padrao do IBGE, com o ambiente tabelaibge (5.1): filete
+  no alto, depois do cabecalho e no fim. A fonte \verb|\fonteautor| e a nota
+  \verb|\nota| saem no mesmo corpo da legenda.
+
+  \begin{table}[htbp]
+    \caption{Tabela no padrao do IBGE}
+    \centering
+    \begin{tabelaibge}{lr}
+      Curso & Alunos \\ \ibgemeio
+      Engenharia de Computacao e Informacao & 100 \\
+      Engenharia Civil & 200 \\
+    \end{tabelaibge}
+    \fonteautor
+    \nota{Numeros ficticios.}
   \end{table}
 
   \chapter{Listagem de programa}

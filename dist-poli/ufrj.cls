@@ -33,8 +33,8 @@
 %%            Eduardo Mangeli
 %% 
 \def\filename{ufrj.dtx}
-\def\fileversion{v5.0.4}
-\def\filedate{2026/12/15}
+\def\fileversion{v5.1}
+\def\filedate{2026/12/16}
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
 \ProvidesClass{ufrj}[\filedate\ \fileversion\ UFRJ Dissertations and Theses]
 \let\ufrj@version\fileversion
@@ -130,11 +130,33 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 \RequirePackage{indentfirst}
 \RequirePackage{titlesec}
 \newif\if@ufrjappendix \@ufrjappendixfalse
-\titleformat{\chapter}[hang]
-  {\normalfont\normalsize\bfseries}
-  {\if@ufrjappendix\MakeUppercase{\appendixname}\ \thechapter\ \textemdash\else\thechapter\fi}
-  {1ex}{\MakeUppercase}
-\titlespacing*{\chapter}{0pt}{10pt}{1.5\baselineskip}
+\newcommand*\ufrj@f@capitulo{\bfseries}
+\newcommand*\ufrj@f@secao{}
+\newcommand*\ufrj@f@subsecao{\bfseries}
+\newcommand*\ufrj@f@subsubsecao{\bfseries\itshape}
+\newcommand*\ufrj@f@quinaria{\itshape}
+\newcommand*\ufrj@fam@titulos{}
+\newcommand*\ufrj@cap@forma{linha}
+\newcommand*\ufrj@cap@antes{10pt}
+\newcommand\ufrj@cap@rotulo{%
+  \if@ufrjappendix\MakeUppercase{\appendixname}\ \thechapter\ \textemdash\else\thechapter\fi}
+\newcommand\ufrj@titulocapitulo{%
+  \ifthenelse{\equal{\ufrj@cap@forma}{numeroacima}\OR
+               \equal{\ufrj@cap@forma}{numerofilete}}%
+    {\titleformat{\chapter}[display]
+       {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo}
+       {\ufrj@cap@rotulo}{0pt}{\MakeUppercase}%
+       [\ifthenelse{\equal{\ufrj@cap@forma}{numerofilete}}%
+          {\vspace{.5ex}\titlerule}{}]}%
+    {\ifthenelse{\equal{\ufrj@cap@forma}{filete}}%
+       {\titleformat{\chapter}[hang]
+          {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo}
+          {\ufrj@cap@rotulo}{1ex}{\MakeUppercase}[\vspace{.5ex}\titlerule]}%
+       {\titleformat{\chapter}[hang]
+          {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo}
+          {\ufrj@cap@rotulo}{1ex}{\MakeUppercase}}}%
+  \titlespacing*{\chapter}{0pt}{\ufrj@cap@antes}{1.5\baselineskip}}
+\ufrj@titulocapitulo
 \let\ufrj@k@alph\@alph
 \let\ufrj@k@Alph\@Alph
 \renewcommand\@alph[1]{%
@@ -157,10 +179,10 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
   \fi\fi}
 \newcommand\ufrj@appendixheadings{%
   \titleformat{\chapter}[block]
-    {\normalfont\normalsize\bfseries\filcenter}
+    {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo\filcenter}
     {\MakeUppercase{\appendixname}\ \thechapter\ \textemdash}
     {1ex}{\MakeUppercase}%
-  \titlespacing*{\chapter}{0pt}{10pt}{1.5\baselineskip}}
+  \titlespacing*{\chapter}{0pt}{\ufrj@cap@antes}{1.5\baselineskip}}
 \let\ufrj@orig@appendix\appendix
 \renewcommand\appendix{%
   \ufrj@orig@appendix\@ufrjappendixtrue\ufrj@appendixheadings}
@@ -177,6 +199,7 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
       \refstepcounter{chapter}%
       \typeout{\@chapapp\space\thechapter.}%
       \if@ufrjappendix
+        \if@ufrjrefapendice\newrefsegment\fi
         \if@ufrjannex
           \addcontentsline{toc}{chapter}{\protect\numberline{}\protect\ufrj@tocanx{\thechapter}#1}%
         \else
@@ -200,20 +223,24 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
     \@makechapterhead{#2}%
     \@afterheading
   \fi}
-\titleformat{name=\chapter,numberless}[hang]
-  {\normalfont\normalsize\bfseries\filcenter}{}{0pt}{\MakeUppercase}
-\titlespacing*{name=\chapter,numberless}{0pt}{10pt}{1.5\baselineskip}
-\titleformat{\section}
-  {\normalfont\normalsize}{\thesection}{1ex}{\MakeUppercase}
-\titleformat{\subsection}
-  {\normalfont\bfseries}{\thesubsection}{1ex}{}
-\titleformat{\subsubsection}
-  {\normalfont\bfseries\itshape}{\thesubsubsection}{1ex}{}
+\newcommand\ufrj@titulossemnumero{%
+  \titleformat{name=\chapter,numberless}[hang]
+    {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo\filcenter}{}{0pt}{\MakeUppercase}%
+  \titlespacing*{name=\chapter,numberless}{0pt}{\ufrj@cap@antes}{1.5\baselineskip}}
+\ufrj@titulossemnumero
+\newcommand\ufrj@titulossecao{%
+  \titleformat{\section}
+    {\normalfont\normalsize\ufrj@fam@titulos\ufrj@f@secao}{\thesection}{1ex}{\MakeUppercase}%
+  \titleformat{\subsection}
+    {\normalfont\ufrj@fam@titulos\ufrj@f@subsecao}{\thesubsection}{1ex}{}%
+  \titleformat{\subsubsection}
+    {\normalfont\ufrj@fam@titulos\ufrj@f@subsubsecao}{\thesubsubsection}{1ex}{}%
+  \titleformat{\paragraph}[hang]
+    {\normalfont\ufrj@fam@titulos\ufrj@f@quinaria}{\theparagraph}{1ex}{}}
+\ufrj@titulossecao
 \titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip}
 \titlespacing*{\subsection}{0pt}{\baselineskip}{\baselineskip}
 \titlespacing*{\subsubsection}{0pt}{\baselineskip}{\baselineskip}
-\titleformat{\paragraph}[hang]
-  {\normalfont\itshape}{\theparagraph}{1ex}{}
 \titlespacing*{\paragraph}{0pt}{\baselineskip}{\baselineskip}
 \setcounter{secnumdepth}{4}
 \setcounter{tocdepth}{4}
@@ -261,21 +288,31 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
      \hb@xt@\@pnumwidth{\hss #4}\par}%
   \fi}
 \renewcommand\@dotsep{2}
+\AtBeginDocument{%
+  \@ifpackageloaded{hologo}{%
+    \@ifundefined{AddToNoCaseChangeList}{}{%
+      \AddToNoCaseChangeList{\hologo\hologoRobust\Hologo\HologoRobust}}}{}}
+\newcommand*\ufrj@toc@fam{\ufrj@fam@titulos}
+\newcommand*\ufrj@toc@ajuste{}
+\let\ufrj@toc@caixa\MakeUppercase
 \renewcommand*\l@chapter[2]{%
   \addpenalty{-\@highpenalty}%
-  \ufrj@tocline{0}{\bfseries}{\MakeUppercase{#1}}{#2}%
+  \ufrj@tocline{0}{\ufrj@toc@fam\ufrj@f@capitulo\ufrj@toc@ajuste}{\ufrj@toc@caixa{#1}}{#2}%
   \penalty\@highpenalty}
 \renewcommand*\l@section[2]{%
-  \ufrj@tocline{1}{\normalfont}{\MakeUppercase{#1}}{#2}}
+  \ufrj@tocline{1}{\normalfont\ufrj@toc@fam\ufrj@f@secao\ufrj@toc@ajuste}{\ufrj@toc@caixa{#1}}{#2}}
 \renewcommand*\l@subsection[2]{%
-  \ufrj@tocline{2}{\normalfont\bfseries}{#1}{#2}}
+  \ufrj@tocline{2}{\normalfont\ufrj@toc@fam\ufrj@f@subsecao\ufrj@toc@ajuste}{#1}{#2}}
 \renewcommand*\l@subsubsection[2]{%
-  \ufrj@tocline{3}{\normalfont\bfseries\itshape}{#1}{#2}}
+  \ufrj@tocline{3}{\normalfont\ufrj@toc@fam\ufrj@f@subsubsecao\ufrj@toc@ajuste}{#1}{#2}}
 \renewcommand*\l@paragraph[2]{%
-  \ufrj@tocline{4}{\normalfont\itshape}{#1}{#2}}
+  \ufrj@tocline{4}{\normalfont\ufrj@toc@fam\ufrj@f@quinaria\ufrj@toc@ajuste}{#1}{#2}}
 \RequirePackage{caption}
 \DeclareCaptionLabelSeparator{emdash}{\space\textemdash\space}
-\captionsetup{font=footnotesize,labelsep=emdash,justification=raggedright,
+\newcommand*\ufrj@menor{\footnotesize}
+\newcommand*\ufrj@fnfonte{}
+\DeclareCaptionFont{ufrjmenor}{\ufrj@menor}
+\captionsetup{font=ufrjmenor,labelsep=emdash,justification=raggedright,
   singlelinecheck=false}
 \RequirePackage{subcaption}
 \RequirePackage{float}
@@ -344,15 +381,17 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 \newcommand*\ufrj@ilwidth{}
 \newcommand\illustrationwidth[1]{%
   \captionsetup{width=#1}\def\ufrj@ilwidth{#1}}
-\newcommand{\cpsource}[1]{%
-  \par\addvspace{\smallskipamount}%
+\newcommand\ufrj@linhailustracao[3]{%
+  \par#1%
   \ifx\ufrj@ilwidth\@empty
-    {\footnotesize\singlespacing\raggedright\cpsourcename: #1\par}%
+    {\ufrj@menor\singlespacing\raggedright#2: #3\par}%
   \else
     {\centering
       \parbox{\ufrj@ilwidth}{%
-        \footnotesize\singlespacing\raggedright\cpsourcename: #1\par}\par}%
+        \ufrj@menor\singlespacing\raggedright#2: #3\par}\par}%
   \fi}
+\newcommand{\cpsource}[1]{%
+  \ufrj@linhailustracao{\addvspace{\smallskipamount}}{\cpsourcename}{#1}}
 \newcommand{\newufrjfloat}[3]{%
   \floatstyle{plaintop}\newfloat{#1}{htbp}{lo#1}[chapter]%
   \if@ufrjfloatcap\else\counterwithout{#1}{chapter}\fi
@@ -382,6 +421,7 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 \renewcommand\footnoterule{\kern-3\p@\hrule\@width 5cm\kern 2.6\p@}
 \renewcommand\@makefntext[1]{%
   \ufrj@numfnwarn
+  \ufrj@fnfonte
   \setbox\@tempboxa\hbox{\@makefnmark}%
   \noindent\hangindent\wd\@tempboxa\hangafter\@ne
   \box\@tempboxa #1}
@@ -479,7 +519,7 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 \newcommand\ufrj@listtoc[1]{%
   \if@ufrjlistastoc\addcontentsline{toc}{chapter}{\protect\numberline{}#1}\fi}
 \newif\if@ufrjglosspre \@ufrjglossprefalse
-\newcommand\ufrj@folio{{\footnotesize\thepage}}
+\newcommand\ufrj@folio{{\ufrj@menor\thepage}}
 \newcommand\ufrj@foliohead{%
   \if@ufrjtwoside
     \fancyhead[RO,LE]{\ufrj@folio}%
@@ -503,6 +543,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \setboolean{maledoc}{false}
 \newif\if@ufrjexame \@ufrjexamefalse
 \newif\if@ufrjgrad \@ufrjgradfalse
+\newif\if@ufrjsemaprovacao \@ufrjsemaprovacaofalse
+\newif\if@ufrjrelatorio \@ufrjrelatoriofalse
 \def\ufrj@mainlang{brazilian}
 \def\ufrj@foreignlang{english}
 \DeclareOption{brazilian}{%
@@ -563,6 +605,37 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \setboolean{maledoc}{true}\@ufrjgradtrue
   \newcommand\local@doctype{\ufrj@unitstr{brazilian}{doctypegrad}}
   \newcommand\foreign@doctype{\ufrj@unitstr{english}{doctypegrad}}
+}
+\DeclareOption{mscprojeto}{%
+  \def\ufrj@doctypekey{proj}\def\ufrj@degkey{msc}
+  \newcommand{\@degree}{M.Sc.}
+  \newcommand{\@degreename}{Mestrado}
+  \newcommand{\local@degname}{Mestre}
+  \newcommand{\foreign@degname}{Master}
+  \setboolean{maledoc}{true}\@ufrjexametrue\@ufrjsemaprovacaotrue
+  \newcommand\local@doctype{Projeto de Pesquisa}
+  \newcommand\foreign@doctype{Research Proposal}
+}
+\DeclareOption{dscprojeto}{%
+  \def\ufrj@doctypekey{proj}\def\ufrj@degkey{dsc}
+  \newcommand{\@degree}{D.Sc.}
+  \newcommand{\@degreename}{Doutorado}
+  \newcommand{\local@degname}{Doutor}
+  \newcommand{\foreign@degname}{Doctor}
+  \setboolean{maledoc}{true}\@ufrjexametrue\@ufrjsemaprovacaotrue
+  \newcommand\local@doctype{Projeto de Pesquisa}
+  \newcommand\foreign@doctype{Research Proposal}
+}
+\DeclareOption{relatorio}{%
+  \def\ufrj@doctypekey{rel}\def\ufrj@degkey{rel}
+  \def\@degree{}
+  \newcommand{\@degreename}{}
+  \newcommand{\local@degname}{}
+  \newcommand{\foreign@degname}{}
+  \setboolean{maledoc}{true}\@ufrjexametrue\@ufrjsemaprovacaotrue
+  \@ufrjrelatoriotrue
+  \newcommand\local@doctype{Relatório Técnico}
+  \newcommand\foreign@doctype{Technical Report}
 }
 \DeclareOption{dsc}{%
   \def\ufrj@doctypekey{dsc}\def\ufrj@degkey{dsc}
@@ -666,7 +739,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \ClassError{ufrj}{Falta dizer o tipo do trabalho}{%
     A classe ufrj precisa de exatamente uma opcao de tipo: msc, dsc,
     mscexam,\MessageBreak
-    dscexam, mscsem ou grad. Escreva, por exemplo,
+    dscexam, mscsem, grad, mscprojeto, dscprojeto ou relatorio. Escreva, por exemplo,
     \string\documentclass[dsc]\string{ufrj\string}.}%
   \def\ufrj@doctypekey{dsc}\def\ufrj@degkey{dsc}
   \newcommand{\@degree}{??}
@@ -734,6 +807,34 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \ufrjdefstring{english}  {annex}   {Annex}
 \ufrjdefstring{brazilian}{frame}        {Quadro}
 \ufrjdefstring{english}  {frame}        {Frame}
+\ufrjdefstring{brazilian}{sectionref}{Seção}
+\ufrjdefstring{brazilian}{emphasisadded}{grifo nosso}
+\ufrjdefstring{brazilian}{authorsemphasis}{grifo do autor}
+\ufrjdefstring{brazilian}{ourtranslation}{tradução nossa}
+\ufrjdefstring{brazilian}{selfmade}{Elaboração própria.}
+\ufrjdefstring{brazilian}{adaptedfrom}{Adaptado de}
+\ufrjdefstring{brazilian}{note}{Nota}
+\ufrjdefstring{brazilian}{errata}{Errata}
+\ufrjdefstring{brazilian}{erratasheet}{Folha}
+\ufrjdefstring{brazilian}{erratline}{Linha}
+\ufrjdefstring{brazilian}{erratwhere}{Onde se lê}
+\ufrjdefstring{brazilian}{erratread}{Leia-se}
+\ufrjdefstring{brazilian}{appendices}{Apêndices}
+\ufrjdefstring{brazilian}{annexes}{Anexos}
+\ufrjdefstring{english}  {sectionref}{Section}
+\ufrjdefstring{english}  {emphasisadded}{emphasis added}
+\ufrjdefstring{english}  {authorsemphasis}{author's emphasis}
+\ufrjdefstring{english}  {ourtranslation}{our translation}
+\ufrjdefstring{english}  {selfmade}{Prepared by the author.}
+\ufrjdefstring{english}  {adaptedfrom}{Adapted from}
+\ufrjdefstring{english}  {note}{Note}
+\ufrjdefstring{english}  {errata}{Errata}
+\ufrjdefstring{english}  {erratasheet}{Page}
+\ufrjdefstring{english}  {erratline}{Line}
+\ufrjdefstring{english}  {erratwhere}{Where it reads}
+\ufrjdefstring{english}  {erratread}{Read}
+\ufrjdefstring{english}  {appendices}{Appendices}
+\ufrjdefstring{english}  {annexes}{Annexes}
 \ufrjdefstring{brazilian}{listframe}    {Lista de Quadros}
 \ufrjdefstring{english}  {listframe}    {List of Frames}
 \ufrjdefstring{brazilian}{source}       {Fonte}
@@ -790,6 +891,12 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \ufrjdefstring{english}  {doctypesem}  {Seminar}
 \ufrjdefstring{brazilian}{doctypegrad} {Trabalho de Conclusão de Curso}
 \ufrjdefstring{english}  {doctypegrad} {Undergraduate Thesis}
+\ufrjdefstring{brazilian}{doctypeproj} {Projeto de Pesquisa}
+\ufrjdefstring{english}  {doctypeproj} {Research Proposal}
+\ufrjdefstring{brazilian}{doctyperel}  {Relatório Técnico}
+\ufrjdefstring{english}  {doctyperel}  {Technical Report}
+\ufrjdefstring{brazilian}{degnamerel}  {}
+\ufrjdefstring{english}  {degnamerel}  {}
 \ufrjdefstring{brazilian}{degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{english}  {degnamegrad} {\ufrj@coursetitle}
 \ufrjdefstring{brazilian}{degnamemsc}  {Mestre}
@@ -990,8 +1097,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \fi
 \SetAlgoCaptionSeparator{\ \textemdash}
 \AtBeginDocument{\def\algorithmautorefname{\algorithmcfname}}
-\SetAlCapFnt{\footnotesize}
-\SetAlCapNameFnt{\footnotesize}
+\SetAlCapFnt{\ufrj@menor}
+\SetAlCapNameFnt{\ufrj@menor}
 \SetAlCapSty{textnormal}
 \SetAlCapNameSty{textnormal}
 \SetKwFor{Para}{para}{faça}{fim do para}
@@ -1064,7 +1171,12 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \else
 \ufrjdefstring{brazilian}{coverprogram}{Programa de Pós-Graduação em \local@deptname}
 \fi
-\if@ufrjgrad
+\if@ufrjrelatorio
+\ufrjdefstring{brazilian}{natureza}{\local@doctype\
+  \ifx\ufrj@reportnumber\@empty\else\ufrj@reportnumber\space\fi
+  do Programa de Pós-Graduação em \local@deptname,\ufrj@unitnamesep
+  \local@universityname.}
+\else\if@ufrjgrad
 \ufrjdefstring{brazilian}{natureza}{\local@doctype\
   \ifthenelse{\boolean{maledoc}}{apresentado}{apresentada}
   ao Curso de \local@deptname,\ufrj@unitnamesep
@@ -1076,7 +1188,9 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   ao Programa de Pós-Graduação em \local@deptname,\ufrj@unitnamesep
   \local@universityname, como requisito parcial à obtenção do título de
   \local@degname\ em \local@deptname.}
-\fi
+\fi\fi
+\newcommand*\ufrj@reportnumber{}
+\newcommand\reportnumber[1]{\gdef\ufrj@reportnumber{#1}}
 \newcommand\ufrj@deptcode{}
 \newcommand\meta@deptname{}
 \newcommand\department[1]{%
@@ -1386,12 +1500,14 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
       continuing the count. Drop the option to comply}%
     \pagenumbering{roman}%
   \fi
+  \if@ufrjsemaprovacao\else
   \begingroup
     \pagestyle{empty}\thispagestyle{empty}
     \singlespacing
     \makefrontpage
     \clearpage
   \endgroup
+  \fi
   \if@ufrjroman
     \fancypagestyle{plain}{\fancyhf{}\ufrj@foliohead
       \renewcommand{\headrulewidth}{0pt}}%
@@ -1436,10 +1552,14 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \else
     \ifx\ufrj@temp\ufrj@lmssname
       Latin Modern Sans (\texttt{\ufrj@temp}/\texttt{\encodingdefault})%
+    \else\ifx\ufrj@temp\ufrj@qhvname
+      TeX Gyre Heros (\texttt{\ufrj@temp}/\texttt{\encodingdefault})%
+    \else\ifx\ufrj@temp\ufrj@qtmname
+      TeX Gyre Termes (\texttt{\ufrj@temp}/\texttt{\encodingdefault})%
     \else
       da família \texttt{\ufrj@temp}, codificação
       \texttt{\encodingdefault}%
-    \fi
+    \fi\fi\fi
   \fi}
 \let\ufrj@sysname\@empty
 \let\ufrj@sysnode\@empty
@@ -2421,7 +2541,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \setlength{\topsep}{\baselineskip}%
 }%
 \item\relax
-\footnotesize
+\ufrj@menor
 \singlespacing
 \ifthenelse{\not\equal{#1}{default}}%
 {\itshape\selectlanguage{#1}}%
@@ -2524,9 +2644,13 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \ifthenelse{\boolean{maledoc}}%
     {\@nameuse{ufrj@str@#1@presentedmale}}%
     {\@nameuse{ufrj@str@#1@presentedfemale}}
+  \if@ufrjrelatorio
+    \sloppy\nohyphens{\ufrj@unitstr{#1}{tounit}}%
+  \else
   \sloppy\nohyphens{\ufrj@unitstr{#1}{tounit} \@nameuse{ufrj@str@#1@abstracttail}\
   \@nameuse{ufrj@str@#1@degname\ufrj@degkey}%
   \ifx\@degree\@empty\else\ufrj@unitstrsp{#1}{sciencename} (\@degree)\fi}%
+  \fi
 }
 \newcommand\ufrj@res@title[1]{%
   \@ifundefined{ufrj@title@#1}%
@@ -2652,6 +2776,375 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \newcommand\productiontype[1]{\ufrj@valorpt\tipoproducao
   {bibliographic/bibliografica,artistic/artistica,technological/tecnologica,technical/tecnica}{#1}}
 \newcommand\linkedproject[1]{\ufrj@valorpt\projetovinculado{yes/sim,no/nao}{#1}}
+\newcommand\ufrj@avisochave[3]{%
+  \ClassWarning{ufrj}{\string\ufrjsetup: valor `#2' invalido para a chave
+    `#1'.\MessageBreak Valores aceitos: #3.\MessageBreak Fica o valor de
+    antes}}
+\newcommand\ufrj@escolha[4]{%
+  \def\ufrj@tmpok{0}%
+  \@for\ufrj@tmpv:=#3\do{%
+    \edef\ufrj@tmpa{\ufrj@tmpv}\edef\ufrj@tmpb{#2}%
+    \ifx\ufrj@tmpa\ufrj@tmpb\def\ufrj@tmpok{1}\fi}%
+  \ifnum\ufrj@tmpok=1 #4\else\ufrj@avisochave{#1}{#2}{#3}\fi}
+\newcommand\ufrj@destaque[2]{% #1 macro de estado, #2 nome
+  \ifthenelse{\equal{#2}{normal}}{\def#1{}}{}%
+  \ifthenelse{\equal{#2}{negrito}}{\def#1{\bfseries}}{}%
+  \ifthenelse{\equal{#2}{italico}}{\def#1{\itshape}}{}%
+  \ifthenelse{\equal{#2}{negritoitalico}}{\def#1{\bfseries\itshape}}{}%
+  \ifthenelse{\equal{#2}{versalete}}{\def#1{\scshape}}{}}
+\def\ufrj@nomesdestaque{normal,negrito,italico,negritoitalico,versalete}
+\newcommand\ufrj@entre[5]{%
+  \setlength\@tempdima{#2}%
+  \ifdim\@tempdima<#3\relax
+    \ufrj@avisochave{#1}{#2}{de #3 a #4}%
+  \else\ifdim\@tempdima>#4\relax
+    \ufrj@avisochave{#1}{#2}{de #3 a #4}%
+  \else #5\fi\fi}
+\def\ufrj@n@secao{normal}
+\def\ufrj@n@subsecao{negrito}
+\def\ufrj@n@subsubsecao{negritoitalico}
+\def\ufrj@n@quinaria{italico}
+\def\ufrj@n@capitulo{negrito}
+\ExplSyntaxOn
+\keys_define:nn { ufrj }
+  {
+    % --- titulos (grupo A) ---
+    capitulo/forma .code:n =
+      { \ufrj@escolha{capitulo/forma}{#1}{linha,numeroacima,filete,numerofilete}
+          { \tl_gset:Nn \ufrj@cap@forma {#1} } },
+    capitulo/destaque .code:n =
+      { \ufrj@escolha{capitulo/destaque}{#1}{negrito,normal}
+          { \ufrj@destaque\ufrj@f@capitulo{#1} \tl_gset:Nn \ufrj@n@capitulo {#1} } },
+    capitulo/antes .code:n =
+      { \ufrj@entre{capitulo/antes}{#1}{0pt}{2cm}
+          { \tl_gset:Nn \ufrj@cap@antes {#1} } },
+    secao/destaque .code:n =
+      { \ufrj@escolha{secao/destaque}{#1}{\ufrj@nomesdestaque}
+          { \ufrj@destaque\ufrj@f@secao{#1} \tl_gset:Nn \ufrj@n@secao {#1} } },
+    subsecao/destaque .code:n =
+      { \ufrj@escolha{subsecao/destaque}{#1}{\ufrj@nomesdestaque}
+          { \ufrj@destaque\ufrj@f@subsecao{#1} \tl_gset:Nn \ufrj@n@subsecao {#1} } },
+    subsubsecao/destaque .code:n =
+      { \ufrj@escolha{subsubsecao/destaque}{#1}{\ufrj@nomesdestaque}
+          { \ufrj@destaque\ufrj@f@subsubsecao{#1} \tl_gset:Nn \ufrj@n@subsubsecao {#1} } },
+    quinaria/destaque .code:n =
+      { \ufrj@escolha{quinaria/destaque}{#1}{\ufrj@nomesdestaque}
+          { \ufrj@destaque\ufrj@f@quinaria{#1} \tl_gset:Nn \ufrj@n@quinaria {#1} } },
+    remissao .code:n =
+      { \ufrj@escolha{remissao}{#1}{capitulo,secao}
+          { \tl_gset:Nn \ufrj@remissao {#1} } },
+    % --- familias de letra (grupo B) ---
+    fonte/texto .code:n =
+      { \ufrj@escolha{fonte/texto}{#1}{lmsans,lmodern,tgheros,tgtermes,libertinus}
+          { \ufrj@fontetexto{#1} } },
+    fonte/titulos .code:n =
+      { \ufrj@escolha{fonte/titulos}{#1}{texto,lmsans,lmodern,tgheros,tgtermes}
+          { \ufrj@fontetitulos{#1} } },
+    fonte/codigo .code:n =
+      { \ufrj@escolha{fonte/codigo}{#1}{lmtt,inconsolata,sourcecodepro}
+          { \ufrj@fontecodigo{#1} } },
+    fonte/menor .code:n =
+      { \ufrj@escolha{fonte/menor}{#1}{10pt,11pt}
+          { \ufrj@fontemenor{#1} } },
+    % --- citacoes (grupo C) ---
+    citacao/recuo .code:n =
+      { \ufrj@entre{citacao/recuo}{#1}{1cm}{4cm}
+          { \setlength\recuolongquote{#1} } },
+    citacao/etal .code:n =
+      { \ufrj@escolha{citacao/etal}{#1}{2,3,4,5,6,7,8,9,10,nunca}
+          { \ufrj@etal{#1} } },
+    notas/expressoes .code:n =
+      { \ufrj@escolha{notas/expressoes}{#1}{sim,nao}
+          { \str_if_eq:nnTF {#1} {sim}
+              { \global\@ufrjnotaexprtrue } { \global\@ufrjnotaexprfalse } } },
+    % --- ilustracoes (grupo D) ---
+    ilustracoes/fonteautor .code:n =
+      { \tl_gset:Nn \ufrj@ilustr@autor {#1} },
+    ilustracoes/alinhamento .code:n =
+      { \ufrj@escolha{ilustracoes/alinhamento}{#1}{livre,centro,esquerda}
+          { \ufrj@ilustralinha{#1} } },
+    % --- pos-textuais (grupo E) ---
+    apendices/referencias .code:n =
+      { \ufrj@escolha{apendices/referencias}{#1}{juntas,separadas}
+          { \str_if_eq:nnTF {#1} {separadas}
+              { \global\@ufrjrefapendicetrue \ufrj@refapendicegeral }
+              { \global\@ufrjrefapendicefalse } } },
+    apendices/separadoranosumario .code:n =
+      { \ufrj@escolha{apendices/separadoranosumario}{#1}{sim,nao}
+          { \str_if_eq:nnTF {#1} {sim}
+              { \global\@ufrjsepsumariotrue } { \global\@ufrjsepsumariofalse } } },
+    % --- sumario: o que dele segue o corpo (NBR 6027:2012, 6.2; Manual, 2.6) ---
+    sumario/negrito .code:n =
+      { \ufrj@escolha{sumario/negrito}{#1}{sim,nao}
+          { \ufrj@tocsegue{negrito}{#1} } },
+    sumario/italico .code:n =
+      { \ufrj@escolha{sumario/italico}{#1}{sim,nao}
+          { \ufrj@tocsegue{italico}{#1} } },
+    sumario/caixa .code:n =
+      { \ufrj@escolha{sumario/caixa}{#1}{sim,nao}
+          { \ufrj@tocsegue{caixa}{#1} } },
+    sumario/familia .code:n =
+      { \ufrj@escolha{sumario/familia}{#1}{sim,nao}
+          { \ufrj@tocsegue{familia}{#1} } },
+    unknown .code:n =
+      { \ClassError{ufrj}{\string\ufrjsetup:~chave~desconhecida~`\l_keys_key_str'}
+          {As~chaves~sao:~capitulo/forma,~capitulo/destaque,~capitulo/antes,
+           ~secao/destaque,~subsecao/destaque,~subsubsecao/destaque,
+           ~quinaria/destaque,~remissao,~fonte/texto,~fonte/titulos,
+           ~fonte/codigo,~fonte/menor,~citacao/recuo,~citacao/etal,
+           ~notas/expressoes,~ilustracoes/fonteautor,~ilustracoes/alinhamento,
+           ~apendices/referencias,~apendices/separadoranosumario,
+           ~sumario/negrito,~sumario/italico,~sumario/caixa,~sumario/familia.} },
+  }
+\NewDocumentCommand \ufrjsetup { m }
+  {
+    \keys_set:nn { ufrj } { #1 }
+    \ufrj@titulocapitulo
+    \ufrj@titulossemnumero
+    \ufrj@titulossecao
+  }
+\ExplSyntaxOff
+\@onlypreamble\ufrjsetup
+\newcommand\chapterform[1]{\ufrjsetup{capitulo/forma={#1}}}
+\@onlypreamble\chapterform
+\newif\if@ufrjtoc@negrito \@ufrjtoc@negritotrue
+\newif\if@ufrjtoc@italico \@ufrjtoc@italicotrue
+\newif\if@ufrjtoc@caixa   \@ufrjtoc@caixatrue
+\newif\if@ufrjtoc@familia \@ufrjtoc@familiatrue
+\newcommand\ufrj@tocsegue[2]{%
+  \ifthenelse{\equal{#2}{sim}}%
+    {\csname @ufrjtoc@#1true\endcsname}%
+    {\csname @ufrjtoc@#1false\endcsname}%
+  \ufrj@tocmonta}
+\def\ufrj@sh@it{it}\def\ufrj@sh@sl{sl}\def\ufrj@sh@sc{sc}
+\newcommand\ufrj@toc@semitalico{%
+  \ifx\f@shape\ufrj@sh@it\upshape\fi
+  \ifx\f@shape\ufrj@sh@sl\upshape\fi}
+\newcommand\ufrj@toc@semversalete{%
+  \ifx\f@shape\ufrj@sh@sc\upshape\fi}
+\newcommand\ufrj@tocmonta{%
+  \gdef\ufrj@toc@ajuste{}%
+  \if@ufrjtoc@negrito\else\g@addto@macro\ufrj@toc@ajuste{\mdseries}\fi
+  \if@ufrjtoc@italico\else\g@addto@macro\ufrj@toc@ajuste{\ufrj@toc@semitalico}\fi
+  \if@ufrjtoc@caixa
+    \global\let\ufrj@toc@caixa\MakeUppercase
+  \else
+    \global\let\ufrj@toc@caixa\@firstofone
+    \g@addto@macro\ufrj@toc@ajuste{\ufrj@toc@semversalete}%
+  \fi
+  \if@ufrjtoc@familia
+    \gdef\ufrj@toc@fam{\ufrj@fam@titulos}%
+  \else
+    \gdef\ufrj@toc@fam{}%
+  \fi}
+\AtBeginDocument{%
+  \if@ufrjtoc@negrito\if@ufrjtoc@italico\if@ufrjtoc@caixa\if@ufrjtoc@familia
+  \else\ufrj@tocaviso\fi\else\ufrj@tocaviso\fi\else\ufrj@tocaviso\fi
+  \else\ufrj@tocaviso\fi}
+\newcommand\ufrj@tocaviso{%
+  \ClassWarningNoLine{ufrj}{O sumario nao grafa as secoes como o corpo
+    (\string\ufrjsetup{sumario/...}).\MessageBreak A NBR 6027:2012 (6.2) so
+    recomenda; a 2.6 do Manual da UFRJ\MessageBreak manda grafa-las como no
+    corpo}}
+\newcommand\ufrj@gradacao[3]{%
+  \ifthenelse{\equal{#1}{#2}}{%
+    \ClassWarningNoLine{ufrj}{#3 com o mesmo destaque (`#1'): a 2.6 do Manual
+      pede destaque gradativo entre os niveis}}{}}
+\AtBeginDocument{%
+  \ufrj@gradacao{\ufrj@n@capitulo}{\ufrj@n@secao}{Capitulo e secao}%
+  \ufrj@gradacao{\ufrj@n@subsecao}{\ufrj@n@subsubsecao}{Subsecao e subsubsecao}%
+  \ufrj@gradacao{\ufrj@n@subsubsecao}{\ufrj@n@quinaria}{Subsubsecao e quinaria}}
+\newcommand*\ufrj@remissao{capitulo}
+\newcommand\ufrj@nomesremissao{%
+  \ifthenelse{\equal{\ufrj@remissao}{secao}}{%
+    \def\chapterautorefname{\ufrjstring{sectionref}}%
+    \def\sectionautorefname{\ufrjstring{sectionref}}%
+    \def\subsectionautorefname{\ufrjstring{sectionref}}%
+    \def\subsubsectionautorefname{\ufrjstring{sectionref}}%
+    \def\paragraphautorefname{\ufrjstring{sectionref}}}{}}
+\AtBeginDocument{%
+  \ifthenelse{\equal{\ufrj@remissao}{secao}}{%
+    \ufrj@nomesremissao
+    \AddBabelHook{ufrjremissao}{afterextras}{\ufrj@nomesremissao}}{}}
+\newcommand\ufrj@pacotefonte[3][]{% [opcoes] pacote, codigo se carregou
+  \IfFileExists{#2.sty}{\RequirePackage[#1]{#2}#3}{%
+    \ClassWarning{ufrj}{\string\ufrjsetup: o pacote `#2' nao esta
+      instalado.\MessageBreak A familia continua a Latin Modern}}}
+\newcommand\ufrj@fontetexto[1]{%
+  \ifthenelse{\equal{#1}{lmsans}}{\renewcommand\familydefault{\sfdefault}}{}%
+  \ifthenelse{\equal{#1}{lmodern}}{\renewcommand\familydefault{\rmdefault}}{}%
+  \ifthenelse{\equal{#1}{tgheros}}{\ufrj@pacotefonte{tgheros}%
+    {\renewcommand\familydefault{\sfdefault}}}{}%
+  \ifthenelse{\equal{#1}{tgtermes}}{\ufrj@pacotefonte{tgtermes}%
+    {\renewcommand\familydefault{\rmdefault}}}{}%
+  \ifthenelse{\equal{#1}{libertinus}}{\ufrj@pacotefonte{libertinus-type1}%
+    {\renewcommand\familydefault{\rmdefault}}}{}%
+  \normalfont}
+\newcommand\ufrj@fontetitulos[1]{%
+  \ifthenelse{\equal{#1}{texto}}{\gdef\ufrj@fam@titulos{}}{}%
+  \ifthenelse{\equal{#1}{lmsans}}{\gdef\ufrj@fam@titulos{\fontfamily{lmss}\selectfont}}{}%
+  \ifthenelse{\equal{#1}{lmodern}}{\gdef\ufrj@fam@titulos{\fontfamily{lmr}\selectfont}}{}%
+  \ifthenelse{\equal{#1}{tgheros}}{\gdef\ufrj@fam@titulos{\fontfamily{qhv}\selectfont}}{}%
+  \ifthenelse{\equal{#1}{tgtermes}}{\gdef\ufrj@fam@titulos{\fontfamily{qtm}\selectfont}}{}}
+\newcommand\ufrj@fontecodigo[1]{%
+  \ifthenelse{\equal{#1}{lmtt}}{\renewcommand\ttdefault{lmtt}}{}%
+  \ifthenelse{\equal{#1}{inconsolata}}{\ufrj@pacotefonte[varqu]{zi4}{}}{}%
+  \ifthenelse{\equal{#1}{sourcecodepro}}{\ufrj@pacotefonte[ttdefault=true]{sourcecodepro}{}}{}}
+\newcommand\ufrj@fontemenor[1]{%
+  \ifthenelse{\equal{#1}{10pt}}{\gdef\ufrj@menor{\footnotesize}\gdef\ufrj@fnfonte{}}{}%
+  \ifthenelse{\equal{#1}{11pt}}{\gdef\ufrj@menor{\small}\gdef\ufrj@fnfonte{\small}}{}}
+\def\ufrj@qhvname{qhv}
+\def\ufrj@qtmname{qtm}
+\newenvironment{citacaolonga}[1][default]%
+  {\begin{longquote}[#1]}{\end{longquote}}
+\newcommand\emphasisadded{\ufrjmainstring{emphasisadded}}
+\newcommand\authorsemphasis{\ufrjmainstring{authorsemphasis}}
+\newcommand\ourtranslation{\ufrjmainstring{ourtranslation}}
+\newcommand\suppression{\textup{[\ldots]}}
+\newcommand\interpolation[1]{\textup{[}#1\textup{]}}
+\providecommand\sic{\textup{[}\textit{sic}\textup{]}}
+\newcommand\ufrj@etal[1]{%
+  \ifthenelse{\equal{#1}{nunca}}%
+    {\ExecuteBibliographyOptions{maxcitenames=99}}%
+    {\@tempcnta=#1\relax\advance\@tempcnta\m@ne
+     \edef\ufrj@tmpa{\noexpand\ExecuteBibliographyOptions{%
+       maxcitenames=\the\@tempcnta,mincitenames=1}}%
+     \ufrj@tmpa}}
+\newif\if@ufrjnotaexpr \@ufrjnotaexprtrue
+\ExecuteBibliographyOptions{citetracker=true,pagetracker=true,
+  ibidtracker=constrict,idemtracker=constrict,opcittracker=context,
+  loccittracker=context}
+\DeclareNameFormat{ufrj:notasobrenome}{%
+  \usebibmacro{name:delim}{\namepartfamily}%
+  \MakeUppercase{\namepartfamily}%
+  \usebibmacro{name:andothers}}
+\newbibmacro{ufrj:nota:curta}{%
+  \printnames[ufrj:notasobrenome]{labelname}%
+  \setunit{\addcomma\space}%
+  \printfield{labelyear}\printfield{extradate}}
+\newbibmacro{ufrj:nota}{%
+  \ifboolexpr{bool {@ufrjnotaexpr} and test {\ifciteibid}}
+    {\printtext{\mkbibemph{Ibid\adddot}}}
+    {\ifboolexpr{bool {@ufrjnotaexpr} and test {\ifciteidem}}
+       {\printtext{\mkbibemph{Id\adddot}}%
+        \setunit{\addcomma\space}%
+        \printfield{labelyear}\printfield{extradate}}
+       {\ifciteseen
+          {\ifboolexpr{bool {@ufrjnotaexpr} and test {\ifloccit}}
+             {\printnames[ufrj:notasobrenome]{labelname}%
+              \setunit{\addcomma\space}%
+              \printtext{\mkbibemph{loc\adddot\space cit\adddot}}%
+              \global\toggletrue{ufrj@semposnota}}
+             {\ifboolexpr{bool {@ufrjnotaexpr} and test {\ifopcit}}
+                {\printnames[ufrj:notasobrenome]{labelname}%
+                 \setunit{\addcomma\space}%
+                 \printtext{\mkbibemph{op\adddot\space cit\adddot}}}
+                {\usebibmacro{ufrj:nota:curta}}}}
+          {\usedriver
+             {\renewcommand*{\mkbibnamefamily}[1]{\ufrj@ucfamily{##1}}%
+              \renewcommand*{\mkbibnameprefix}[1]{\MakeUppercase{##1}}%
+              \let\mkbibdatelong\ufrj@abntdate
+              \let\mkbibdateshort\ufrj@abntdate}
+             {\thefield{entrytype}}}}}}
+\newtoggle{ufrj@semposnota}
+\DeclareCiteCommand{\referencenote}[\mkbibfootnote]
+  {\global\togglefalse{ufrj@semposnota}\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}\usebibmacro{ufrj:nota}}
+  {\multicitedelim}
+  {\iftoggle{ufrj@semposnota}{}{\usebibmacro{postnote}}\addperiod}
+\providecommand\passim{\mkbibemph{passim}}
+\newcommand*\ufrj@ilustr@autor{\ufrjmainstring{selfmade}}
+\newcommand\cpsourceauthor{\cpsource{\ufrj@ilustr@autor}}
+\newcommand\cpsourceadapted[2][]{%
+  \cpsource{\ufrjmainstring{adaptedfrom}\space\textcite[#1]{#2}.}}
+\newcommand\cpnote[1]{\ufrj@linhailustracao{}{\ufrjmainstring{note}}{#1}}
+\newcommand*\ufrj@ilalign{}
+\g@addto@macro\@floatboxreset{\ufrj@ilalign}
+\newcommand\ufrj@ilustralinha[1]{%
+  \ifthenelse{\equal{#1}{livre}}{\gdef\ufrj@ilalign{}}{}%
+  \ifthenelse{\equal{#1}{centro}}{\gdef\ufrj@ilalign{\centering}}{}%
+  \ifthenelse{\equal{#1}{esquerda}}{\gdef\ufrj@ilalign{\raggedright}}{}}
+\newenvironment{tabelaibge}[1]%
+  {\begin{tabular}{@{}#1@{}}\toprule}%
+  {\bottomrule\end{tabular}}
+\newcommand\ibgemidrule{\midrule}
+\newenvironment{errata}{%
+  \ufrj@ordem{2}{errata}{\string\begin{errata}}%
+  \chapter*{\ufrjmainstring{errata}}%
+  \thispagestyle{empty}%
+  {\@ufrjrefresumotrue\ufrj@refresumo}%
+  \par\noindent
+  \begin{tabular}{@{}p{.12\linewidth}p{.1\linewidth}p{.35\linewidth}p{.35\linewidth}@{}}
+  \toprule
+  \textbf{\ufrjmainstring{erratasheet}} & \textbf{\ufrjmainstring{erratline}} &
+  \textbf{\ufrjmainstring{erratwhere}} & \textbf{\ufrjmainstring{erratread}}\\
+  \midrule}%
+  {\bottomrule\end{tabular}\par}
+\newcommand\erratum[4]{#1 & #2 & #3 & #4\\}
+\newif\if@ufrjsepsumario \@ufrjsepsumariotrue
+\newcommand\ufrj@folhaseparadora[1]{%
+  \cleardoublepage
+  \null\vfill
+  \begin{center}
+    \normalfont\normalsize\ufrj@fam@titulos\ufrj@f@capitulo\MakeUppercase{#1}%
+  \end{center}
+  \vfill\null
+  \if@ufrjsepsumario
+    \addcontentsline{toc}{chapter}{\protect\numberline{}#1}%
+  \fi
+  \clearpage}
+\newcommand\appendicessheet{\ufrj@folhaseparadora{\ufrjmainstring{appendices}}}
+\newcommand\annexessheet{\ufrj@folhaseparadora{\ufrjmainstring{annexes}}}
+\newif\if@ufrjrefapendice \@ufrjrefapendicefalse
+\newcommand\ufrj@refapendicegeral{}
+\newcommand*\ufrj@printbib@geral{}
+\AtBeginDocument{%
+  \if@ufrjrefapendice
+    \DeclareCommandCopy\ufrj@printbib@geral\printbibliography
+    \renewcommand\printbibliography[1][]{\ufrj@printbib@geral[segment=0,#1]}%
+  \fi}
+\defbibheading{ufrjapendice}{%
+  \section*{\ufrjstring{references}}}
+\newcommand\appendixreferences{%
+  \if@ufrjrefapendice
+    {\let\ufrj@bibBegin\relax
+     \ufrj@orig@printbibliography[segment=\therefsegment,heading=ufrjapendice]}%
+  \else
+    \ClassWarning{ufrj}{\string\referenciasdoapendice\space so tem efeito
+      com\MessageBreak \string\ufrjsetup{apendices/referencias=separadas}}%
+  \fi}
+\newif\if@ufrjlombada \@ufrjlombadafalse
+\newcommand*\ufrj@lombadalarg{2cm}
+\newcommand\spine[1][2cm]{\global\@ufrjlombadatrue\gdef\ufrj@lombadalarg{#1}}
+\@onlypreamble\spine
+\newwrite\ufrj@lomout
+\AtEndDocument{%
+  \if@ufrjlombada
+    \immediate\openout\ufrj@lomout=\jobname-lombada.tex
+    \immediate\write\ufrj@lomout{\@percentchar\space Lombada de \jobname.tex,
+      escrita pela classe ufrj (\string\lombada). Compile com pdflatex.}%
+    \immediate\write\ufrj@lomout{\string\documentclass{article}}%
+    \immediate\write\ufrj@lomout{\string\usepackage[paperwidth=\ufrj@lombadalarg,%
+      paperheight=297mm,margin=0pt]{geometry}}%
+    \immediate\write\ufrj@lomout{\string\usepackage[T1]{fontenc}%
+      \string\usepackage{lmodern}\string\usepackage{graphicx}}%
+    \immediate\write\ufrj@lomout{\string\pagestyle{empty}%
+      \string\renewcommand\string\familydefault{\string\sfdefault}}%
+    \immediate\write\ufrj@lomout{\string\begin{document}%
+      \string\vspace*{\string\fill}\string\noindent\string\hfill
+      \string\rotatebox{-90}{\string\parbox{25cm}{\string\centering
+      \string\bfseries\space
+      \unexpanded\expandafter{\@authname}\space
+      \unexpanded\expandafter{\@authsurn}%
+      \string\hspace{2em}\string\textbar\string\hspace{2em}%
+      \unexpanded\expandafter{\local@title}%
+      \ifnum\ufrj@nvolumes>1 \string\hspace{2em}\string\textbar
+        \string\hspace{2em}v.\space\ufrj@thisvolume\fi
+      \string\hspace{2em}\string\textbar\string\hspace{2em}%
+      \ufrj@docyear}}\string\hfill\string\vspace*{\string\fill}}%
+    \immediate\write\ufrj@lomout{\string\end{document}}%
+    \immediate\closeout\ufrj@lomout
+  \fi}
 \newcommand{\annex}{
     \renewcommand{\appendixname}{\ufrjstring{annex}}%
     \appendix
@@ -2981,6 +3474,29 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \let\cpfonte\cpsource
 \@ifundefined{source}{\let\source\cpsource}{}%
 \@ifundefined{fonte}{\let\fonte\cpsource}{}%
+\let\cpfonteautor\cpsourceauthor
+\@ifundefined{sourceauthor}{\let\sourceauthor\cpsourceauthor}{}%
+\@ifundefined{fonteautor}{\let\fonteautor\cpsourceauthor}{}%
+\let\cpfonteadaptada\cpsourceadapted
+\@ifundefined{sourceadapted}{\let\sourceadapted\cpsourceadapted}{}%
+\@ifundefined{fonteadaptada}{\let\fonteadaptada\cpsourceadapted}{}%
+\let\cpnota\cpnote
+\@ifundefined{nota}{\let\nota\cpnote}{}%
+\let\ibgemeio\ibgemidrule
+\let\ufrjconfigura\ufrjsetup
+\let\estilodocapitulo\chapterform
+\let\grifonosso\emphasisadded
+\let\grifodoautor\authorsemphasis
+\let\traducaonossa\ourtranslation
+\let\supressao\suppression
+\let\interpolacao\interpolation
+\let\citenota\referencenote
+\let\erro\erratum
+\let\folhadeapendices\appendicessheet
+\let\folhadeanexos\annexessheet
+\let\referenciasdoapendice\appendixreferences
+\let\lombada\spine
+\let\numerorelatorio\reportnumber
 \let\estilojava\javastyle
 \let\javaembutido\javainline
 \let\javaexterno\javaexternal
