@@ -40,6 +40,10 @@ Linux), extraia o `.zip` (ou copie a pasta) e compile.
 Politécnica) — the folder or the `.zip`. Only want the ABNT biblatex styles?
 Take `dist-biblatex`.*
 
+> **Use o TeX Live 2026 ou mais novo**, ou um MiKTeX atualizado. Em versões
+> anteriores, a CoppeTeX 5.0 a 5.0.3 pode deixar o sumário vazio; veja
+> [o que fazer](https://coppe-ufrj.github.io/CoppeTeX/faq.html#sumario-vazio).
+
 ## Usando no Overleaf
 
 O Overleaf abre um `.zip` como um projeto pronto. É o caminho mais simples, e
@@ -51,7 +55,7 @@ não exige instalar nada.
 2. No Overleaf, clique em **New Project → Upload Project** e solte o `.zip`. O
    que estiver na raiz do `.zip` vira a raiz do projeto.
 3. Em **Menu → Compiler**, confirme **pdfLaTeX**; em **Menu → TeX Live version**,
-   use a mais recente.
+   escolha a 2026 ou mais nova.
 4. **Comece pelo arquivo `inicio`**: abra o `iniciomsc.tex` (dissertação de
    mestrado) ou o `iniciodsc.tex` (tese de doutorado) — na Poli, o
    `iniciottc.tex` — e, em **Menu → Main document**, escolha-o como documento

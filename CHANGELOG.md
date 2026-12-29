@@ -83,8 +83,9 @@ fontes idênticas.
   declaração, com a regra do CNPq (versão da ferramenta e fase da pesquisa).
 - **Nova página no site, [Uso de IA](docs/uso-de-ia.html)**: o que pedem a CAPES,
   o CNPq, o CNE e a UFRJ, com os links das normas, e como declarar.
-- **Correção: sumário vazio em núcleos antigos do LaTeX**, como o do TeX Live
-  2023. Quatro macros vazias nasciam `\long` e não eram iguais a `\@empty`; a
+- **Correção: sumário vazio em núcleos do LaTeX anteriores a 2025-11-01** (#182):
+  o do TeX Live 2023, o do 2024 e o do 2025 sem as últimas atualizações, com
+  qualquer motor. Quatro macros vazias nasciam `\long` e não eram iguais a `\@empty`; a
   classe tomava todo trabalho por uma obra em vários volumes. O mesmo defeito
   atingia o campo da folha de rosto de `\titlepageconcentrationarea`.
 - **Correção: a folha do aviso do Registro contava no total de folhas.** As
