@@ -83,7 +83,7 @@ import unicodedata
 # O cache mora no medidas.py, que e o outro lugar que compila -- os testes .py
 # de medida --, para que a chave seja a mesma nos dois.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from medidas import cache_gravar, cache_ler, chave_de_compilacao  # noqa: E402
+from medidas import SEM_TEX, cache_gravar, cache_ler, chave_de_compilacao  # noqa: E402
 
 # O console do Windows e cp1252, e as cobrancas que este rodador imprime saem
 # do texto do PDF, que tem acento, travessao e aspas tipograficas. Sem isto o
@@ -398,6 +398,23 @@ def tarefas_pedidas():
     return max(1, min(8, os.cpu_count() or 4))
 
 
+def nada_comparado(resultados):
+    """Se os rtu22 da rodada nao compararam documento nenhum por falta do TeX.
+
+    resultados -- (arquivo do teste, falhas, pulados) de cada teste.
+
+    Cada rtu22 cuida de um documento, e pular um so e aviso: falta um pacote que
+    aquele documento usa. Quando TODOS os que sobraram param assim, o TeX desta
+    maquina nao serve para comparar, e a rodada passaria sem ter conferido nada.
+    Pular porque a classe e igual a da referencia, ou porque a referencia nao
+    tem o documento, nao e defeito, e nao conta.
+    """
+    rtu22 = [(falhas, pulados) for t, falhas, pulados in resultados
+             if t.startswith("rtu22")]
+    sem_tex = any(SEM_TEX in p for _, pulados in rtu22 for p in pulados)
+    return sem_tex and all(pulados for _, pulados in rtu22)
+
+
 def main():
     argv = [a for a in sys.argv[1:]
             if not a.startswith("-") and not a.isdigit()]
@@ -439,6 +456,7 @@ def main():
     ruins = 0
     avisos = 0
     docache = 0
+    resultados = []
 
     def rodar_um(t):
         if t.endswith(".py"):
@@ -448,6 +466,7 @@ def main():
     def relatar(t, resultado):
         """Uma linha por teste, na ordem em que cada um termina."""
         bug, falhas, pulados, veio_do_cache = resultado
+        resultados.append((t, falhas, pulados))
         nome = os.path.splitext(t)[0]
         marca = " (cache)" if veio_do_cache else ""
         if falhas:
@@ -481,6 +500,11 @@ def main():
                 ruins += falhou
                 avisos += n_avisos
                 docache += veio
+
+    if nada_comparado(resultados):
+        ruins += 1
+        print("FALHOU  rtu22-nada-muda  -- nenhum documento compilou, nem com a "
+              "classe de referencia: nada foi comparado")
 
     print("")
     if abertos:

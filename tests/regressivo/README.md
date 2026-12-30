@@ -255,6 +255,7 @@ classe `ufrj` e o estilo da unidade.
 | `rtu22-nada-muda-*` (oito) | Não repara defeito antigo: guarda a regra de que todo recurso novo nasce desligado. São oito testes, um por documento, que correm em paralelo; o que têm em comum está em `nada_muda.py`. Cada um compila o mesmo documento com a classe de referência e com a atual e exige as mesmas folhas, palavras, posições e fontes. A referência sai do git — o último commit do `master` que o branch contém —, então anda sozinha a cada fusão; `COPPETEX_REFERENCIA=<commit, branch ou tag>` escolhe outra. No `master` sem mudança em `src/` não há o que comparar, e o teste sai como pulado, com aviso. |
 | `rtu33-logotipo-no-titulo` | `\hologo{LaTeX}` num título parava a compilação no TeX Live 2023: o `\MakeUppercase` daquele núcleo punha em caixa alta o **nome** do logotipo ("Unknown logo 'LATEX'"). Cobra, com um logotipo no capítulo e outro na seção, que compile e que os títulos saiam no corpo e no sumário. |
 | `rtu34-zip-de-atualizacao` | Não repara defeito antigo: guarda o `.zip` de atualização. Sem compilar, abre-o por cima de um trabalho de mentira e cobra que toda a classe tenha sido trocada e que os capítulos, as referências e o README do aluno estejam como estavam. |
+| `rtu35-rtu22-sem-comparar` | Com o `rtu22` dividido em oito, um TeX em que nenhum documento compila fazia os oito se declararem pulados, e a suíte terminava com sucesso sem ter comparado nada. Cobra a regra do rodador, sem compilar: reprova quando nenhum documento foi comparado por falta do TeX, e só então. |
 
 ### As ferramentas
 

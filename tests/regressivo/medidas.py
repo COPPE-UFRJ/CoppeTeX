@@ -625,6 +625,11 @@ def entrada(texto, comeco):
     return re.sub(r"-\s+(?=[a-zà-ý])", "", " ".join(saida)) if saida else ""
 
 
+# O que o rtu22 escreve quando nenhuma das duas classes compila o documento. O
+# rodador procura este texto: ver nada_comparado, em run-regressivo.py.
+SEM_TEX = "nao compila nem com a"
+
+
 def relatar(problemas):
     """Imprime os problemas e sai com 1 se houver algum."""
     for p in problemas:

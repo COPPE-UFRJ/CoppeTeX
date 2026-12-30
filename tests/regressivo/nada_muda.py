@@ -55,7 +55,7 @@ import sys
 import tarfile
 import tempfile
 
-from medidas import (CACHE, RAIZ, SEM_CACHE, SRC, PDFTOTEXT, PDFTOHTML,
+from medidas import (SEM_TEX, CACHE, RAIZ, SEM_CACHE, SRC, PDFTOTEXT, PDFTOHTML,
                      relatar)
 
 TOL = 0.02 / 2.54 * 72          # 0,02 cm em pontos
@@ -349,8 +349,9 @@ def confere(nome):
         pdf_ref, do_cache = pdf_da_referencia(sha, nome, velha)
         if not os.path.exists(pdf_ref) and not os.path.exists(pdf_atual):
             # Nenhum dos dois compila: e o TeX desta maquina (falta pacote), e
-            # nao a classe. No MiKTeX do projeto todos compilam.
-            pular("%s nao compila nem com a %s neste TeX" % (nome, ref))
+            # nao a classe. No MiKTeX do projeto todos compilam. Um documento
+            # so pulado e aviso; se nenhum compilar, o rodador reprova.
+            pular("%s %s %s neste TeX" % (nome, SEM_TEX, ref))
         difs = compara(nome, ref, pdf_ref, pdf_atual)
         if difs and do_cache:
             print("diferenca contra a referencia do cache: recompilando-a")
