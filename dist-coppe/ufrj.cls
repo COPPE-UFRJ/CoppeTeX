@@ -33,8 +33,8 @@
 %%            Eduardo Mangeli
 %% 
 \def\filename{ufrj.dtx}
-\def\fileversion{v5.1}
-\def\filedate{2026/12/16}
+\def\fileversion{v5.1.1}
+\def\filedate{2026/12/29}
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
 \ProvidesClass{ufrj}[\filedate\ \fileversion\ UFRJ Dissertations and Theses]
 \let\ufrj@version\fileversion
@@ -473,11 +473,9 @@ top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
           \let\numberline\ufrj@listnumberline}%
       \fi
       \ifx\ufrj@@ext\ufrj@@toc
-        \ifx\ufrj@volfiles\@empty
-          \ufrj@orig@starttoc{##1}%
-        \else
-          \ufrj@tocdosvolumes
-        \fi
+        \ifdefempty{\ufrj@volfiles}%
+          {\ufrj@orig@starttoc{##1}}%
+          {\ufrj@tocdosvolumes}%
       \else
         \ufrj@orig@starttoc{##1}%
       \fi
@@ -629,9 +627,9 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \DeclareOption{relatorio}{%
   \def\ufrj@doctypekey{rel}\def\ufrj@degkey{rel}
   \def\@degree{}
-  \newcommand{\@degreename}{}
-  \newcommand{\local@degname}{}
-  \newcommand{\foreign@degname}{}
+  \newcommand*{\@degreename}{}
+  \newcommand*{\local@degname}{}
+  \newcommand*{\foreign@degname}{}
   \setboolean{maledoc}{true}\@ufrjexametrue\@ufrjsemaprovacaotrue
   \@ufrjrelatoriotrue
   \newcommand\local@doctype{Relatório Técnico}
@@ -1191,8 +1189,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \fi\fi
 \newcommand*\ufrj@reportnumber{}
 \newcommand\reportnumber[1]{\gdef\ufrj@reportnumber{#1}}
-\newcommand\ufrj@deptcode{}
-\newcommand\meta@deptname{}
+\newcommand*\ufrj@deptcode{}
+\newcommand*\meta@deptname{}
 \newcommand\department[1]{%
   \gdef\ufrj@deptcode{#1}%
   \@ifundefined{ufrj@prog@#1@brazilian}{%
@@ -1274,9 +1272,8 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
       #1{\ufrj@@stem}{\ufrj@@n}}%
   \endgroup}
 \AtBeginDocument{%
-  \ifx\ufrj@volfiles\@empty\else
-    \ufrj@forvolumes{\ufrj@readprev}%
-  \fi}
+  \ifdefempty{\ufrj@volfiles}{}%
+    {\ufrj@forvolumes{\ufrj@readprev}}}
 \newcommand*\ufrj@prevstem{}
 \newcommand\ufrj@readprev[2]{%
   \ufrj@setthis{#1}%
@@ -1300,12 +1297,11 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \edef\ufrj@@this{\detokenize\expandafter{\ufrj@@this}}}
 \newwrite\ufrj@volout
 \AtEndDocument{%
-  \ifx\ufrj@volfiles\@empty\else
+  \ifdefempty{\ufrj@volfiles}{}{%
     \clearpage
     \immediate\openout\ufrj@volout=\jobname.vol
     \immediate\write\ufrj@volout{\string\ufrj@setvolstart{\the\c@page}}%
-    \immediate\closeout\ufrj@volout
-  \fi}
+    \immediate\closeout\ufrj@volout}}
 \newcommand\ufrj@volumeline{%
   \ifnum\ufrj@nvolumes>1
     \par\vspace*{4mm}%
@@ -1374,11 +1370,11 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
       \advance\count1 by 1}%
     .\par}%
   \fi}
-\newcommand\ufrj@areaconc{}
+\newcommand*\ufrj@areaconc{}
 \newcommand\concentrationarea[1]{\gdef\ufrj@areaconc{#1}}
-\newcommand\ufrj@dataaprov{}
+\newcommand*\ufrj@dataaprov{}
 \newcommand\approvaldate[1]{\gdef\ufrj@dataaprov{#1}}
-\newcommand\ufrj@linhapesq{}
+\newcommand*\ufrj@linhapesq{}
 \newcommand\researchline[1]{\gdef\ufrj@linhapesq{#1}}
 \newcommand*\ufrj@rostotroca{}
 \newcommand*\ufrj@arearostotexto{}
@@ -1406,11 +1402,11 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
   \else
     \ufrj@rostotroca
   \fi}
-\newcommand\ufrj@tipoproducao{}
+\newcommand*\ufrj@tipoproducao{}
 \newcommand\tipoproducao[1]{\gdef\ufrj@tipoproducao{#1}}
-\newcommand\ufrj@projetovinc{}
+\newcommand*\ufrj@projetovinc{}
 \newcommand\projetovinculado[1]{\gdef\ufrj@projetovinc{#1}}
-\newcommand\ufrj@nomeprojeto{}
+\newcommand*\ufrj@nomeprojeto{}
 \newcommand\projectname[1]{\gdef\ufrj@nomeprojeto{#1}}
 \newcounter{ufrjagencias}
 \newcommand\fundingagency[2]{%
@@ -1938,7 +1934,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
     \end{minipage}}
   \end{center}
   \vspace*{\fill}}
-\newcommand\ufrj@fichafile{}
+\newcommand*\ufrj@fichafile{}
 \newcommand\ufrj@fichapage{1}
 \newcommand\catalogcard[2][1]{%
   \gdef\ufrj@fichapage{#1}\gdef\ufrj@fichafile{#2}}
@@ -3096,7 +3092,7 @@ T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX\spacefactor1000}
 \newcommand\appendicessheet{\ufrj@folhaseparadora{\ufrjmainstring{appendices}}}
 \newcommand\annexessheet{\ufrj@folhaseparadora{\ufrjmainstring{annexes}}}
 \newif\if@ufrjrefapendice \@ufrjrefapendicefalse
-\newcommand\ufrj@refapendicegeral{}
+\newcommand*\ufrj@refapendicegeral{}
 \newcommand*\ufrj@printbib@geral{}
 \AtBeginDocument{%
   \if@ufrjrefapendice
