@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Teste da CoppeTeX 5.1 (branch ideando).
+"""A rede de seguranca "nada muda", dos testes rtu22-nada-muda-*.py.
 
-BUG: (rede de seguranca, sem defeito anterior) um documento que nao usa nenhum recurso novo tem de sair identico ao da versao do master de que o branch partiu -- mesmas paginas, palavras, posicoes e fontes.
+NAO e teste: o rodador so pega arquivos r<numero>-<apelido>. Cada rtu22-* chama
+confere() com UM documento. Ate 16/12/2026 era um teste so, com os oito em fila:
+levava uns 20 minutos no Windows, calado, com os outros nucleos parados. Em
+arquivos separados os oito correm em paralelo, e a falha ja diz o documento.
 
 Os recursos novos de um branch (\\ufrjsetup, errata, citacoes, atalhos de
 ilustracao, familias de letra, tipos de documento) mexem em codigo que hoje
@@ -52,23 +55,16 @@ import sys
 import tarfile
 import tempfile
 
-from medidas import RAIZ, SRC, PDFTOTEXT, PDFTOHTML, relatar
+from medidas import (SEM_TEX, CACHE, RAIZ, SEM_CACHE, SRC, PDFTOTEXT, PDFTOHTML,
+                     relatar)
 
 TOL = 0.02 / 2.54 * 72          # 0,02 cm em pontos
 MAX_DIF = 10
 
-# Os documentos comparados. Os da COPPE e da Poli, completo e minimo, dois
-# idiomas, e os modelos inicio (que incluem capitulos/).
-DOCS = ["coppe-max-exemplo", "coppe-min-exemplo", "poli-max-exemplo",
-        "poli-min-exemplo", "example_en", "example_es",
-        "iniciomsc", "iniciottc"]
 # O que vem da CLASSE: e o que se troca na pasta "atual". Os .tex e as .bib
 # ficam os da referencia.
 DA_CLASSE_GLOB = ["*.cls", "ufrj*.sty", "ufrj.ist", "ufrj*.bbx", "ufrj*.cbx",
                   "ufrj*.dbx", "*-ufrj.lbx", "ufrj-lang-*.def"]
-
-problemas = []
-
 
 def rodar(cmd, pasta):
     return subprocess.run(cmd, cwd=pasta, stdout=subprocess.PIPE,
@@ -135,7 +131,7 @@ def tl_antigo(pasta):
                 s.replace("uniquename=minyearfull", "uniquename=minfull"))
 
 
-def prepara_referencia(sha, pasta):
+def prepara_referencia(sha, ref, pasta):
     """Gera em pasta a classe e os documentos do commit sha."""
     pacote = git("archive", "--format=tar", sha, "src")
     if pacote is None:
@@ -154,7 +150,7 @@ def prepara_referencia(sha, pasta):
         for ins in inss:
             r = rodar(["pdflatex", "-interaction=nonstopmode", ins], pasta)
             if r.returncode != 0:
-                relatar(["a referencia %s nao gerou: %s" % (REF, ins)])
+                relatar(["a referencia %s nao gerou: %s" % (ref, ins)])
         shutil.copytree(os.path.join(fonte, "logos"),
                         os.path.join(pasta, "logos"))
         # Os modelos inicio incluem capitulos/ e imagens/. Os capitulos saem
@@ -269,31 +265,25 @@ def fontes(pdf):
     return folhas
 
 
-def compara(nome, pdf_ref, pdf_atual):
+def compara(nome, ref, pdf_ref, pdf_atual):
     difs = []
-    if not os.path.exists(pdf_ref) and not os.path.exists(pdf_atual):
-        # Nenhum dos dois compila: e o TeX desta maquina (falta pacote), nao a
-        # classe. Avisa e segue; no MiKTeX do projeto todos compilam.
-        print("pulado: %s nao compila nem com a %s neste TeX" % (nome, REF))
-        pulados.append(nome)
-        return []
     if not os.path.exists(pdf_ref):
-        return ["%s: a referencia %s nao compilou" % (nome, REF)]
+        return ["%s: a referencia %s nao compilou" % (nome, ref)]
     if not os.path.exists(pdf_atual):
         return ["%s: nao compilou com a classe atual" % nome]
     a, b = palavras(pdf_ref), palavras(pdf_atual)
     if len(a) != len(b):
-        difs.append("%s: %d folhas na %s, %d agora" % (nome, len(a), REF, len(b)))
+        difs.append("%s: %d folhas na %s, %d agora" % (nome, len(a), ref, len(b)))
     for n, (fa, fb) in enumerate(zip(a, b), 1):
         if [w[0] for w in fa] != [w[0] for w in fb]:
             for k, (wa, wb) in enumerate(zip(fa, fb)):
                 if wa[0] != wb[0]:
                     difs.append("%s folha %d, palavra %d: %r na %s, %r agora"
-                                % (nome, n, k + 1, wa[0], REF, wb[0]))
+                                % (nome, n, k + 1, wa[0], ref, wb[0]))
                     break
             else:
                 difs.append("%s folha %d: %d palavras na %s, %d agora"
-                            % (nome, n, len(fa), REF, len(fb)))
+                            % (nome, n, len(fa), ref, len(fb)))
             continue
         for wa, wb in zip(fa, fb):
             if abs(wa[1] - wb[1]) > TOL or abs(wa[2] - wb[2]) > TOL:
@@ -311,33 +301,63 @@ def compara(nome, pdf_ref, pdf_atual):
     return difs
 
 
-SHA = acha_referencia()
-DTX_REF = (git("show", SHA + ":src/ufrj.dtx") or b"").decode("utf-8", "replace")
-REF = "%s (%s)" % (versao(DTX_REF), SHA[:7])
-pulados = []
+def pdf_da_referencia(sha, nome, pasta):
+    """O PDF do documento com a classe de referencia, e se ele veio do cache.
 
-if not os.environ.get("COPPETEX_REFERENCIA") and \
-        git("diff", "--quiet", SHA, "--", "src") is not None:
-    pular("src/ e igual ao da referencia %s; nada a comparar" % REF)
-print("referencia: CoppeTeX %s" % REF)
+    A referencia e um commit, que nao muda: compila-la uma vez basta, ate o
+    master andar. O que pode mudar e o TeX da maquina, e por isso quem chama
+    recompila a referencia antes de acusar uma diferenca achada contra o cache.
+    """
+    guardado = os.path.join(CACHE, "nada-muda-%s-%s%s.pdf" % (
+        sha, nome, "-tl" if os.environ.get("COPPETEX_TL_ANTIGO") else ""))
+    if not SEM_CACHE and os.path.exists(guardado):
+        return guardado, True
+    return compila_referencia(nome, pasta, guardado), False
 
-base = tempfile.mkdtemp(prefix="rtu22-")
-try:
-    ref = os.path.join(base, "ref")
-    atual = os.path.join(base, "atual")
-    os.makedirs(ref)
-    prepara_referencia(SHA, ref)
-    prepara_atual(ref, atual)
-    # Uma referencia mais antiga pode nao ter todos os documentos de hoje.
-    docs = [n for n in DOCS if os.path.exists(os.path.join(ref, n + ".tex"))]
-    for nome in docs:
-        difs = compara(nome, compila(ref, nome), compila(atual, nome))
-        problemas += difs[:MAX_DIF]
-    if len(pulados) == len(docs):
-        problemas.append("nenhum documento da referencia %s compilou: o teste "
-                         "nao comparou nada" % REF)
-finally:
-    if not os.environ.get("MANTER_PROVA"):
-        shutil.rmtree(base, ignore_errors=True)
 
-relatar(problemas)
+def compila_referencia(nome, pasta, guardado):
+    pdf = compila(pasta, nome)
+    if os.path.exists(pdf) and not SEM_CACHE:
+        # Copia com outro nome e troca: dois testes podem gravar juntos.
+        os.makedirs(CACHE, exist_ok=True)
+        provisorio = "%s.%d" % (guardado, os.getpid())
+        shutil.copy(pdf, provisorio)
+        os.replace(provisorio, guardado)
+    return pdf
+
+
+def confere(nome):
+    """Compara UM documento da referencia nas duas classes, e sai com o veredito."""
+    sha = acha_referencia()
+    dtx = (git("show", sha + ":src/ufrj.dtx") or b"").decode("utf-8", "replace")
+    ref = "%s (%s)" % (versao(dtx), sha[:7])
+    if not os.environ.get("COPPETEX_REFERENCIA") and \
+            git("diff", "--quiet", sha, "--", "src") is not None:
+        pular("src/ e igual ao da referencia %s; nada a comparar" % ref)
+    print("referencia: CoppeTeX %s" % ref)
+
+    base = tempfile.mkdtemp(prefix="rtu22-")
+    try:
+        velha = os.path.join(base, "ref")
+        atual = os.path.join(base, "atual")
+        os.makedirs(velha)
+        prepara_referencia(sha, ref, velha)
+        if not os.path.exists(os.path.join(velha, nome + ".tex")):
+            pular("a referencia %s nao tem o %s" % (ref, nome))
+        prepara_atual(velha, atual)
+        pdf_atual = compila(atual, nome)
+        pdf_ref, do_cache = pdf_da_referencia(sha, nome, velha)
+        if not os.path.exists(pdf_ref) and not os.path.exists(pdf_atual):
+            # Nenhum dos dois compila: e o TeX desta maquina (falta pacote), e
+            # nao a classe. No MiKTeX do projeto todos compilam. Um documento
+            # so pulado e aviso; se nenhum compilar, o rodador reprova.
+            pular("%s %s %s neste TeX" % (nome, SEM_TEX, ref))
+        difs = compara(nome, ref, pdf_ref, pdf_atual)
+        if difs and do_cache:
+            print("diferenca contra a referencia do cache: recompilando-a")
+            difs = compara(nome, ref, compila_referencia(nome, velha, pdf_ref),
+                           pdf_atual)
+    finally:
+        if not os.environ.get("MANTER_PROVA"):
+            shutil.rmtree(base, ignore_errors=True)
+    relatar(difs[:MAX_DIF])

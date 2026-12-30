@@ -176,8 +176,12 @@ def _podar_cache():
     for nome in os.listdir(CACHE):
         caminho = os.path.join(CACHE, nome)
         try:
-            if os.path.isdir(caminho) and os.path.getmtime(caminho) < limite:
+            if os.path.getmtime(caminho) >= limite:
+                continue
+            if os.path.isdir(caminho):
                 shutil.rmtree(caminho, ignore_errors=True)
+            else:                           # o PDF de referencia dos rtu22
+                os.remove(caminho)
         except OSError:
             pass
 
@@ -619,6 +623,11 @@ def entrada(texto, comeco):
             break
         saida.append(s)
     return re.sub(r"-\s+(?=[a-zà-ý])", "", " ".join(saida)) if saida else ""
+
+
+# O que o rtu22 escreve quando nenhuma das duas classes compila o documento. O
+# rodador procura este texto: ver nada_comparado, em run-regressivo.py.
+SEM_TEX = "nao compila nem com a"
 
 
 def relatar(problemas):
