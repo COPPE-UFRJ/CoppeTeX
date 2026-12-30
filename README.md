@@ -3,7 +3,7 @@
 Classe LaTeX para teses, dissertações e Projetos de Graduação da UFRJ, conforme
 o *Manual para Elaboração e Normalização de Trabalhos Acadêmicos* da UFRJ/SiBI
 (9.ª ed. rev., 2026), com os estilos da COPPE e da Escola Politécnica e estilos
-biblatex ABNT. Esta é a CoppeTeX 5.1 — *This is CoppeTeX 5.1.*
+biblatex ABNT. Esta é a CoppeTeX 5.1.1 — *This is CoppeTeX 5.1.1.*
 
 > 🌐 **Site do projeto: <https://coppetex.coppe.ufrj.br>** — a porta de entrada:
 > baixe a sua distribuição, leia os manuais em PDF no navegador e comece por lá.
@@ -40,6 +40,10 @@ Linux), extraia o `.zip` (ou copie a pasta) e compile.
 Politécnica) — the folder or the `.zip`. Only want the ABNT biblatex styles?
 Take `dist-biblatex`.*
 
+> **Use o TeX Live 2026 ou mais novo**, ou um MiKTeX atualizado. Em versões
+> anteriores, a CoppeTeX 5.0 a 5.0.3 pode deixar o sumário vazio; veja
+> [o que fazer](https://coppe-ufrj.github.io/CoppeTeX/faq.html#sumario-vazio).
+
 ## Usando no Overleaf
 
 O Overleaf abre um `.zip` como um projeto pronto. É o caminho mais simples, e
@@ -51,7 +55,7 @@ não exige instalar nada.
 2. No Overleaf, clique em **New Project → Upload Project** e solte o `.zip`. O
    que estiver na raiz do `.zip` vira a raiz do projeto.
 3. Em **Menu → Compiler**, confirme **pdfLaTeX**; em **Menu → TeX Live version**,
-   use a mais recente.
+   escolha a 2026 ou mais nova.
 4. **Comece pelo arquivo `inicio`**: abra o `iniciomsc.tex` (dissertação de
    mestrado) ou o `iniciodsc.tex` (tese de doutorado) — na Poli, o
    `iniciottc.tex` — e, em **Menu → Main document**, escolha-o como documento
@@ -329,4 +333,4 @@ reproduz e, se houver, o `.log` da compilação.
 GNU General Public License, versão 3 (`COPYING.txt`).
 
 <!-- registro de build -->
-_Último build exportado: 16/12/2026 — versão 5.1 (build/, dist-coppe, dist-poli, dist-biblatex, os `.zip` do raiz, o site `docs/` e o pacote CTAN)._
+_Último build exportado: 29/12/2026, 20:53 — versão 5.1.1 (build/, dist-coppe, dist-poli, dist-biblatex, os `.zip` do raiz, o site `docs/` e o pacote CTAN)._

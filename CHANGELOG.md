@@ -4,6 +4,21 @@ Project changes worth noting, newest first. Follows
 [Keep a Changelog](https://keepachangelog.com/) loosely; dates are
 ISO-8601.
 
+## [5.1.1] — 2026-12-29 — Prevenção: macros vazias em qualquer versão do LaTeX (#182)
+
+Nada muda no documento: quem usa a 5.1 não precisa atualizar. Quem usa a 5.0 a
+5.0.3 deve atualizar, por causa do sumário vazio, que a 5.0.4 já corrigia.
+
+- **Toda macro da classe que nasce vazia usa `\newcommand*`.** Nos núcleos do
+  LaTeX anteriores a 2025-11-01, a forma sem estrela é `\long` mesmo sem
+  argumentos e nunca é igual a `\@empty`. Faltavam 13; nenhuma era comparada
+  com `\@empty`, e por isso nenhuma falhava.
+- **A lista de volumes é testada pelo conteúdo**, com `\ifdefempty`, e não por
+  `\ifx`: era a comparação que deixava o sumário vazio.
+- **O teste `rtu31` falha em qualquer versão do LaTeX** se o defeito voltar. Ele
+  só o mostrava num núcleo antigo; agora compila também com a lista de volumes
+  feita `\long` à força.
+
 ## [5.1] — 2026-12-16 — Aparência sem mudar as regras, e o que a norma ainda pedia
 
 Todo padrão é o comportamento da 5.0.4: o teste `rtu22` compila os mesmos documentos com
@@ -86,8 +101,9 @@ fontes idênticas.
   declaração, com a regra do CNPq (versão da ferramenta e fase da pesquisa).
 - **Nova página no site, [Uso de IA](docs/uso-de-ia.html)**: o que pedem a CAPES,
   o CNPq, o CNE e a UFRJ, com os links das normas, e como declarar.
-- **Correção: sumário vazio em núcleos antigos do LaTeX**, como o do TeX Live
-  2023. Quatro macros vazias nasciam `\long` e não eram iguais a `\@empty`; a
+- **Correção: sumário vazio em núcleos do LaTeX anteriores a 2025-11-01** (#182):
+  o do TeX Live 2023, o do 2024 e o do 2025 sem as últimas atualizações, com
+  qualquer motor. Quatro macros vazias nasciam `\long` e não eram iguais a `\@empty`; a
   classe tomava todo trabalho por uma obra em vários volumes. O mesmo defeito
   atingia o campo da folha de rosto de `\titlepageconcentrationarea`.
 - **Correção: a folha do aviso do Registro contava no total de folhas.** As
